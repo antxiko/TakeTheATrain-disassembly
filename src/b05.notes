@@ -1,0 +1,226 @@
+B 0x8000 ===== EL TITULO =====
+L 0x8006 titulo  Los dibujos del rotulo a la VRAM, el rotulo y las dos lineas de texto
+L 0x80B3 escribe_titulo  El texto de C87B
+L 0x80C2 paleta  Los dieciseis colores del juego
+L 0x80DD pieza_titulo  La pieza A del rotulo, 8 x 8
+L 0x813D letra_titulo  La letra A
+L 0x819D espera_titulo  Espera a que acabe la orden del VDP
+L 0x81B6 situa_titulo  Columna D y fila E
+D 0x8086 0x80B3 texto_titulo  Copyright PONY CANYON INC. y START (space-key)
+D 0x81CD 0x81ED paleta_juego  Dieciseis colores: rojo y azul en un byte, verde en el otro
+F 0x81CD 2
+D 0x81ED 0x830B rotulo  26 x 11 piezas de 8 x 8
+F 0x81ED 26
+D 0x830B 0x976B piezas_rotulo  Las piezas, 32 por fila, 128 bytes por linea
+F 0x830B 32
+D 0x976B 0xA000 relleno_titulo  Relleno: lo que habia en la memoria al grabar la ROM
+F 0x976B 32
+B 0xA000 ===== EL FINAL =====
+L 0xA000 final  Los grises, el recuadro, la fotografia y su marco
+L 0xA00D pinta_final  La fotografia, de 128 x 106, en (8, 8) de la pagina 1
+L 0xA056 grises  Ocho grises en los colores 0 a 7; los demas no los toca
+L 0xA073 recuadro_gracias  Borra la pagina y pone el recuadro rojo de la derecha
+L 0xA0D7 marco_final  El marco de la fotografia
+L 0xA0EF borra_final  Rellena la pagina
+L 0xA10F rayas_final  Las cuatro rayas de un recuadro
+L 0xA15D espera_final  Espera a que acabe la orden del VDP
+L 0xA176 linea_final  LINE
+L 0xA181 rectangulo_final  HMMV
+L 0xA18C prepara_final  Los nueve registros comunes
+D 0xA1C4 0xBC44 foto_final  128 x 106 puntos de 4 bits
+F 0xA1C4 32
+D 0xBC44 0xC000 relleno_final  Relleno: lo que habia en la memoria al grabar la ROM
+F 0xBC44 32
+C 0x8006 R#14 = 1: tapa los dibujos del mapa con los del rotulo
+C 0x8016 5216 bytes
+C 0x8026 once filas
+C 0x802B columna 3, fila 4
+C 0x8042 veintiseis piezas
+C 0x80B3 hasta el 0
+C 0x80C5 dieciseis colores
+C 0x80FE la fila: 128 + 8 x (A / 32), en la pagina 0
+C 0x8134 ocho puntos a la derecha
+C 0xA019 R#14 = 2: la pagina 1
+C 0xA021 106 lineas
+C 0xA02A una linea son 128 bytes: segun sea par o impar
+C 0xA040 64 bytes por linea
+C 0xA05A 0x00, 0x11... 0x77: rojo, verde y azul iguales; la mitad de abajo del numero es el color
+C 0xA076 R#1 = 0x20: pantalla apagada mientras pinta
+C 0xA07E R#2 = 0x3F
+L 0x8003 v_titulo  Los dibujos del rotulo a la VRAM, el rotulo y las dos lineas de texto
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---
+C 0x8000 Los dieciseis colores del juego
+C 0x8003 Los dibujos del rotulo a la VRAM, el rotulo y las dos lineas de texto
+C 0x800c R#14 = 1
+C 0x801d a la VRAM
+C 0x8028 filas que faltan
+C 0x802e el sitio
+C 0x8038 pagina de la VRAM
+C 0x803b el sitio
+C 0x803f Columna D y fila E
+C 0x8047 La pieza A del rotulo, 8 x 8
+C 0x8050 el sitio
+C 0x8055 el sitio
+C 0x8059 filas que faltan
+C 0x805d filas que faltan
+C 0x8067 Columna D y fila E
+C 0x806d primer puntero
+C 0x8071 El texto de C87B
+C 0x8078 Columna D y fila E
+C 0x807e primer puntero
+C 0x8082 El texto de C87B
+C 0x80bb La letra A
+C 0x80ce R#16
+C 0x80d1 un byte de la paleta
+C 0x80d5 un byte de la paleta
+C 0x80de Espera a que acabe la orden del VDP
+C 0x80e7 R#17 = 32
+C 0x80f8 R#32, SX, baja
+C 0x80fb R#33, SX, alta
+C 0x8106 R#34, SY, baja
+C 0x810a R#35, SY: la pagina
+C 0x810c X
+C 0x810f R#36, DX, baja
+C 0x8112 R#37, DX, alta
+C 0x8114 Y
+C 0x8117 R#38, DY, baja
+C 0x8119 pagina de la VRAM
+C 0x811c R#39, DY: la pagina
+C 0x8120 R#40, NX, baja
+C 0x8123 R#41, NX, alta
+C 0x8127 R#42, NY, baja
+C 0x812a R#43, NY, alta
+C 0x812c R#44, el color
+C 0x812e R#45, hacia donde
+C 0x8132 R#46, la orden
+C 0x8139 X
+C 0x813e Espera a que acabe la orden del VDP
+C 0x8147 R#17 = 32
+C 0x8158 R#32, SX, baja
+C 0x815b R#33, SX, alta
+C 0x8166 R#34, SY, baja
+C 0x816a R#35, SY: la pagina
+C 0x816c X
+C 0x816f R#36, DX, baja
+C 0x8172 R#37, DX, alta
+C 0x8174 Y
+C 0x8177 R#38, DY, baja
+C 0x8179 pagina de la VRAM
+C 0x817c R#39, DY: la pagina
+C 0x8180 R#40, NX, baja
+C 0x8183 R#41, NX, alta
+C 0x8187 R#42, NY, baja
+C 0x818a R#43, NY, alta
+C 0x818c R#44, el color
+C 0x818e R#45, hacia donde
+C 0x8192 R#46, la orden
+C 0x8194 X
+C 0x8199 X
+C 0x81a3 R#15 = 2
+C 0x81a5 el registro de estado
+C 0x81a9 Espera a que acabe la orden del VDP
+C 0x81b1 R#15 = 0
+C 0x81b3 el registro de estado
+C 0x81be X
+C 0x81c8 Y
+C 0xa000 Ocho grises en los colores 0 a 7
+C 0xa003 Borra la pagina y pone el recuadro rojo de la derecha
+C 0xa006 La fotografia, de 128 x 106, en
+C 0xa009 El marco de la fotografia
+C 0xa00f el sitio
+C 0xa014 la linea
+C 0xa01f R#14 = 2
+C 0xa026 la linea
+C 0xa02e el sitio
+C 0xa036 el sitio
+C 0xa043 a la VRAM
+C 0xa04a la linea
+C 0xa04e la linea
+C 0xa061 R#16
+C 0xa064 un byte de la paleta
+C 0xa069 un byte de la paleta
+C 0xa073 Espera a que acabe la orden del VDP
+C 0xa07c R#1 = 32
+C 0xa084 R#2 = 63
+C 0xa088 pagina de la VRAM
+C 0xa08b Rellena la pagina
+C 0xa090 X
+C 0xa095 Y
+C 0xa09a pagina de la VRAM
+C 0xa09f ancho
+C 0xa0a4 alto
+C 0xa0a9 color
+C 0xa0ae direccion
+C 0xa0b1 HMMV
+C 0xa0b6 izquierda del recuadro
+C 0xa0bb arriba
+C 0xa0c0 derecha
+C 0xa0c5 abajo
+C 0xa0c8 Las cuatro rayas de un recuadro
+C 0xa0cb Espera a que acabe la orden del VDP
+C 0xa0d4 R#1 = 96
+C 0xa0d9 izquierda del recuadro
+C 0xa0de arriba
+C 0xa0e3 derecha
+C 0xa0e8 abajo
+C 0xa0eb Las cuatro rayas de un recuadro
+C 0xa0f1 X
+C 0xa0f4 Y
+C 0xa0f9 ancho
+C 0xa0fe alto
+C 0xa103 color
+C 0xa108 direccion
+C 0xa10b HMMV
+C 0xa10f izquierda del recuadro
+C 0xa112 X
+C 0xa116 derecha
+C 0xa11a ancho
+C 0xa11d arriba
+C 0xa120 Y
+C 0xa124 alto
+C 0xa127 direccion
+C 0xa12b color
+C 0xa12e LINE
+C 0xa131 abajo
+C 0xa134 Y
+C 0xa137 LINE
+C 0xa13a arriba
+C 0xa13e abajo
+C 0xa142 ancho
+C 0xa145 arriba
+C 0xa148 Y
+C 0xa14d direccion
+C 0xa150 LINE
+C 0xa153 derecha
+C 0xa156 X
+C 0xa159 LINE
+C 0xa163 R#15 = 2
+C 0xa165 el registro de estado
+C 0xa169 Espera a que acabe la orden del VDP
+C 0xa171 R#15 = 0
+C 0xa173 el registro de estado
+C 0xa176 Los nueve registros comunes
+C 0xa17b R#46, la orden
+C 0xa17d Espera a que acabe la orden del VDP
+C 0xa181 Los nueve registros comunes
+C 0xa186 R#46, la orden
+C 0xa188 Espera a que acabe la orden del VDP
+C 0xa18c Espera a que acabe la orden del VDP
+C 0xa195 R#17 = 36
+C 0xa197 X
+C 0xa19a R#36, DX, baja
+C 0xa19d R#37, DX, alta
+C 0xa19f Y
+C 0xa1a2 R#38, DY, baja
+C 0xa1a4 pagina de la VRAM
+C 0xa1a7 R#39, DY: la pagina
+C 0xa1a9 ancho
+C 0xa1ac R#40, NX, baja
+C 0xa1af R#41, NX, alta
+C 0xa1b1 alto
+C 0xa1b4 R#42, NY, baja
+C 0xa1b7 R#43, NY, alta
+C 0xa1b9 color
+C 0xa1bc R#44, el color
+C 0xa1be direccion
+C 0xa1c1 R#45, hacia donde

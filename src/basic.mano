@@ -1,0 +1,240 @@
+= ARRANQUE
+1000 Un comentario de los autores: 4/7, 11:00. AT23
+1010 0xF6C2 es VARTAB: las variables del BASIC empezaran en 0xC000, donde el codigo maquina las espera
+1040 300 bytes para textos, y la memoria del BASIC acaba en 0xC77F: detras va el codigo maquina
+1050 CTRL+STOP pasa por la linea 1110
+1055 Si no es la primera partida, las teclas de funcion ya estan borradas
+1060 Las teclas de funcion, vacias
+1090 Da de alta las variables, en un orden que no se puede cambiar
+1105 Al titulo
+1110 Al pulsar CTRL+STOP: pone la paleta y acaba
+= EL TITULO Y LAS DOS PREGUNTAS
+2010 Apunta las ranuras, vuelve a copiar el codigo desde 0xCA00 y pinta la pantalla de juego
+2020 El rotulo, y nada mas
+2030 Espera el espacio
+2031 La fotografia de la locomotora
+2032 NEW GAME (Y/N) y despues THEME MUSIC (Y/N)
+2034 Espera una tecla
+2036 Y: la musica entera
+2038 N: solo la primera orden de la musica, que no suena; otra tecla, pitido y otra vez
+2040 La musica
+2045 Espera a que se acabe
+2050 A la partida
+= LAS VARIABLES
+10010 Todo enteros salvo las que empiezan por Z, de doble precision; S, las 25 casillas de alrededor del tren A
+10020 Aqui se dan de alta, y el orden decide su direccion: A0 queda en 0xC003, A1 en 0xC008 y asi de cinco en cinco
+= PARTIDA NUEVA O GUARDADA
+15010 La pantalla de juego
+15040 NEW GAME (Y/N)
+15050 Espera una tecla
+15060 Y: el mapa y las fichas, de la ROM
+15070 N: mira si hay una partida en la RAM con pila; otra tecla, pitido y otra vez
+15072 No la hay: NOT SAVE !, pitido, y vuelve a preguntar
+15074 La hay: la recupera
+= LA PARTIDA
+21010 La paleta, el informe, las variables guardadas, el dinero (ZS = W1 x 256 + W2), el color de la hora y el mapa
+21020 El panel que toque: el informe, el de siempre o el de los ajustes
+21030 TN = 10: empieza por el final de una vuelta. CH dira como se ha perdido
+21040 Una vuelta son los trenes 0 a 7; detras, media hora mas
+21050 Carga el tren TN. Con el informe abierto: lee el teclado, refresca el informe, y el tren A sigue en marcha
+21060 De noche y en los ajustes: lee el teclado, atiende los ajustes, y el tren A sigue en marcha
+21070 Si no, el teclado se lee dos veces por vuelta, con los trenes 0 y 4, y el tren A obedece
+21080 Mueve el tren TN, lo guarda y mira si choca
+21090 La tecla / abre y cierra el informe
+21100 Las teclas generales y el tren siguiente
+21110 Fin de la vuelta: a medianoche, las cuentas
+21120 GASTOS DEL DIA: lo gastado (QM), mas (256 - fila mas al norte) elevado a 1,2 entre 4, mas 30; y los ingresos (QP)
+21130 Con menos de 2000 avisa una vez de que el dinero peligra; con menos de 0 se acaba la partida
+21140 Media hora mas. Si hay un suceso, lo atiende
+= LOS CHOQUES
+21160 Choca este tren con alguno?
+21180 Si es el del presidente el que choca o con el que chocan, se acaba: final 1
+21190 Si es el tren A: puede ser un tren accidentado, y entonces lo retira
+21200 Si es otro el que choca con el tren A, se acaba: final 2
+21210 El otro tren tambien se accidenta
+21220 Y este
+21230 Accidentado: TD = 0
+21240 Las explosiones: donde han chocado y en la cola del tren
+21250 La indemnizacion: 1800 mas 51 por pasajero
+21260 La cola; el tren A no tiene. Se paga lo que habia en la casilla
+21280 La cabeza. Se paga lo que habia en la casilla
+21290 Cinco veces los tres dibujos de la explosion, 205 a 207
+21300 Si se ve
+21310 El ruido
+21320 EL TREN A LLEGA A UNO ACCIDENTADO
+21330 Si no esta accidentado, chocan los dos y se acaba
+21340 Lo retira: fila 255 y TM = 2, sin comprar
+21350 Repinta lo que habia debajo
+21360 Y los trenes que haya alli
+21370 Cuesta 100. Si hay otro accidentado en el mismo sitio, tambien
+= EL MOVIMIENTO DE UN TREN
+21390 Un paso; MF = 1 si ha llegado a una estacion
+21400 MF = 2: descarrilado. Si es el del presidente, se acaba
+21410 Un tren de pasajeros en una estacion
+21420 Uno de mercancias: si va cargado descarga, y si no, carga
+21430 La campanilla
+= LOS PASAJEROS
+21450 INGRESO: pasajeros por la distancia desde la ultima estacion elevada a 1,2, entre 22. La distancia es la suma de columnas y filas
+21460 Lo mismo se suma al progreso de la estacion. Suben tantos como casas haya alrededor (SH), y esta pasa a ser la ultima estacion
+21470 Con 80 o mas de progreso crecen casas; no se guarda mas de 1200
+21480 Desde donde buscar sitio: cuatro columnas a la izquierda de una estacion vertical, o cuatro filas por encima de una horizontal
+21490 El primer solar, en espiral
+21500 Si hay un tren encima, no se construye
+21510 En un campo de cultivo (168 a 175) queda hierba; si no, una casa, de los 16 dibujos por turno
+21520 La pone en el mapa y la pinta
+21530 Cada casa gasta 80 de progreso
+21540 Guarda el progreso en la ficha de la estacion
+= EL INFORME
+21550 Pitido, y la pagina del informe a la vista
+21600 Cuenta puntos y estaciones. PROGRESO: 100 menos la fila mas al norte entre 22,5, de diez en diez
+21610 Railes, puntos, estaciones y progreso
+21620 El dinero y los trenes
+21630 Con cada tren 0, los gastos de hoy; a las 0 horas, las cuentas
+21640 Refresca el tren de turno; con una cifra, comprar
+21660 Los gastos de hoy tal como estan ahora
+21670 El dinero y las cuentas de los dos ultimos dias
+21680 COMPRAR UN TREN: las teclas 0 a 5
+21690 TM = 2: solo se puede si no se tiene; si se tiene, mensaje 15
+21700 Las casillas (16, 249) y (16, 250) han de estar libres; si no, mensaje 14
+21730 Los pasajeros que suben en la estacion de salida
+21740 Sale hacia arriba, y saldra a la siguiente vuelta
+21750 Los de mercancias cargan alli mismo si hay un monton
+21760 Cuesta 200
+21790 Los trenes que se pueden comprar: los de pasajeros
+21820 Los de mercancias
+21830 Y el rotulo: (0-5)キー, o que no se puede
+= LOS AJUSTES
+21850 De noche o con el informe, el tren A se mueve una vez de cada cuatro
+21860 Si se ha movido algun tren, el ruido
+21880 Tambien puede chocar
+= EL TREN A
+21890 Con el tren A; si esta accidentado, nada
+21900 De noche solo sigue por la via
+21920 Las teclas 1 a 9, moverlo; las demas, INS, DEL y construir
+21980 La coma y la R: una estacion
+21990 La M y la V: quitarla
+22010 El 5 no hace nada
+22020 INS tiende via; DEL la quita
+= DEL: QUITAR VIA
+22030 Donde va tiene que haber via; si no, mensaje 5
+22040 Donde esta: sin via, solo pasa si puede entrar en la de delante; si no, mensaje 7
+22060 Hacia delante ha de haber salida
+22070 Y no puede ser por un ramal nuevo. En las filas 249 y siguientes no se toca nada
+22080 Alli solo anda
+22090 En una estacion no se quita la via: mensaje 4
+22100 Con 49 railes no caben mas: mensaje 2
+22110 Tiene que poder entrar en la via de delante
+22120 Quita la via donde esta: 1 rail mas a bordo, y cuesta 2
+22130 Y avanza
+= INS: TENDER VIA
+22140 Donde va: vacio, hierba o via; si no, mensaje 5
+22150 Lo que hay donde esta
+22160 No hay via: la que une por donde vino con adonde va. Si el giro es de mas de 45 grados, mensaje 7
+22180 Hay via: la que resulta de anadir esa salida; si no puede ser, mensaje 7
+22200 En una estacion no se puede hacer un ramal: mensaje 4
+22210 No cambia nada: solo anda
+22220 En las filas 249 y siguientes no se toca nada: mensaje 6
+22230 Sin railes a bordo no se tiende
+22240 Cambiar una via por otra: primero se recoge la que habia
+22260 Sin railes: solo anda si puede entrar en la via de delante; si no, mensaje 1
+22270 Si la nueva es un punto lo da de alta; si no caben mas, mensaje 8. La tiende: 1 rail menos, y cuesta 1
+22280 Avanza y lo guarda
+22290 En la fila 248 arrancan los trenes parados
+22300 En la fila 11, el del presidente
+22310 Une la via con la que hubiera en la casilla de llegada
+= SALE EL TREN DEL PRESIDENTE
+22320 Solo en la columna 18
+22330 Si estaba parado, TD = 6: hacia la derecha
+22340 Le completa la via de salida: las casillas (11, 252) y (12, 252)
+22350 Su dibujo en el informe
+22360 El rotulo de que esta en marcha y las tres notas
+= ARRANCAN LOS TRENES PARADOS
+22370 Columnas 17 a 20, los de pasajeros 1 a 4; 22 y 23, los de mercancias 5 y 6
+22390 Salen hacia arriba, con las tres notas
+22410 El mensaje de salida: la hora
+= CONSTRUIR UNA ESTACION
+22420 En la salida no: mensaje 6
+22430 Ni donde ya la hay: mensaje 9
+22440 Sobre via vertical (9), una vertical; sobre horizontal (8), una horizontal; si no, mensaje 13
+22460 Las tres casillas de encima han de estar vacias o con hierba: mensaje 11
+22470 Los dibujos 48, 49 y 50 encima
+22510 Y hierba donde iran los montones
+22530 Las tres casillas de la izquierda: mensaje 11
+22540 Los dibujos 51, 52 y 53 a la izquierda
+22580 Y hierba donde iran los montones
+22590 La da de alta; si ya hay 64, mensaje 10
+22610 Cuesta 400
+22620 De vacia a hierba
+= QUITAR UNA ESTACION
+22640 La de la salida no: mensaje 6
+22650 Tiene que haberla: mensaje 9
+22660 La da de baja
+22670 Borra los tres dibujos de la izquierda
+22700 Y la hierba de los montones
+22710 O los de encima
+22750 Cuesta 200
+= LOS SUCESOS
+22780 WN = 99, la de CTRL+P: para el programa, que queda en el BASIC. El comentario de los autores dice OFF
+22790 Los demas, del 1 al 4
+22800 Con la pausa o al grabar, guarda antes las variables
+= LAS NOTAS
+22830 Al construir una estacion: do mi sol
+22840 Al quitarla: re mi do
+22850 Cuando sale un tren: do mi do do
+22860 Al cargar: do sol
+22870 Al descargar: sol do
+= LO QUE PASA EN CADA SUCESO
+31000 Un comentario de los autores
+31030 Vuelve a la partida: guarda el dinero y sigue por el principio
+31060 Otra partida: apaga la pantalla
+31070 Apunta que no es la primera y empieza el programa de nuevo
+38010 El tren del presidente, accidentado
+38020 El tren A, accidentado
+38030 Sin dinero
+38040 La meta
+38050 La pausa
+38060 Grabar
+38070 El plazo
+= LA META
+38090 Solo cuenta la primera vez
+38100 Pitido, y lo apunta
+38120 La fotografia y las cifras de la partida
+38130 La fanfarria
+38142 Y la musica
+38150 HIT ANY KEY !
+38170 Otra partida
+38230 No lo llama nadie
+= LA PAUSA Y GRABAR
+38240 Pitido
+38270 PAUSE(ESC-key)
+38280 Espera ESC
+38330 A grabar
+= LOS CUATRO FINALES MALOS
+38340 President was died !
+38350 A-Train was broken !
+38360 Time out! over a year.
+38370 No money !. La condicion compara RP con la letra O, no con el cero, y NMF son las dos primeras letras de NM: las dos variables valen siempre 0
+38400 Espera el espacio, y otra partida
+38410 Pitido
+= GRABAR
+40010 Guarda el dinero en W1 y W2
+40020 SAVE THE MAP ? (Y/N)
+40050 Con otra tecla vuelve a la partida
+40090 OK ? (Y-key)
+40110 Hay que contestar Y otra vez
+40120 A la RAM con pila
+40340 BIOS KILBUF
+= LA FANFARRIA
+50000 Tres voces, en cuatro tramos
+50080 Q1$: la primera voz; S1$ y P1$, silencio
+50110 Este tramo lo pisa la linea siguiente
+50120 El que suena: igual que el anterior, con el volumen a 13 en la ultima nota
+= LA MUSICA
+50140 Ruido en la voz C
+50150 El tono del ruido
+50170 Tres voces: Q, la melodia; S, el bajo; P, la percusion
+50300 La melodia, en once tramos
+= LOS PITIDOS
+51000 El largo
+51010 El corto, al abrir el informe
+52140 Sin musica: prepara el sonido igual

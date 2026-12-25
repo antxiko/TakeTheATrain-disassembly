@@ -1,0 +1,49 @@
+B 0x8000 ===== EL TITULO =====
+L 0x8006 titulo  Los dibujos del rotulo a la VRAM, el rotulo y las dos lineas de texto
+L 0x80B3 escribe_titulo  El texto de C87B
+L 0x80C2 paleta  Los dieciseis colores del juego
+L 0x80DD pieza_titulo  La pieza A del rotulo, 8 x 8
+L 0x813D letra_titulo  La letra A
+L 0x819D espera_titulo  Espera a que acabe la orden del VDP
+L 0x81B6 situa_titulo  Columna D y fila E
+D 0x8086 0x80B3 texto_titulo  Copyright PONY CANYON INC. y START (space-key)
+D 0x81CD 0x81ED paleta_juego  Dieciseis colores: rojo y azul en un byte, verde en el otro
+F 0x81CD 2
+D 0x81ED 0x830B rotulo  26 x 11 piezas de 8 x 8
+F 0x81ED 26
+D 0x830B 0x976B piezas_rotulo  Las piezas, 32 por fila, 128 bytes por linea
+F 0x830B 32
+D 0x976B 0xA000 relleno_titulo  Relleno: lo que habia en la memoria al grabar la ROM
+F 0x976B 32
+B 0xA000 ===== EL FINAL =====
+L 0xA000 final  Los grises, el recuadro, la fotografia y su marco
+L 0xA00D pinta_final  La fotografia, de 128 x 106, en (8, 8) de la pagina 1
+L 0xA056 grises  Ocho grises en los colores 0 a 7; los demas no los toca
+L 0xA073 recuadro_gracias  Borra la pagina y pone el recuadro rojo de la derecha
+L 0xA0D7 marco_final  El marco de la fotografia
+L 0xA0EF borra_final  Rellena la pagina
+L 0xA10F rayas_final  Las cuatro rayas de un recuadro
+L 0xA15D espera_final  Espera a que acabe la orden del VDP
+L 0xA176 linea_final  LINE
+L 0xA181 rectangulo_final  HMMV
+L 0xA18C prepara_final  Los nueve registros comunes
+D 0xA1C4 0xBC44 foto_final  128 x 106 puntos de 4 bits
+F 0xA1C4 32
+D 0xBC44 0xC000 relleno_final  Relleno: lo que habia en la memoria al grabar la ROM
+F 0xBC44 32
+8006 R#14 = 1: tapa los dibujos del mapa con los del rotulo
+8016 5216 bytes
+8026 once filas
+802B columna 3, fila 4
+8042 veintiseis piezas
+80B3 hasta el 0
+80C5 dieciseis colores
+80FE la fila: 128 + 8 x (A / 32), en la pagina 0
+8134 ocho puntos a la derecha
+A019 R#14 = 2: la pagina 1
+A021 106 lineas
+A02A una linea son 128 bytes: segun sea par o impar
+A040 64 bytes por linea
+A05A 0x00, 0x11... 0x77: rojo, verde y azul iguales; la mitad de abajo del numero es el color
+A076 R#1 = 0x20: pantalla apagada mientras pinta
+A07E R#2 = 0x3F

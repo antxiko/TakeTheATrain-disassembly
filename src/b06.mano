@@ -1,0 +1,15 @@
+B 0x8000 ===== LA FOTOGRAFIA DEL PRINCIPIO, LA MITAD DE ARRIBA =====
+L 0x8000 foto_1  La paleta de grises y 96 lineas
+L 0x8007 copia_foto_1  A la pagina 1 de la VRAM
+L 0x8028 grises_1  Ocho grises en los colores 0 a 7; los demas no los toca
+D 0x8045 0xB045 foto_arriba  256 x 96 puntos de 4 bits
+F 0x8045 32
+D 0xB045 0xC000 relleno_foto_1  Relleno: lo que habia en la memoria al grabar la ROM
+F 0xB045 32
+8007 R#14 = 2
+8017 0x3000 bytes
+801D un byte, dos puntos
+802C el color
+8033 rojo y azul iguales
+8039 y verde
+803D el gris siguiente

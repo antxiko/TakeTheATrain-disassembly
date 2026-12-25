@@ -1,0 +1,186 @@
+B 0xC780 ===== LO QUE EL BASIC LLAMA CON USR (se copia a la RAM, a 0xC780) =====
+B 0xC780 Una tabla de saltos. Casi todas las entradas ponen la RAM en las paginas 0 y 1, llaman a la rutina de 0x3E00 y vuelven a dejar el BASIC.
+L 0xC8F7 apunta_ranuras  Guarda en C877 y C878 las ranuras con las que corre el BASIC
+L 0xC907 rehace_codigo  Vuelve a copiar del banco 4 el codigo de 0xCA00 en adelante
+L 0xC928 escribe_letra  La letra A en (C8A2, C8A3), 8 x 8, tapando
+L 0xC988 escribe_letra_calada  Lo mismo, con el color 0 transparente
+L 0xC9E8 espera_orden  Espera a que acabe la orden del VDP
+L 0xCA01 linea  LINE con lo que hay en C8A2 a C8A8
+L 0xCA0C rectangulo  HMMV con lo que hay en C8A2 a C8A8
+L 0xCA17 prepara_orden  Los nueve registros comunes, por R#17
+L 0xCA4F escribe  El texto de C87B, acabado en 0
+L 0xCA5E escribe_calado  El texto de C87B, sin tapar el fondo
+L 0xCA6D situa  Columna D y fila E, en letras de 8 x 8
+L 0xCA84 escribe_3_cifras  DE en tres cifras, con espacios delante
+L 0xCABF escribe_5_cifras  DE en cinco cifras, con espacios delante
+L 0xCB56 nada_2  Un `ret`
+L 0xCB57 resto_lee_tecla  Restos: leia una tecla en KB; no lo llama nadie
+L 0xCB6A a_cifras  DE en cinco cifras, a CAB8-CABC
+L 0xCBCB escribe_d  La letra D
+L 0xCBD8 usr_nada_1  Un `ret`; detras queda la llamada a 0x1E00 que ha dejado de usarse
+L 0xCBD9 resto_1E00  Restos: llamaba a 0x1E00, donde ahora esta el mapa
+L 0xCBE1 usr_nada_2  Un `ret`; detras queda la llamada a 0x1E03
+L 0xCBE2 resto_1E03  Restos: llamaba a 0x1E03, donde ahora esta el mapa
+L 0xCCD3 resto_800F  Restos: llamaba a 0x800F
+L 0xCD7C usr_nada_3  Un `ret`; detras queda la llamada a 0x8018
+L 0xCD7D resto_8018  Restos: llamaba a 0x8018
+L 0xCDE5 pon_ram  Paginas 0 y 1 a la RAM; sin interrupciones
+L 0xCDF4 pon_basic  Las ranuras del BASIC; con interrupciones
+L 0xCE02 usr_nada_4  Un `ret`
+L 0xCE2B intercambia  Cambia entre si C87D bytes de C87B y de C87F: las variables A0, A1 y A2
+L 0xCE67 pantalla_de_juego  SCREEN 5, los dibujos del banco 2 y la pagina de los recuadros
+L 0xCEB8 pon_modo  Los registros del VDP
+L 0xCEF3 pinta_informe  Los cuatro recuadros del informe, en la pagina 2, y sus rotulos
+L 0xD175 borra_pagina  Rellena de negro la pagina C8A4
+L 0xD195 paleta_y_borra  Borra la pagina y pone la paleta del banco 5
+L 0xD1AF ret_suelto  Un `ret`
+L 0xD1B0 lee_teclado  La tecla pulsada, a KB, con las letras traducidas a cifras y ordenes
+L 0xD286 ensena_mapa  Pone a la vista la pagina 1, el mapa
+L 0xD29C ensena_informe  Pone a la vista la pagina 2, el informe
+L 0xD2B5 vuelve_al_mapa  Pone a la vista la pagina 1 y la borra
+L 0xD2C9 mensaje_de_salida  La hora y la palabra de que un tren sale
+L 0xD2FE hay_partida  C8B8 = 255 si en la RAM con pila estan 55 y AA
+L 0xD32A graba  A la RAM con pila: lo que ha cambiado del mapa y todas las fichas
+L 0xD35E recupera  Al reves
+L 0xD388 partida_nueva  El mapa y las fichas, de la ROM
+L 0xD3BF pon_cartucho  Pone a la vista el cartucho, con la RAM con pila en 0x8000
+L 0xD3D0 graba_mapa  Recorre el mapa y guarda las casillas que pueden cambiar
+L 0xD3F2 recupera_mapa  Recorre el mapa y repone las casillas que pueden cambiar
+L 0xD415 se_guarda  Acarreo si la casilla es de las que se guardan: menos de 0x40, 0x80 a 0x8F y 0x98 a 0xAF
+L 0xD42A informe_empresa  Railes, puntos, estaciones y progreso
+L 0xD471 informe_cuentas  El dinero, y los gastos y los ingresos de ayer y de antes de ayer
+L 0xD4E8 se_puede_comprar  El rotulo de las teclas 0 a 5
+L 0xD4FA no_se_puede_comprar  El rotulo de que no se puede comprar
+L 0xD51F dinero_a_cifras  El dinero, ZS, en seis cifras y el signo
+L 0xD660 cifra_alta  La cifra de arriba de un byte
+L 0xD669 rotulo_sale  La palabra de que el tren del presidente anda
+L 0xD682 pregunta_nueva  NEW GAME (Y/N)
+L 0xD6A8 recuadro_medio  Un recuadro en el centro, sobre negro
+L 0xD70C recuadro_final  El recuadro de los finales
+L 0xD745 recuadro_grabar  El recuadro de grabar, sobre negro
+L 0xD7A9 recuadro_abajo  El recuadro de las preguntas del principio
+L 0xD7E2 borde  Las cuatro rayas blancas de un recuadro
+L 0xD830 nada_4  Un `ret`
+L 0xD831 rotulo_pausa  PAUSE(ESC-key)
+L 0xD857 rotulo_grabar  To be continued y SAVE THE MAP ? (Y/N)
+L 0xD8A4 final_presidente  President was died !
+L 0xD8F3 final_bueno  La fotografia, Thank you y las cifras de la partida
+L 0xDA4B rotulo_sin_grabar  NOT SAVE !
+L 0xDA6D rotulo_pulsa  HIT ANY KEY !
+L 0xDA8F final_tren_a  A-Train was broken !
+L 0xDACC final_plazo  Time out! over a year.
+L 0xDB0B final_dinero  No money !
+L 0xDB3E rotulo_ok  OK ? (Y-key)
+L 0xDB5F pregunta_musica  THEME MUSIC (Y/N)
+L 0xDB88 pinta_fotografia  La fotografia de la locomotora, de los bancos 6 y 7
+L 0xDBAA pinta_titulo  Borra y pinta el rotulo del banco 5
+L 0xDBC7 interrupciones_del_vdp  R#1 = 0x20: con interrupciones y la pantalla apagada
+D 0xC873 0xC883 ranuras_y_punteros  C873 y C874, las ranuras de la RAM; C877 y C878, las del BASIC; C87B, C87D y C87F, los tres punteros de trabajo; C881, el resultado de una pregunta
+D 0xC89E 0xC8A9 ranuras_y_vdp  C89E y C89F, ranuras con el cartucho; C8A0 y C8A1, con la RAM abajo; C8A2 a C8A8, los datos de la orden del VDP: X, Y, pagina, ancho, alto, color y direccion
+D 0xC8B8 0xC8B9 hay_partida_guardada  255 si la hay
+D 0xC8EF 0xC8F0 no_es_la_primera  Distinto de 0 despues de jugar: el BASIC no vuelve a borrar las teclas de funcion
+D 0xC8F0 0xC8F7 trabajo_recuadros  C8F0 a C8F2, cuentas de la pantalla del titulo; C8F3 a C8F6, las esquinas del recuadro
+D 0xC906 0xC907 byte_suelto  Un byte a 0 entre dos rutinas
+D 0xCAB7 0xCABF cifras  Las cifras que se van a escribir, y un 0 que cierra
+D 0xD0FA 0xD175 texto_informe_grande  Los rotulos del informe
+D 0xD2F7 0xD2FE texto_salida  El signo de hora y la palabra de la salida
+D 0xD46F 0xD471 texto_porcentaje  El signo de tanto por ciento
+D 0xD50C 0xD51F texto_compra  Los dos rotulos de comprar trenes, el 0 que se escribe detras de las cantidades y el signo del dinero
+D 0xD67D 0xD682 texto_sale  La palabra de que el tren del presidente anda
+D 0xD699 0xD6A8 texto_nueva  NEW GAME (Y/N)
+D 0xD848 0xD857 texto_pausa  PAUSE(ESC-key)
+D 0xD87F 0xD8A4 texto_grabar  To be continued y SAVE THE MAP ? (Y/N)
+D 0xD8CC 0xD8F3 texto_presidente  President was died ! y Retry (space-key)
+D 0xD9D6 0xDA4B texto_final  Thank you, YOUR RECORDS y las seis cifras
+D 0xDA62 0xDA6D texto_sin_grabar  NOT SAVE !
+D 0xDA81 0xDA8F texto_pulsa  HIT ANY KEY !
+D 0xDAB7 0xDACC texto_tren_a  A-Train was broken !
+D 0xDAF4 0xDB0B texto_plazo  Time out! over a year.
+D 0xDB33 0xDB3E texto_dinero  No money !
+D 0xDB52 0xDB5F texto_ok  OK ? (Y-key)
+D 0xDB76 0xDB88 texto_musica  THEME MUSIC (Y/N)
+D 0xDBD4 0xDF00 relleno_C780  Relleno: lo que habia en la memoria al grabar la ROM; tambien se copia
+C90D el banco 4
+C912 0xCA00 en adelante, en el banco 4
+C918 0x1200 bytes: hasta 0xDBFF
+C920 vuelve el BASIC
+C937 A x 8: la columna de la letra
+C949 la fila: 192 + 8 x (A / 32), en la pagina 0
+C97B 0xD0: HMMM
+C9DB 0x98: LMMM con TIMP
+CA04 0x70: LINE
+CA0F 0xC0: HMMV
+CA6F por ocho
+CA79 por ocho
+CA87 las centenas
+CAA0 si las centenas y las decenas son 0, otro espacio
+CB81 las decenas de millar
+CB93 los millares
+CBA5 las centenas
+CBB5 las decenas
+CBC4 y las unidades
+CDE6 sin interrupciones: la BIOS no esta
+CE03 lo gastado al comprar un tren
+CE5D cuenta los bytes
+CE78 desde la direccion 0x4000 de la VRAM, por el R#14
+CE81 el banco 2: los 256 dibujos y las 256 letras
+CEA0 la pagina 2 es la del informe
+CEB8 R#0 = 6: SCREEN 5
+CEC0 R#1 = 0x60
+CEC8 R#9 = 0x80: 212 lineas
+CED0 R#8 = 0x0A: sin sprites
+CED8 R#7: el borde
+CEE2 R#2 = 0x3F: a la vista la pagina 1
+CEEA R#14 = 1
+D19C el banco 5
+D1BD J, 1: abajo a la izquierda
+D1CA K, 2: abajo
+D1D7 L, 3: abajo a la derecha
+D1E4 U, 4: a la izquierda
+D1F1 I, 5: parado
+D1FE O, 6: a la derecha
+D20A N y los dos puntos, 0x2A
+D216 coma y punto y coma, 0x2B: construir una estacion
+D222 M, 0x2D: quitarla
+D22A E, 0x1E: arriba
+D236 C, 0x1F: abajo
+D242 R, 0x2B: construir una estacion
+D24E V, 0x2D: quitarla
+D25A D, 0x2E: los ajustes de noche
+D266 S, 0x1D: el anterior
+D272 F, 0x1C: el siguiente
+D27E a la variable KB del BASIC
+D281 BIOS KILBUF: las que esten esperando se pierden
+D305 la firma: 55 y AA
+D333 la RAM en la pagina 1, y la de pila en la 2
+D33E las fichas: 0x6E00 a 0x7ACF, 3280 bytes, a 0x8C60
+D349 la firma, lo ultimo
+D372 de 0x8C60 a 0x6E00
+D393 el mapa: 0x2000 bytes del banco 0
+D3A9 las fichas: 4603 bytes del banco 0
+D3CA 0x10: la RAM con pila
+D3D0 seis casillas de cada fila no son mapa
+D3D3 el primer byte guardado, en 0x8010
+D3D7 desde la fila 1, columna 1
+D3DA 254 filas
+D3DC 26 columnas
+D3E2 si no cambia nunca, no la guarda
+D415 menos de 0x40: suelo, vias, estaciones y montones
+D418 de 0xB0 en adelante, no
+D41B de 0x40 a 0x7F, bosque y agua, no
+D41F de 0x80 a 0x8F, casas, si
+D422 de 0x90 a 0x97, no
+D426 de 0x98 a 0xAF, si
+D536 el signo de ZS: bit 7 del primer byte
+D53D un guion
+D542 el exponente: 6, seis cifras enteras
+D58B cinco
+D5CB cuatro
+D600 tres
+D62B dos
+D64B una
+D8F7 el banco 5
+D8FC la fotografia del final y la paleta de grises
+DB8C el banco 6: la mitad de arriba y la paleta de grises
+DB97 el banco 7: la de abajo
+DBB1 el banco 5: la paleta y el rotulo

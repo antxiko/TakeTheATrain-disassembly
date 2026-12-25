@@ -1,0 +1,3 @@
+D 0xB000 0xC000 relleno_banco_3  Relleno: lo que habia en la memoria al grabar la ROM
+F 0xB000 32
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

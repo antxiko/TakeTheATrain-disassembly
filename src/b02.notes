@@ -1,0 +1,6 @@
+B 0x4000 ===== LOS DIBUJOS (el banco se ve en 0x4000 mientras corre el BASIC y en 0x8000 cuando se copia a la VRAM) =====
+D 0x4000 0x6000 dibujos  256 dibujos de 8 x 8 a 16 colores: 32 por fila, 8 filas, 128 bytes por linea
+F 0x4000 32
+D 0x6000 0x8000 letras  256 letras de 8 x 8 a 16 colores, igual
+F 0x6000 32
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

@@ -1,0 +1,26 @@
+48445900 Empieza la partida
+118136486 El lazo del tren 4 y la estacion del almacen (22,245)
+148311461 Coge el primer monton de la estacion de salida
+276824058 El lado del ovalo que sube y la estacion norte (17,218)
+456068876 El lado del ovalo que baja, casi entero
+583306284 La estacion sur (14,246)
+657460967 El ovalo, cerrado
+767237417 Une la via del tren de pasajeros 3: saldra a las 24 horas
+788942681 Une la via del tren de pasajeros 2: saldra a las 24 horas
+809320276 Une la via del tren de pasajeros 1: saldra a las 24 horas
+831030598 Une la via del tren de pasajeros 0: saldra a las 24 horas
+1025223530 De noche: en el punto (17,216), los trenes 0 a 3 giran
+1088992451 La via llega a la fila 202
+1528688140 La via llega a la fila 177
+2110260812 La via llega a la fila 152
+2750305141 La via llega a la fila 127
+3514852395 La via llega a la fila 102
+4396991924 La via llega a la fila 77
+5439508013 La via llega a la fila 53
+6646221033 La via llega a la fila 35
+7889079654 El lazo de la ciudad y su estacion (17,32)
+8039305728 De noche: el tren 0 sigue recto en el ovalo y gira en el lazo
+8794020014 Llega el tren 0: la estacion crece y el campo de (19,25) desaparece
+8993258969 La via llega a (18,11): saldra el tren del presidente
+9016234943 El tren A se aparta a (20,21)
+9975265530 El tren del presidente llega a (18,9)

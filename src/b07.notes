@@ -1,0 +1,10 @@
+B 0x8000 ===== LA FOTOGRAFIA DEL PRINCIPIO, LA MITAD DE ABAJO =====
+L 0x8000 foto_2  84 lineas mas, donde se habia quedado el banco 6
+D 0x8011 0xAA21 foto_abajo  256 x 84 puntos de 4 bits y 16 bytes que asoman en la linea 180
+F 0x8011 32
+D 0xAA21 0xC000 relleno_foto_2  Relleno: lo que habia en la memoria al grabar la ROM
+F 0xAA21 32
+C 0x8000 10.768 bytes
+C 0x8006 sigue por donde iba la VRAM
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---
+C 0x8007 a la VRAM

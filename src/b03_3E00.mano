@@ -1,0 +1,451 @@
+B 0x3E00 ===== LA PARTIDA, EN CODIGO MAQUINA (se copia a la RAM, a 0x3E00) =====
+B 0x3E00 Una tabla de saltos y las rutinas a las que van. El programa en BASIC no llega aqui directamente: pasa por 0xC780.
+L 0x3F28 pinta_fina  Copia el dibujo A0 al punto (A1 x 4, A2 x 4) de la pagina C8A4
+L 0x3F2E pinta_celda  Copia el dibujo A0 a la casilla (A1, A2) de la ventana, salvo que sea uno de los diez camuflados
+L 0x3F51 copia_fina  HMMM de 8 x 8 desde la pagina 0
+L 0x3FB2 copia_celda  HMMM de 8 x 8 a la casilla de la ventana, en la pagina 1
+L 0x4018 espera_vdp  Espera a que acabe la orden del VDP y deja R#17 en 32, para escribir la siguiente
+L 0x4039 resto_pc88_trozo  Restos: copia 2 x 8 bytes a los tres planos de color del PC-8801 (puertos 5C a 5F)
+L 0x405F pinta_fina_calada  Como pinta_fina, pero el color 0 no tapa
+L 0x4065 pinta_celda_calada  Como pinta_celda, pero el color 0 no tapa
+L 0x4088 copia_fina_calada  LMMM de 8 x 8 con TIMP
+L 0x40E9 copia_celda_calada  LMMM de 8 x 8 con TIMP a la casilla de la ventana
+L 0x414F resto_pc88_mascara  Restos: dibujo de 16 x 8 con mascara en los tres planos del PC-8801
+L 0x4196 resto_pc88_direccion  Restos: direccion en la pantalla del PC-8801 (0xC000, 80 bytes por linea)
+L 0x41B6 resto_pc88_direccion_2  Restos: lo mismo, con otro alto de fila
+L 0x41ED guarda_variables  Copia 40 variables del BASIC, de BM a T1 del informe, a la ficha 0x7A80
+L 0x4204 nada  Un `ret`: a el van los huecos de la tabla de saltos
+L 0x4205 recupera_variables  Al reves: de 0x7A80 a las variables del BASIC
+L 0x421F borra_pantalla  Rellena la pagina 1 entera del color 1
+L 0x4266 pide_ventana  C881 = 0 si hay que borrar la parte derecha antes de escribir; la da por borrada
+L 0x427E borra_nada  Un `ret`: aqui borraba la pantalla el PC-8801
+L 0x427F resto_pc88_borra  Restos: borra los tres planos del PC-8801 a golpe de `push`
+L 0x42C4 borra_panel  Borra el panel de la derecha si hace falta
+L 0x4317 borra_lista  Borra solo la lista de trenes del panel
+L 0x436D sin_color  Un `ret`: ponia el color en otra version
+L 0x436E resto_color  Restos: llama a la entrada 0xC78C, que tampoco hace nada
+L 0x437A guarda_punteros  Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+L 0x438D recupera_punteros  Los saca
+L 0x43A0 multiplica  DE = D x E, sumando
+L 0x43B5 resto_borra_filas  Restos: escribe B filas de espacios
+L 0x43D1 altavoz_arriba  Sube el bit de la tecla (puerto AA)
+L 0x43D7 altavoz_abajo  Lo baja
+L 0x43E7 pitido  B0 ondas en el altavoz del teclado: B1 y B2, lo que duran la mitad de arriba y la de abajo
+L 0x440B pausa_alta  Lo que dura la mitad de arriba
+L 0x4411 pausa_baja  Lo que dura la mitad de abajo
+L 0x4425 pinta_mapa  Pinta las 25 filas de la ventana y los trenes que se vean
+L 0x4437 pinta_filas  E filas de mapa a partir de la D de la ventana
+L 0x449D pinta_trenes  Los ocho trenes, cada uno donde este
+L 0x44C3 trenes_en  MF = cuantos trenes tocan la casilla (A1, A2), y los repinta
+L 0x4545 carga_tren_p  Carga el tren TN guardando los punteros
+L 0x454F repinta_tren  Pinta el tren TN sin que cuente como gasto
+L 0x4571 mueve_ventana  Sube o baja la ventana ocho filas
+L 0x45BE pinta_tren  Borra la casilla que deja el tren y pinta sus dos coches
+L 0x462B pinta_coches  Los dos coches, si se ven; y si el tren anda, un punto de gasto
+L 0x474C dibujo_de_carga  El dibujo del coche de atras segun el tipo de tren
+L 0x4772 teclas_generales  Las teclas que valen siempre, el fin del plazo y el paso al tren siguiente
+L 0x4816 desplaza  Guarda el tren y mueve la ventana
+L 0x4834 fin_de_plazo  Suceso 4: ha pasado el ano
+L 0x4838 suceso_pausa  Suceso 2: ESC
+L 0x483C suceso_parar  Suceso 99: CTRL+P
+L 0x4840 suceso_grabar  Suceso 3: Q
+L 0x4842 pon_suceso  WN = D, si no habia otro
+L 0x484E tecla_ajustes  La tecla D: de los trenes a los ajustes y al reves
+L 0x4871 pinta_panel  El panel que toque: ajustes de noche, o el de siempre
+L 0x48A9 avanza_reloj  Media hora mas; a medianoche cierra las cuentas del dia
+L 0x49B2 pinta_fecha  El dia y la hora, abajo a la derecha, a las horas en punto
+L 0x49EE color_de_ahora  Pone el color del suelo que toca a la hora que es
+L 0x4A04 color_amanecer  A las 5: el suelo, azul; se acaba la noche
+L 0x4A1F color_dia  A las 7: el suelo, arena
+L 0x4A30 color_tarde  A las 17: el suelo, naranja
+L 0x4A41 color_noche  A las 19: el suelo, negro; empieza la noche
+L 0x4A62 mueve_tren  Un paso de un tren: la salida, la via, los puntos y la estacion
+L 0x4BEE hora_de_salida  TS = medias horas que espera en la estacion
+L 0x4C38 da_la_vuelta  Cambia la cabeza por la cola
+L 0x4C66 carga_en_el_almacen  Un tren de mercancias vacio carga 25 railes en las vias 22 y 23 de la salida
+L 0x4D0F pone_material  Un dibujo de la carga del almacen, con el altavoz abajo
+L 0x4D14 quita_material  Un dibujo de la carga del almacen, con el altavoz arriba
+L 0x4D37 mira_la_meta  Si el tren del presidente toca (18, 9), suceso 1
+L 0x4D6E pinta_si_se_ve  Pinta A0 en la casilla (A1, A2) del mapa si cae en la ventana
+L 0x4D9B carga_material  Coge un monton de 25 railes de la estacion
+L 0x4E45 busca_monton_v  El primer monton de una estacion vertical, a su izquierda
+L 0x4E6B busca_monton_h  El primer monton de una estacion horizontal, encima
+L 0x4E9B descarga_material  Deja 25 railes en la estacion
+L 0x4F19 busca_hueco_v  El primer hueco libre a la izquierda de una estacion vertical
+L 0x4F6F busca_hueco_h  El primer hueco libre encima de una estacion horizontal
+L 0x4FC2 hueco_sin_tren  D = trenes que hay en el hueco (D, E) contado desde el tren
+L 0x4FF2 panel_con_pitido  Pita, borra y pinta el panel de siempre
+L 0x500D panel_normal  El panel de siempre: INS y DEL, la carga y las ordenes
+L 0x50B7 marco  El marco verde del panel
+L 0x50FB panel_ins_del  Las palabras INS y DEL, con la que manda en negativo
+L 0x5195 resalta_ins  Invierte la fila de INS
+L 0x51E0 resalta_del  Invierte la fila de DEL
+L 0x522B pinta_carga  La carga del tren A, en toneladas: 10 por rail
+L 0x5278 pinta_signo  El dibujo C87F en el panel
+L 0x5292 resto_pinta_signo  Restos: lo mismo tapando lo de debajo; no lo llama nadie
+L 0x52CD mira_al_lado  MF = lo que hay en el mapa en la direccion MF desde el tren; 255 si cae fuera de la ventana
+L 0x5324 avanza_el_A  El tren A da un paso en la direccion M1; si llega a una estacion, carga o descarga
+L 0x53CA apunta_punto  Da de alta el punto donde esta el tren, si no lo estaba
+L 0x5408 borra_punto  Da de baja el punto donde esta el tren
+L 0x5425 marcha_de_noche  De noche el tren A sigue por la via en la direccion RJ
+L 0x5527 turno_de_noche  Con el informe abierto o de noche: mueve el tren A una vez de cada cuatro
+L 0x55A8 panel_ajustes  El panel de los puntos y las estaciones
+L 0x5639 lista_segun_cursor  La lista que toque: puntos o estaciones
+L 0x5659 quita_cursor_ajustes  Quita el cursor de los ajustes
+L 0x566E turno_de_ajustes  Una tecla del modo de ajustes
+L 0x574A salta_a  Lleva el cursor al punto o estacion siguiente (0x1C) o anterior (0x1D), si se ve
+L 0x57D8 cambia_un_punto  RETURN sobre un punto: recto o desviado para el tren elegido
+L 0x5852 cambia_un_horario  RETURN sobre una estacion: la salida siguiente para el tren elegido
+L 0x58A2 pinta_cursor_ajustes  El cuadro del cursor
+L 0x58C8 repinta_debajo  Lo que tapaba el cursor
+L 0x5904 elige_tren  Las teclas 0 a 6: la fila de la lista
+L 0x5951 pinta_flecha  La flecha de la fila elegida
+L 0x5979 lista_de_puntos  Como tiene cada tren ese punto
+L 0x5A0B lista_de_estaciones  A que hora sale cada tren de esa estacion, y las casas que tiene cerca
+L 0x5AA3 pinta_salida  La salida: HH, 06, 12, 18 o 21
+L 0x5B2D nada_3  Un `ret`
+L 0x5B54 cierra_informe  Quita el informe y repinta el mapa
+L 0x5B77 abre_informe  Pone en el informe los trenes y sus cargas
+L 0x5B95 refresca_informe  Repinta el tren que toca
+L 0x5BC2 informe_trenes  Los dibujos de los seis trenes del informe
+L 0x5C8D informe_coche_1  El coche de delante
+L 0x5CB1 informe_coche_2  El coche de atras
+L 0x5CFB informe_cargas  La carga de los seis trenes
+L 0x5D2F informe_carga  La carga del tren E: pasajeros, o toneladas
+L 0x5E03 informe_dinero  Los gastos y los ingresos de hoy
+L 0x5E22 informe_cantidad  Una cantidad con un 0 detras: el juego cuenta de diez en diez
+L 0x5E52 camufla  Si la casilla es una de las diez camufladas, DE = lo que se ensena y C881 = 1
+L 0x5F14 coge_el_A  Guarda el tren de turno y carga el tren A
+L 0x5F37 tecla_ins_del  INS y DEL eligen; el espacio cambia de uno a otro. MF = 1 si la tecla es de construir
+L 0x5F73 direccion_pedida  RD = la cifra de la tecla; MF = lo que hay alli
+L 0x5F8E levanta_via  Quita la via donde esta el tren y la carga
+L 0x5FE2 alta_o_baja_punto  Segun el dibujo que va a quedar, da de alta o de baja el punto
+L 0x6003 tiende_via  Pone la via A0 donde esta el tren y la descuenta de la carga
+L 0x6048 empalma  Une la via a la que ya habia en la casilla de llegada
+L 0x6091 pinta_mensaje  Escribe el mensaje MS y lo quita al cabo de cinco vueltas
+L 0x61DF gasto_marcha  1: un tren que anda
+L 0x61E5 gasto_ajuste  1: cambiar un punto o un horario
+L 0x61EB gasto_tender  1: tender un rail
+L 0x61F1 gasto_levantar  2: levantar un rail
+L 0x61F7 gasto_mover_carga  4: cargar o descargar 25 railes en una estacion
+L 0x61FD gasto_material  50: comprar 25 railes en el almacen
+L 0x6203 gasto_tren  200: comprar un tren
+L 0x6209 gasto_grua  100: retirar un tren accidentado
+L 0x620F gasto_estacion  400: construir una estacion
+L 0x6215 gasto_quitar_estacion  200: quitar una estacion
+L 0x621B gasto_accidente  1800 mas 51 por pasajero
+L 0x622F danos  Lo que cuesta lo que habia en la casilla del accidente, y lo que queda
+L 0x626D deja_solar  La casilla se queda vacia
+L 0x628D suma_gasto  QM = QM + DE, sin pasar de 30.000
+L 0x62BB escribe_mapa  Mapa(A1, A2) = A0
+L 0x62C7 direccion_del_mapa  C87B = 0x1E00 + 32 x A2 + A1
+L 0x62F1 lee_mapa  A0 = mapa(A1, A2)
+L 0x62FF escribe_punto  Alta, cambio o baja de una ficha de punto
+L 0x6385 lee_punto  PD = la posicion del punto para el tren PT; 0xFFFF si no hay punto
+L 0x63DE busca_ficha_punto  La ficha con esa casilla, o la primera libre
+L 0x6451 escribe_estacion  Alta (SF 0), cambio (SF 1) o baja (SF 255) de una ficha de estacion
+L 0x6519 cuenta_casas  E = casas (0x80 a 0x8F) en 11 columnas por 9 filas alrededor
+L 0x65B1 lee_estacion  SI, SH y SS de la estacion que hay ahi; SF = 1 si no hay
+L 0x662F copia_vecinas  Las 25 casillas de alrededor, a la matriz S del BASIC
+L 0x6660 siguiente_fila  Una fila mas abajo
+L 0x666A copia_cinco  Cinco casillas a la matriz
+L 0x6681 busca_solar  En espiral, la primera casilla vacia o con un campo; MF = 1 si no hay
+L 0x67DD solar_en_columna  Prueba con la columna nueva
+L 0x67EB solar_en_fila  Prueba con la fila nueva
+L 0x67FF es_solar  C881 = 1 si la casilla esta vacia o es de 0xA0 a 0xAF
+L 0x6823 busca_ficha_estacion  La ficha con esa casilla, o la primera libre
+L 0x6896 guarda_tren  Las 16 variables del tren, a su ficha
+L 0x68B0 carga_tren  Las 16 variables del tren, desde su ficha
+L 0x68CB busca_choque  TZ = 1 + el tren con el que choca, o 0
+L 0x68E5 ficha_del_tren  C87B = 0x7A00 + 16 x TN
+L 0x6905 choque_de_frente  Dos trenes en la misma casilla
+L 0x692C choque_con  Mira si algun tren tiene la cabeza o la cola en C87F
+L 0x6990 choque_en_aspa  Dos trenes que se cruzan en diagonal
+L 0x6A27 busca_cursor  El punto o estacion donde esta el cursor, el siguiente o el anterior
+L 0x6A9B ficha_anterior  La casilla mas alta de las que van antes
+L 0x6B12 ficha_siguiente  La casilla mas baja de las que van despues
+L 0x6B88 ficha_exacta  La de esa misma casilla
+L 0x6BBF cuenta_fichas  NP y NS: puntos y estaciones que hay
+L 0x6BF2 cuenta_tramo  Cuantas fichas de 16 bytes no estan vacias
+D 0x3F26 0x3F28 trabajo_pc88  Dos bytes de trabajo del codigo del PC-8801
+D 0x4374 0x437A pila_pc88  Donde el codigo del PC-8801 guardaba SP
+D 0x43DE 0x43E7 espacios  Ocho espacios
+D 0x4421 0x4425 trabajo_pitido  Duracion de cada mitad de la onda y dos bytes de trabajo
+D 0x4771 0x4772 sin_pitar  1 mientras se mueve la ventana: el panel se repinta sin pitar
+D 0x49EA 0x49EE texto_dia_hora  Los signos de dia (07) y hora (0A)
+D 0x4FF1 0x4FF2 via_de_antes  La via donde estaba el tren A
+D 0x50ED 0x50FB texto_marco  Las filas de arriba y de abajo del marco verde
+D 0x5189 0x5195 texto_ins_del  INS, DEL y tres espacios
+D 0x52AC 0x52CD texto_panel  Las palabras del panel de siempre
+D 0x55A6 0x55A8 tren_elegido  El tren elegido en la lista y el de antes
+D 0x5A05 0x5A0B texto_puntos  La palabra de la lista de puntos
+D 0x5B2E 0x5B54 texto_estaciones  Las palabras de la lista de estaciones y las cinco salidas
+D 0x5E3D 0x5E52 texto_informe  Los signos y los espacios del informe
+D 0x6112 0x6113 mensaje_de_ahora  El mensaje que se acaba de pedir
+D 0x6113 0x61DF mensajes  Los 17 mensajes, en dos filas de cinco letras cada uno
+F 0x6113 6
+D 0x62A6 0x62BB trabajo_mapa  Trabajo de las rutinas de fichas y del mapa
+D 0x6C31 0x6E00 relleno_3E00  Relleno: lo que habia en la memoria al grabar la ROM
+3F32 lo que hay que ensenar no es lo del mapa?
+3F43 pinta con el dibujo de camuflaje
+3F51 R#14 = 3: la pagina 0 de los dibujos
+3F5C A0 x 8: columna del dibujo
+3F75 fila del dibujo: 128 + 8 x (A0 / 32)
+3FAD 0xD0: HMMM
+400F 0xD0: HMMM
+3FE2 la columna 1 del mapa es la primera de la ventana
+40E4 0x98: LMMM con TIMP
+414A 0x98: LMMM con TIMP
+4018 el registro de estado 2
+4022 CE: orden en marcha
+404A dos bytes por fila
+414F con el informe abierto no pinta
+41F4 40 variables
+420C 40 variables
+4261 0xC0: HMMV
+426D ya estaba borrado?
+43AB suma E tantas veces como diga D
+43F8 abajo
+4418 diez vueltas por unidad
+4425 la primera fila de la ventana
+442F 25 filas
+447B 26 columnas
+44FF la cabeza
+450F la cola; la del tren A no cuenta
+457F ocho filas hacia el norte
+4587 por encima del principio del mapa no
+458D no deja mirar mas de 12 filas mas alla de lo mas al norte que ha llegado el tren A
+459C ocho filas hacia el sur
+45AA el mapa acaba en la fila 255
+45D8 la casilla de la que sale: si es donde sigue, no la borra
+4696 TD 0 (accidentado) o 5 (parado): no gasta
+46A5 un punto de gasto por paso
+46AE se ha movido un tren que no es el A
+4738 la fila mas al norte a la que ha llegado el tren A: la del progreso
+4745 la nueva es menor: la apunta
+476D el tren del presidente
+477A con el informe abierto no se mueve la ventana
+4784 arriba
+4791 abajo
+479E la tecla D
+47AB ESC
+47B8 CTRL+P
+47C5 Q
+47D2 q
+47E3 365: el dia 366 se acaba el plazo
+47F6 la tecla, gastada
+480C el siguiente tren
+4842 solo si no hay otro suceso
+4879 1 y 1: ajustes y noche
+48B0 solo a medianoche
+48B6 los ingresos de ayer pasan a ser los de hace dos dias
+48BE los de hoy, a ayer
+48C6 los gastos, igual
+48D9 hoy empieza a cero
+48E9 el dia 334, aviso de que queda un mes
+48F6 mensaje 3
+490F dos medias, una hora
+492A 24 horas, un dia
+4939 a las 5
+4949 a las 7
+4956 a las 17
+4963 a las 19
+4975 con el informe abierto, lo cierra al cambiar entre dia y noche
+4993 y si estaba en los ajustes, vuelve al panel
+4A06 el color 10 de la paleta
+4A0A rojo 1, azul 7
+4A0E verde 0
+4A25 rojo 5, azul 1
+4A29 verde 5
+4A36 rojo 7, azul 1
+4A3A verde 2
+4A4B DN = 1
+4A5B de noche el tren A empieza parado
+4A62 el tren A no se mueve solo
+4A6A accidentado
+4A72 parado en la salida
+4A7E marcha atras hacen falta dos turnos por paso: va a mitad de velocidad
+4A8E una media hora menos
+4A99 la cola pasa a ser lo que se borra
+4AA5 y la cabeza, la cola
+4AC6 la casilla de delante
+4ADE la estacion, si la hay
+4AF8 hay estacion: se queda
+4B06 la hora a la que sale
+4B2A la via que hay alli
+4B33 a donde lleva esa via viniendo en esa direccion
+4B45 no hay via: descarrila
+4B4B si la suma es 10, es la direccion contraria: fin de via
+4B57 un punto: hay otra salida
+4B6A MF = 2: descarrilado
+4B8C la posicion del punto para este tren
+4B95 0, por la principal
+4B99 por la otra
+4BB3 un tren de mercancias mira si esta en el almacen
+4BC5 el del presidente mira si ha llegado
+4BDD un tren que anda se oye: 7 ondas
+4BF4 0, HH: espera tres medias horas
+4BF8 cada valor, seis horas mas: 6, 12, 18
+4C0D el cuarto, 21
+4C13 las horas que faltan
+4C1D si ya ha pasado, manana
+4C27 en medias horas
+4C30 y si es y media, una menos
+4C6A fila 249
+4C73 columna 21 o mas
+4C7C ha de ir vacio
+4C85 y subiendo
+4CA8 25 railes
+4D28 pausa
+4D3B columna 18
+4D43 fila 9
+4D58 si no hay otro suceso
+4D5F ni ha llegado ya antes
+4DC6 encima de la via hay una estacion horizontal (0x31)?
+4DD5 el monton esta dos columnas a la izquierda
+4DF3 el monton esta dos filas mas arriba
+4E05 queda hierba
+4E1E 25 mas
+4E43 CS = 1: suena la campanilla de cargar
+4E4D 0x36: un monton
+4E95 no hay ninguno
+4ED5 un monton: 0x36
+4EF2 25 menos
+4F15 CS = 2: suena la de descargar
+4F22 vacia o con hierba
+4F69 no hay sitio
+52DB la casilla de al lado
+52F4 fila de la ventana
+531C 255: fuera de la ventana
+538C hay estacion?
+539A con menos de 25 y en INS, coge un monton
+53AA con 25 o mas y en DEL, lo deja
+53DA si no existe, todas las posiciones a 0
+5411 PT = 255: baja
+5429 las teclas 1 a 9 cambian el rumbo
+544D 5, parado
+546F menos de 8: no hay via
+5497 si no es un punto, sigue la curva; en un punto vale la direccion pedida
+54AF si haria falta una via distinta, por ahi no se sale
+54C9 lo que hay delante tiene que ser via
+5508 si ha llegado a un punto (0x10 a 0x1F), se para
+551C mensaje 12
+5520 se queda parado
+552F de dia no
+553A una vez de cada cuatro
+567F si el cursor no se ve, a la primera fila de la ventana
+56A7 busca el anterior
+56BB y el siguiente
+56D2 no hay ninguno
+56E8 RETURN
+56F3 0x1C y 0x1D: el siguiente y el anterior
+56F9 0x2A, la N, y las cifras 0 a 5
+574D guarda donde estaba, por si no hay otro a la vista
+57E6 la primera ficha no cuenta: es la del tren
+582C 0xD6, la flecha recta; 0xD7, la desviada
+5911 la N hace de tren 6
+591E deja la fila de antes sin flecha
+5AA6 0: HH
+5ADF 1: las 6
+5AF5 2: las 12
+5B0B 3: las 18
+5B21 4: las 21
+5B57 borra todo
+5D6A 2: el tren no esta comprado
+5D90 las mercancias, 25 o nada
+5D9E por diez
+5E5B el cursor nunca se camufla
+5E72 fila 130, 127, 75 o 76
+5E80 (23, 130)
+5E8A (15, 127)
+5E94 (18, 75)
+5EBC (18, 76)
+5F3F DEL
+5F43 INS
+5F47 espacio
+5F68 construir una estacion
+5F6C quitarla
+5F77 de cifra a direccion
+5F91 un rail mas a bordo
+5F99 queda vacio
+5FCA un rail menos en el mapa
+5FE6 de 0x10 a 0x1F, los puntos
+6014 la via
+601D un rail menos a bordo
+6032 un rail mas en el mapa
+6055 de 0x28 a 0x2F, un final de via
+605F la direccion contraria a la que lleva
+606C la via que las une
+6076 vale solo si es una via sencilla
+6098 no hay mensaje nuevo
+60A7 solo cuenta con el tren 0
+60B0 se acaba: el mensaje 0 son espacios
+60C5 no hay mas que 17
+60C7 dura cinco vueltas
+60D0 12 bytes por mensaje
+60FC con un mensaje de verdad, pita
+621F 51 por pasajero
+6224 y 1800
+623E menos de 8: la quita, sin coste
+6243 las vias se quedan como estan
+6248 de 0x30 a 0x35, una estacion: 110
+624D 0x36, un monton: se pierde, sin coste
+6252 entre 0x37 y 0x7F, bosque y agua: 140, y siguen ahi
+6257 de 0x80 a 0x8F, una casa: 420, y desaparece
+625C de 0x90 a 0xAF, 140, y desaparece
+627B 140
+6281 420
+6287 110
+6291 30.000
+62C7 32 casillas por fila
+62D4 mas alla de 0x5000 vuelve al principio
+62E2 el mapa empieza en 0x1E00
+62FF las fichas de los puntos: 0x6E00 a 0x75FF, 128 de 16 bytes
+6325 PT: 0, alta; 1 a 14, el tren que cambia; 15 o mas, baja
+6335 la fila y la columna
+6379 0, 1 y vuelta a 0
+638C 0xFFFF: no hay
+63D1 la posicion para ese tren
+63FE la primera libre se apunta, por si no aparece
+6428 no cabe
+6451 las fichas de las estaciones: 0x7600 a 0x79FF, 64 de 16 bytes
+647E cuenta las casas
+64BE y las deja en el ultimo byte
+64C6 baja: 16 ceros
+64DA el progreso de la estacion, en los bytes 13 y 14
+64FC cinco salidas: 0 a 4
+652E el principio de la fila
+653A cinco columnas a cada lado
+654D hasta la 27
+6564 cuatro filas mas arriba
+656E nueve filas
+6580 de 0x80 a 0x8F, casa
+6644 la esquina: dos filas arriba y dos columnas a la izquierda
+6685 pasos de este lado de la espiral
+66A5 fuera por la izquierda
+66B2 no mas alla de la columna 26
+66EE hacia el este
+6710 hacia el sur
+6746 hacia el oeste
+6767 hacia el norte
+679F dieciseis vueltas de lado como mucho
+67E1 columnas 1 a 27
+6812 0xA0 a 0xAF, un campo, tambien vale
+68A1 una variable del BASIC cada cinco bytes
+68F5 mas de 7: usa la 0
+6905 un tren accidentado no choca: para eso esta la grua
+6910 la cabeza
+691C y la cola, salvo en el tren A
+6943 es el mismo tren?
+6954 la cola de los demas, menos la del tren A
+698A TZ = tren + 1
+6990 compara los centros de los dos: cabeza mas cola
+6A3A 0x1C, el siguiente; 0x1D, el anterior
+6A93 no hay: 255 o 254
+5EC6 (19, 76)
+5ED0 (20, 76)
+5EDA (21, 76)
+5E9E (19, 75)
+5EA8 (20, 75)
+5EB2 (21, 75)
+69C2 el tren A no tiene cola: se apunta la cabeza

@@ -1,0 +1,2859 @@
+B 0x3E00 ===== LA PARTIDA, EN CODIGO MAQUINA (se copia a la RAM, a 0x3E00) =====
+B 0x3E00 Una tabla de saltos y las rutinas a las que van. El programa en BASIC no llega aqui directamente: pasa por 0xC780.
+L 0x3F28 pinta_fina  Copia el dibujo A0 al punto (A1 x 4, A2 x 4) de la pagina C8A4
+L 0x3F2E pinta_celda  Copia el dibujo A0 a la casilla (A1, A2) de la ventana, salvo que sea uno de los diez camuflados
+L 0x3F51 copia_fina  HMMM de 8 x 8 desde la pagina 0
+L 0x3FB2 copia_celda  HMMM de 8 x 8 a la casilla de la ventana, en la pagina 1
+L 0x4018 espera_vdp  Espera a que acabe la orden del VDP y deja R#17 en 32, para escribir la siguiente
+L 0x4039 resto_pc88_trozo  Restos: copia 2 x 8 bytes a los tres planos de color del PC-8801 (puertos 5C a 5F)
+L 0x405F pinta_fina_calada  Como pinta_fina, pero el color 0 no tapa
+L 0x4065 pinta_celda_calada  Como pinta_celda, pero el color 0 no tapa
+L 0x4088 copia_fina_calada  LMMM de 8 x 8 con TIMP
+L 0x40E9 copia_celda_calada  LMMM de 8 x 8 con TIMP a la casilla de la ventana
+L 0x414F resto_pc88_mascara  Restos: dibujo de 16 x 8 con mascara en los tres planos del PC-8801
+L 0x4196 resto_pc88_direccion  Restos: direccion en la pantalla del PC-8801 (0xC000, 80 bytes por linea)
+L 0x41B6 resto_pc88_direccion_2  Restos: lo mismo, con otro alto de fila
+L 0x41ED guarda_variables  Copia 40 variables del BASIC, de BM a T1 del informe, a la ficha 0x7A80
+L 0x4204 nada  Un `ret`: a el van los huecos de la tabla de saltos
+L 0x4205 recupera_variables  Al reves: de 0x7A80 a las variables del BASIC
+L 0x421F borra_pantalla  Rellena la pagina 1 entera del color 1
+L 0x4266 pide_ventana  C881 = 0 si hay que borrar la parte derecha antes de escribir; la da por borrada
+L 0x427E borra_nada  Un `ret`: aqui borraba la pantalla el PC-8801
+L 0x427F resto_pc88_borra  Restos: borra los tres planos del PC-8801 a golpe de `push`
+L 0x42C4 borra_panel  Borra el panel de la derecha si hace falta
+L 0x4317 borra_lista  Borra solo la lista de trenes del panel
+L 0x436D sin_color  Un `ret`: ponia el color en otra version
+L 0x436E resto_color  Restos: llama a la entrada 0xC78C, que tampoco hace nada
+L 0x437A guarda_punteros  Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+L 0x438D recupera_punteros  Los saca
+L 0x43A0 multiplica  DE = D x E, sumando
+L 0x43B5 resto_borra_filas  Restos: escribe B filas de espacios
+L 0x43D1 altavoz_arriba  Sube el bit de la tecla (puerto AA)
+L 0x43D7 altavoz_abajo  Lo baja
+L 0x43E7 pitido  B0 ondas en el altavoz del teclado: B1 y B2, lo que duran la mitad de arriba y la de abajo
+L 0x440B pausa_alta  Lo que dura la mitad de arriba
+L 0x4411 pausa_baja  Lo que dura la mitad de abajo
+L 0x4425 pinta_mapa  Pinta las 25 filas de la ventana y los trenes que se vean
+L 0x4437 pinta_filas  E filas de mapa a partir de la D de la ventana
+L 0x449D pinta_trenes  Los ocho trenes, cada uno donde este
+L 0x44C3 trenes_en  MF = cuantos trenes tocan la casilla (A1, A2), y los repinta
+L 0x4545 carga_tren_p  Carga el tren TN guardando los punteros
+L 0x454F repinta_tren  Pinta el tren TN sin que cuente como gasto
+L 0x4571 mueve_ventana  Sube o baja la ventana ocho filas
+L 0x45BE pinta_tren  Borra la casilla que deja el tren y pinta sus dos coches
+L 0x462B pinta_coches  Los dos coches, si se ven; y si el tren anda, un punto de gasto
+L 0x474C dibujo_de_carga  El dibujo del coche de atras segun el tipo de tren
+L 0x4772 teclas_generales  Las teclas que valen siempre, el fin del plazo y el paso al tren siguiente
+L 0x4816 desplaza  Guarda el tren y mueve la ventana
+L 0x4834 fin_de_plazo  Suceso 4: ha pasado el ano
+L 0x4838 suceso_pausa  Suceso 2: ESC
+L 0x483C suceso_parar  Suceso 99: CTRL+P
+L 0x4840 suceso_grabar  Suceso 3: Q
+L 0x4842 pon_suceso  WN = D, si no habia otro
+L 0x484E tecla_ajustes  La tecla D: de los trenes a los ajustes y al reves
+L 0x4871 pinta_panel  El panel que toque: ajustes de noche, o el de siempre
+L 0x48A9 avanza_reloj  Media hora mas; a medianoche cierra las cuentas del dia
+L 0x49B2 pinta_fecha  El dia y la hora, abajo a la derecha, a las horas en punto
+L 0x49EE color_de_ahora  Pone el color del suelo que toca a la hora que es
+L 0x4A04 color_amanecer  A las 5: el suelo, azul; se acaba la noche
+L 0x4A1F color_dia  A las 7: el suelo, arena
+L 0x4A30 color_tarde  A las 17: el suelo, naranja
+L 0x4A41 color_noche  A las 19: el suelo, negro; empieza la noche
+L 0x4A62 mueve_tren  Un paso de un tren: la salida, la via, los puntos y la estacion
+L 0x4BEE hora_de_salida  TS = medias horas que espera en la estacion
+L 0x4C38 da_la_vuelta  Cambia la cabeza por la cola
+L 0x4C66 carga_en_el_almacen  Un tren de mercancias vacio carga 25 railes en las vias 22 y 23 de la salida
+L 0x4D0F pone_material  Un dibujo de la carga del almacen, con el altavoz abajo
+L 0x4D14 quita_material  Un dibujo de la carga del almacen, con el altavoz arriba
+L 0x4D37 mira_la_meta  Si el tren del presidente toca (18, 9), suceso 1
+L 0x4D6E pinta_si_se_ve  Pinta A0 en la casilla (A1, A2) del mapa si cae en la ventana
+L 0x4D9B carga_material  Coge un monton de 25 railes de la estacion
+L 0x4E45 busca_monton_v  El primer monton de una estacion vertical, a su izquierda
+L 0x4E6B busca_monton_h  El primer monton de una estacion horizontal, encima
+L 0x4E9B descarga_material  Deja 25 railes en la estacion
+L 0x4F19 busca_hueco_v  El primer hueco libre a la izquierda de una estacion vertical
+L 0x4F6F busca_hueco_h  El primer hueco libre encima de una estacion horizontal
+L 0x4FC2 hueco_sin_tren  D = trenes que hay en el hueco (D, E) contado desde el tren
+L 0x4FF2 panel_con_pitido  Pita, borra y pinta el panel de siempre
+L 0x500D panel_normal  El panel de siempre: INS y DEL, la carga y las ordenes
+L 0x50B7 marco  El marco verde del panel
+L 0x50FB panel_ins_del  Las palabras INS y DEL, con la que manda en negativo
+L 0x5195 resalta_ins  Invierte la fila de INS
+L 0x51E0 resalta_del  Invierte la fila de DEL
+L 0x522B pinta_carga  La carga del tren A, en toneladas: 10 por rail
+L 0x5278 pinta_signo  El dibujo C87F en el panel
+L 0x5292 resto_pinta_signo  Restos: lo mismo tapando lo de debajo; no lo llama nadie
+L 0x52CD mira_al_lado  MF = lo que hay en el mapa en la direccion MF desde el tren; 255 si cae fuera de la ventana
+L 0x5324 avanza_el_A  El tren A da un paso en la direccion M1; si llega a una estacion, carga o descarga
+L 0x53CA apunta_punto  Da de alta el punto donde esta el tren, si no lo estaba
+L 0x5408 borra_punto  Da de baja el punto donde esta el tren
+L 0x5425 marcha_de_noche  De noche el tren A sigue por la via en la direccion RJ
+L 0x5527 turno_de_noche  Con el informe abierto o de noche: mueve el tren A una vez de cada cuatro
+L 0x55A8 panel_ajustes  El panel de los puntos y las estaciones
+L 0x5639 lista_segun_cursor  La lista que toque: puntos o estaciones
+L 0x5659 quita_cursor_ajustes  Quita el cursor de los ajustes
+L 0x566E turno_de_ajustes  Una tecla del modo de ajustes
+L 0x574A salta_a  Lleva el cursor al punto o estacion siguiente (0x1C) o anterior (0x1D), si se ve
+L 0x57D8 cambia_un_punto  RETURN sobre un punto: recto o desviado para el tren elegido
+L 0x5852 cambia_un_horario  RETURN sobre una estacion: la salida siguiente para el tren elegido
+L 0x58A2 pinta_cursor_ajustes  El cuadro del cursor
+L 0x58C8 repinta_debajo  Lo que tapaba el cursor
+L 0x5904 elige_tren  Las teclas 0 a 6: la fila de la lista
+L 0x5951 pinta_flecha  La flecha de la fila elegida
+L 0x5979 lista_de_puntos  Como tiene cada tren ese punto
+L 0x5A0B lista_de_estaciones  A que hora sale cada tren de esa estacion, y las casas que tiene cerca
+L 0x5AA3 pinta_salida  La salida: HH, 06, 12, 18 o 21
+L 0x5B2D nada_3  Un `ret`
+L 0x5B54 cierra_informe  Quita el informe y repinta el mapa
+L 0x5B77 abre_informe  Pone en el informe los trenes y sus cargas
+L 0x5B95 refresca_informe  Repinta el tren que toca
+L 0x5BC2 informe_trenes  Los dibujos de los seis trenes del informe
+L 0x5C8D informe_coche_1  El coche de delante
+L 0x5CB1 informe_coche_2  El coche de atras
+L 0x5CFB informe_cargas  La carga de los seis trenes
+L 0x5D2F informe_carga  La carga del tren E: pasajeros, o toneladas
+L 0x5E03 informe_dinero  Los gastos y los ingresos de hoy
+L 0x5E22 informe_cantidad  Una cantidad con un 0 detras: el juego cuenta de diez en diez
+L 0x5E52 camufla  Si la casilla es una de las diez camufladas, DE = lo que se ensena y C881 = 1
+L 0x5F14 coge_el_A  Guarda el tren de turno y carga el tren A
+L 0x5F37 tecla_ins_del  INS y DEL eligen; el espacio cambia de uno a otro. MF = 1 si la tecla es de construir
+L 0x5F73 direccion_pedida  RD = la cifra de la tecla; MF = lo que hay alli
+L 0x5F8E levanta_via  Quita la via donde esta el tren y la carga
+L 0x5FE2 alta_o_baja_punto  Segun el dibujo que va a quedar, da de alta o de baja el punto
+L 0x6003 tiende_via  Pone la via A0 donde esta el tren y la descuenta de la carga
+L 0x6048 empalma  Une la via a la que ya habia en la casilla de llegada
+L 0x6091 pinta_mensaje  Escribe el mensaje MS y lo quita al cabo de cinco vueltas
+L 0x61DF gasto_marcha  1: un tren que anda
+L 0x61E5 gasto_ajuste  1: cambiar un punto o un horario
+L 0x61EB gasto_tender  1: tender un rail
+L 0x61F1 gasto_levantar  2: levantar un rail
+L 0x61F7 gasto_mover_carga  4: cargar o descargar 25 railes en una estacion
+L 0x61FD gasto_material  50: comprar 25 railes en el almacen
+L 0x6203 gasto_tren  200: comprar un tren
+L 0x6209 gasto_grua  100: retirar un tren accidentado
+L 0x620F gasto_estacion  400: construir una estacion
+L 0x6215 gasto_quitar_estacion  200: quitar una estacion
+L 0x621B gasto_accidente  1800 mas 51 por pasajero
+L 0x622F danos  Lo que cuesta lo que habia en la casilla del accidente, y lo que queda
+L 0x626D deja_solar  La casilla se queda vacia
+L 0x628D suma_gasto  QM = QM + DE, sin pasar de 30.000
+L 0x62BB escribe_mapa  Mapa(A1, A2) = A0
+L 0x62C7 direccion_del_mapa  C87B = 0x1E00 + 32 x A2 + A1
+L 0x62F1 lee_mapa  A0 = mapa(A1, A2)
+L 0x62FF escribe_punto  Alta, cambio o baja de una ficha de punto
+L 0x6385 lee_punto  PD = la posicion del punto para el tren PT; 0xFFFF si no hay punto
+L 0x63DE busca_ficha_punto  La ficha con esa casilla, o la primera libre
+L 0x6451 escribe_estacion  Alta (SF 0), cambio (SF 1) o baja (SF 255) de una ficha de estacion
+L 0x6519 cuenta_casas  E = casas (0x80 a 0x8F) en 11 columnas por 9 filas alrededor
+L 0x65B1 lee_estacion  SI, SH y SS de la estacion que hay ahi; SF = 1 si no hay
+L 0x662F copia_vecinas  Las 25 casillas de alrededor, a la matriz S del BASIC
+L 0x6660 siguiente_fila  Una fila mas abajo
+L 0x666A copia_cinco  Cinco casillas a la matriz
+L 0x6681 busca_solar  En espiral, la primera casilla vacia o con un campo; MF = 1 si no hay
+L 0x67DD solar_en_columna  Prueba con la columna nueva
+L 0x67EB solar_en_fila  Prueba con la fila nueva
+L 0x67FF es_solar  C881 = 1 si la casilla esta vacia o es de 0xA0 a 0xAF
+L 0x6823 busca_ficha_estacion  La ficha con esa casilla, o la primera libre
+L 0x6896 guarda_tren  Las 16 variables del tren, a su ficha
+L 0x68B0 carga_tren  Las 16 variables del tren, desde su ficha
+L 0x68CB busca_choque  TZ = 1 + el tren con el que choca, o 0
+L 0x68E5 ficha_del_tren  C87B = 0x7A00 + 16 x TN
+L 0x6905 choque_de_frente  Dos trenes en la misma casilla
+L 0x692C choque_con  Mira si algun tren tiene la cabeza o la cola en C87F
+L 0x6990 choque_en_aspa  Dos trenes que se cruzan en diagonal
+L 0x6A27 busca_cursor  El punto o estacion donde esta el cursor, el siguiente o el anterior
+L 0x6A9B ficha_anterior  La casilla mas alta de las que van antes
+L 0x6B12 ficha_siguiente  La casilla mas baja de las que van despues
+L 0x6B88 ficha_exacta  La de esa misma casilla
+L 0x6BBF cuenta_fichas  NP y NS: puntos y estaciones que hay
+L 0x6BF2 cuenta_tramo  Cuantas fichas de 16 bytes no estan vacias
+D 0x3F26 0x3F28 trabajo_pc88  Dos bytes de trabajo del codigo del PC-8801
+D 0x4374 0x437A pila_pc88  Donde el codigo del PC-8801 guardaba SP
+D 0x43DE 0x43E7 espacios  Ocho espacios
+D 0x4421 0x4425 trabajo_pitido  Duracion de cada mitad de la onda y dos bytes de trabajo
+D 0x4771 0x4772 sin_pitar  1 mientras se mueve la ventana: el panel se repinta sin pitar
+D 0x49EA 0x49EE texto_dia_hora  Los signos de dia (07) y hora (0A)
+D 0x4FF1 0x4FF2 via_de_antes  La via donde estaba el tren A
+D 0x50ED 0x50FB texto_marco  Las filas de arriba y de abajo del marco verde
+D 0x5189 0x5195 texto_ins_del  INS, DEL y tres espacios
+D 0x52AC 0x52CD texto_panel  Las palabras del panel de siempre
+D 0x55A6 0x55A8 tren_elegido  El tren elegido en la lista y el de antes
+D 0x5A05 0x5A0B texto_puntos  La palabra de la lista de puntos
+D 0x5B2E 0x5B54 texto_estaciones  Las palabras de la lista de estaciones y las cinco salidas
+D 0x5E3D 0x5E52 texto_informe  Los signos y los espacios del informe
+D 0x6112 0x6113 mensaje_de_ahora  El mensaje que se acaba de pedir
+D 0x6113 0x61DF mensajes  Los 17 mensajes, en dos filas de cinco letras cada uno
+F 0x6113 6
+D 0x62A6 0x62BB trabajo_mapa  Trabajo de las rutinas de fichas y del mapa
+D 0x6C31 0x6E00 relleno_3E00  Relleno: lo que habia en la memoria al grabar la ROM
+C 0x3F32 lo que hay que ensenar no es lo del mapa?
+C 0x3F43 pinta con el dibujo de camuflaje
+C 0x3F51 R#14 = 3: la pagina 0 de los dibujos
+C 0x3F5C A0 x 8: columna del dibujo
+C 0x3F75 fila del dibujo: 128 + 8 x (A0 / 32)
+C 0x3FAD 0xD0: HMMM
+C 0x400F 0xD0: HMMM
+C 0x3FE2 la columna 1 del mapa es la primera de la ventana
+C 0x40E4 0x98: LMMM con TIMP
+C 0x414A 0x98: LMMM con TIMP
+C 0x4018 el registro de estado 2
+C 0x4022 CE: orden en marcha
+C 0x404A dos bytes por fila
+C 0x414F con el informe abierto no pinta
+C 0x41F4 40 variables
+C 0x420C 40 variables
+C 0x4261 0xC0: HMMV
+C 0x426D ya estaba borrado?
+C 0x43AB suma E tantas veces como diga D
+C 0x43F8 abajo
+C 0x4418 diez vueltas por unidad
+C 0x4425 la primera fila de la ventana
+C 0x442F 25 filas
+C 0x447B 26 columnas
+C 0x44FF la cabeza
+C 0x450F la cola; la del tren A no cuenta
+C 0x457F ocho filas hacia el norte
+C 0x4587 por encima del principio del mapa no
+C 0x458D no deja mirar mas de 12 filas mas alla de lo mas al norte que ha llegado el tren A
+C 0x459C ocho filas hacia el sur
+C 0x45AA el mapa acaba en la fila 255
+C 0x45D8 la casilla de la que sale: si es donde sigue, no la borra
+C 0x4696 TD 0 (accidentado) o 5 (parado): no gasta
+C 0x46A5 un punto de gasto por paso
+C 0x46AE se ha movido un tren que no es el A
+C 0x4738 la fila mas al norte a la que ha llegado el tren A: la del progreso
+C 0x4745 la nueva es menor: la apunta
+C 0x476D el tren del presidente
+C 0x477A con el informe abierto no se mueve la ventana
+C 0x4784 arriba
+C 0x4791 abajo
+C 0x479E la tecla D
+C 0x47AB ESC
+C 0x47B8 CTRL+P
+C 0x47C5 Q
+C 0x47D2 q
+C 0x47E3 365: el dia 366 se acaba el plazo
+C 0x47F6 la tecla, gastada
+C 0x480C el siguiente tren
+C 0x4842 solo si no hay otro suceso
+C 0x4879 1 y 1: ajustes y noche
+C 0x48B0 solo a medianoche
+C 0x48B6 los ingresos de ayer pasan a ser los de hace dos dias
+C 0x48BE los de hoy, a ayer
+C 0x48C6 los gastos, igual
+C 0x48D9 hoy empieza a cero
+C 0x48E9 el dia 334, aviso de que queda un mes
+C 0x48F6 mensaje 3
+C 0x490F dos medias, una hora
+C 0x492A 24 horas, un dia
+C 0x4939 a las 5
+C 0x4949 a las 7
+C 0x4956 a las 17
+C 0x4963 a las 19
+C 0x4975 con el informe abierto, lo cierra al cambiar entre dia y noche
+C 0x4993 y si estaba en los ajustes, vuelve al panel
+C 0x4A06 el color 10 de la paleta
+C 0x4A0A rojo 1, azul 7
+C 0x4A0E verde 0
+C 0x4A25 rojo 5, azul 1
+C 0x4A29 verde 5
+C 0x4A36 rojo 7, azul 1
+C 0x4A3A verde 2
+C 0x4A4B DN = 1
+C 0x4A5B de noche el tren A empieza parado
+C 0x4A62 el tren A no se mueve solo
+C 0x4A6A accidentado
+C 0x4A72 parado en la salida
+C 0x4A7E marcha atras hacen falta dos turnos por paso: va a mitad de velocidad
+C 0x4A8E una media hora menos
+C 0x4A99 la cola pasa a ser lo que se borra
+C 0x4AA5 y la cabeza, la cola
+C 0x4AC6 la casilla de delante
+C 0x4ADE la estacion, si la hay
+C 0x4AF8 hay estacion: se queda
+C 0x4B06 la hora a la que sale
+C 0x4B2A la via que hay alli
+C 0x4B33 a donde lleva esa via viniendo en esa direccion
+C 0x4B45 no hay via: descarrila
+C 0x4B4B si la suma es 10, es la direccion contraria: fin de via
+C 0x4B57 un punto: hay otra salida
+C 0x4B6A MF = 2: descarrilado
+C 0x4B8C la posicion del punto para este tren
+C 0x4B95 0, por la principal
+C 0x4B99 por la otra
+C 0x4BB3 un tren de mercancias mira si esta en el almacen
+C 0x4BC5 el del presidente mira si ha llegado
+C 0x4BDD un tren que anda se oye: 7 ondas
+C 0x4BF4 0, HH: espera tres medias horas
+C 0x4BF8 cada valor, seis horas mas: 6, 12, 18
+C 0x4C0D el cuarto, 21
+C 0x4C13 las horas que faltan
+C 0x4C1D si ya ha pasado, manana
+C 0x4C27 en medias horas
+C 0x4C30 y si es y media, una menos
+C 0x4C6A fila 249
+C 0x4C73 columna 21 o mas
+C 0x4C7C ha de ir vacio
+C 0x4C85 y subiendo
+C 0x4CA8 25 railes
+C 0x4D28 pausa
+C 0x4D3B columna 18
+C 0x4D43 fila 9
+C 0x4D58 si no hay otro suceso
+C 0x4D5F ni ha llegado ya antes
+C 0x4DC6 encima de la via hay una estacion horizontal (0x31)?
+C 0x4DD5 el monton esta dos columnas a la izquierda
+C 0x4DF3 el monton esta dos filas mas arriba
+C 0x4E05 queda hierba
+C 0x4E1E 25 mas
+C 0x4E43 CS = 1: suena la campanilla de cargar
+C 0x4E4D 0x36: un monton
+C 0x4E95 no hay ninguno
+C 0x4ED5 un monton: 0x36
+C 0x4EF2 25 menos
+C 0x4F15 CS = 2: suena la de descargar
+C 0x4F22 vacia o con hierba
+C 0x4F69 no hay sitio
+C 0x52DB la casilla de al lado
+C 0x52F4 fila de la ventana
+C 0x531C 255: fuera de la ventana
+C 0x538C hay estacion?
+C 0x539A con menos de 25 y en INS, coge un monton
+C 0x53AA con 25 o mas y en DEL, lo deja
+C 0x53DA si no existe, todas las posiciones a 0
+C 0x5411 PT = 255: baja
+C 0x5429 las teclas 1 a 9 cambian el rumbo
+C 0x544D 5, parado
+C 0x546F menos de 8: no hay via
+C 0x5497 si no es un punto, sigue la curva; en un punto vale la direccion pedida
+C 0x54AF si haria falta una via distinta, por ahi no se sale
+C 0x54C9 lo que hay delante tiene que ser via
+C 0x5508 si ha llegado a un punto (0x10 a 0x1F), se para
+C 0x551C mensaje 12
+C 0x5520 se queda parado
+C 0x552F de dia no
+C 0x553A una vez de cada cuatro
+C 0x567F si el cursor no se ve, a la primera fila de la ventana
+C 0x56A7 busca el anterior
+C 0x56BB y el siguiente
+C 0x56D2 no hay ninguno
+C 0x56E8 RETURN
+C 0x56F3 0x1C y 0x1D: el siguiente y el anterior
+C 0x56F9 0x2A, la N, y las cifras 0 a 5
+C 0x574D guarda donde estaba, por si no hay otro a la vista
+C 0x57E6 la primera ficha no cuenta: es la del tren
+C 0x582C 0xD6, la flecha recta; 0xD7, la desviada
+C 0x5911 la N hace de tren 6
+C 0x591E deja la fila de antes sin flecha
+C 0x5AA6 0: HH
+C 0x5ADF 1: las 6
+C 0x5AF5 2: las 12
+C 0x5B0B 3: las 18
+C 0x5B21 4: las 21
+C 0x5B57 borra todo
+C 0x5D6A 2: el tren no esta comprado
+C 0x5D90 las mercancias, 25 o nada
+C 0x5D9E por diez
+C 0x5E5B el cursor nunca se camufla
+C 0x5E72 fila 130, 127, 75 o 76
+C 0x5E80 (23, 130)
+C 0x5E8A (15, 127)
+C 0x5E94 (18, 75)
+C 0x5EBC (18, 76)
+C 0x5F3F DEL
+C 0x5F43 INS
+C 0x5F47 espacio
+C 0x5F68 construir una estacion
+C 0x5F6C quitarla
+C 0x5F77 de cifra a direccion
+C 0x5F91 un rail mas a bordo
+C 0x5F99 queda vacio
+C 0x5FCA un rail menos en el mapa
+C 0x5FE6 de 0x10 a 0x1F, los puntos
+C 0x6014 la via
+C 0x601D un rail menos a bordo
+C 0x6032 un rail mas en el mapa
+C 0x6055 de 0x28 a 0x2F, un final de via
+C 0x605F la direccion contraria a la que lleva
+C 0x606C la via que las une
+C 0x6076 vale solo si es una via sencilla
+C 0x6098 no hay mensaje nuevo
+C 0x60A7 solo cuenta con el tren 0
+C 0x60B0 se acaba: el mensaje 0 son espacios
+C 0x60C5 no hay mas que 17
+C 0x60C7 dura cinco vueltas
+C 0x60D0 12 bytes por mensaje
+C 0x60FC con un mensaje de verdad, pita
+C 0x621F 51 por pasajero
+C 0x6224 y 1800
+C 0x623E menos de 8: la quita, sin coste
+C 0x6243 las vias se quedan como estan
+C 0x6248 de 0x30 a 0x35, una estacion: 110
+C 0x624D 0x36, un monton: se pierde, sin coste
+C 0x6252 entre 0x37 y 0x7F, bosque y agua: 140, y siguen ahi
+C 0x6257 de 0x80 a 0x8F, una casa: 420, y desaparece
+C 0x625C de 0x90 a 0xAF, 140, y desaparece
+C 0x627B 140
+C 0x6281 420
+C 0x6287 110
+C 0x6291 30.000
+C 0x62C7 32 casillas por fila
+C 0x62D4 mas alla de 0x5000 vuelve al principio
+C 0x62E2 el mapa empieza en 0x1E00
+C 0x62FF las fichas de los puntos: 0x6E00 a 0x75FF, 128 de 16 bytes
+C 0x6325 PT: 0, alta; 1 a 14, el tren que cambia; 15 o mas, baja
+C 0x6335 la fila y la columna
+C 0x6379 0, 1 y vuelta a 0
+C 0x638C 0xFFFF: no hay
+C 0x63D1 la posicion para ese tren
+C 0x63FE la primera libre se apunta, por si no aparece
+C 0x6428 no cabe
+C 0x6451 las fichas de las estaciones: 0x7600 a 0x79FF, 64 de 16 bytes
+C 0x647E cuenta las casas
+C 0x64BE y las deja en el ultimo byte
+C 0x64C6 baja: 16 ceros
+C 0x64DA el progreso de la estacion, en los bytes 13 y 14
+C 0x64FC cinco salidas: 0 a 4
+C 0x652E el principio de la fila
+C 0x653A cinco columnas a cada lado
+C 0x654D hasta la 27
+C 0x6564 cuatro filas mas arriba
+C 0x656E nueve filas
+C 0x6580 de 0x80 a 0x8F, casa
+C 0x6644 la esquina: dos filas arriba y dos columnas a la izquierda
+C 0x6685 pasos de este lado de la espiral
+C 0x66A5 fuera por la izquierda
+C 0x66B2 no mas alla de la columna 26
+C 0x66EE hacia el este
+C 0x6710 hacia el sur
+C 0x6746 hacia el oeste
+C 0x6767 hacia el norte
+C 0x679F dieciseis vueltas de lado como mucho
+C 0x67E1 columnas 1 a 27
+C 0x6812 0xA0 a 0xAF, un campo, tambien vale
+C 0x68A1 una variable del BASIC cada cinco bytes
+C 0x68F5 mas de 7: usa la 0
+C 0x6905 un tren accidentado no choca: para eso esta la grua
+C 0x6910 la cabeza
+C 0x691C y la cola, salvo en el tren A
+C 0x6943 es el mismo tren?
+C 0x6954 la cola de los demas, menos la del tren A
+C 0x698A TZ = tren + 1
+C 0x6990 compara los centros de los dos: cabeza mas cola
+C 0x6A3A 0x1C, el siguiente; 0x1D, el anterior
+C 0x6A93 no hay: 255 o 254
+C 0x5EC6 (19, 76)
+C 0x5ED0 (20, 76)
+C 0x5EDA (21, 76)
+C 0x5E9E (19, 75)
+C 0x5EA8 (20, 75)
+C 0x5EB2 (21, 75)
+C 0x69C2 el tren A no tiene cola: se apunta la cabeza
+L 0x3F23 v_cuenta_fichas  NP y NS: puntos y estaciones que hay
+L 0x3F20 v_busca_cursor  El punto o estacion donde esta el cursor, el siguiente o el anterior
+L 0x3F1D v_busca_choque  TZ = 1 + el tren con el que choca, o 0
+L 0x3F1A v_carga_tren  Las 16 variables del tren, desde su ficha
+L 0x3F17 v_guarda_tren  Las 16 variables del tren, a su ficha
+L 0x3F14 v_lee_estacion  SI, SH y SS de la estacion que hay ahi; SF = 1 si no hay
+L 0x3F11 v_escribe_estacion  Alta (SF 0), cambio (SF 1) o baja (SF 255) de una ficha de estacion
+L 0x3F0E v_lee_punto  PD = la posicion del punto para el tren PT; 0xFFFF si no hay punto
+L 0x3F0B v_escribe_punto  Alta, cambio o baja de una ficha de punto
+L 0x3F08 v_lee_mapa  A0 = mapa(A1, A2)
+L 0x3F05 v_escribe_mapa  Mapa(A1, A2) = A0
+L 0x3F02 v_copia_vecinas  Las 25 casillas de alrededor, a la matriz S del BASIC
+L 0x3EFF v_busca_solar  En espiral, la primera casilla vacia o con un campo; MF = 1 si no hay
+L 0x3EFC v_danos  Lo que cuesta lo que habia en la casilla del accidente, y lo que queda
+L 0x3EF9 v_nada  Un `ret`: a el van los huecos de la tabla de saltos
+L 0x3EF6 v_gasto_accidente  1800 mas 51 por pasajero
+L 0x3EF3 v_gasto_quitar_estacion  200: quitar una estacion
+L 0x3EF0 v_gasto_estacion  400: construir una estacion
+L 0x3EED v_gasto_grua  100: retirar un tren accidentado
+L 0x3EEA v_gasto_tren  200: comprar un tren
+L 0x3EE7 v_gasto_material  50: comprar 25 railes en el almacen
+L 0x3EE4 v_gasto_mover_carga  4: cargar o descargar 25 railes en una estacion
+L 0x3EE1 v_gasto_levantar  2: levantar un rail
+L 0x3EDE v_gasto_tender  1: tender un rail
+L 0x3EDB v_gasto_ajuste  1: cambiar un punto o un horario
+L 0x3ED8 v_gasto_marcha  1: un tren que anda
+L 0x3ED5 v_empalma  Une la via a la que ya habia en la casilla de llegada
+L 0x3ED2 v_tiende_via  Pone la via A0 donde esta el tren y la descuenta de la carga
+L 0x3ECF v_alta_o_baja_punto  Segun el dibujo que va a quedar, da de alta o de baja el punto
+L 0x3ECC v_levanta_via  Quita la via donde esta el tren y la carga
+L 0x3EC9 v_direccion_pedida  RD = la cifra de la tecla; MF = lo que hay alli
+L 0x3EC6 v_tecla_ins_del  INS y DEL eligen; el espacio cambia de uno a otro. MF = 1 si la tecla es de construir
+L 0x3EC3 v_coge_el_A  Guarda el tren de turno y carga el tren A
+L 0x3EC0 v_nada_3EC0  Un `ret`: a el van los huecos de la tabla de saltos
+L 0x3EBD v_nada_3EBD  Un `ret`: a el van los huecos de la tabla de saltos
+L 0x3EBA v_camufla  Si la casilla es una de las diez camufladas, DE = lo que se ensena y C881 = 1
+L 0x3EB7 v_nada_3EB7  Un `ret`: a el van los huecos de la tabla de saltos
+L 0x3EB4 v_informe_dinero  Los gastos y los ingresos de hoy
+L 0x3EB1 v_refresca_informe  Repinta el tren que toca
+L 0x3EAE v_abre_informe  Pone en el informe los trenes y sus cargas
+L 0x3EAB v_cierra_informe  Quita el informe y repinta el mapa
+L 0x3EA8 v_turno_de_ajustes  Una tecla del modo de ajustes
+L 0x3EA5 v_quita_cursor_ajustes  Quita el cursor de los ajustes
+L 0x3EA2 v_panel_ajustes  El panel de los puntos y las estaciones
+L 0x3E9F v_panel_ins_del  Las palabras INS y DEL, con la que manda en negativo
+L 0x3E9C v_turno_de_noche  Con el informe abierto o de noche: mueve el tren A una vez de cada cuatro
+L 0x3E99 v_marcha_de_noche  De noche el tren A sigue por la via en la direccion RJ
+L 0x3E96 v_panel_normal  El panel de siempre: INS y DEL, la carga y las ordenes
+L 0x3E93 v_borra_punto  Da de baja el punto donde esta el tren
+L 0x3E90 v_apunta_punto  Da de alta el punto donde esta el tren, si no lo estaba
+L 0x3E8D v_avanza_el_A  El tren A da un paso en la direccion M1; si llega a una estacion, carga o descarga
+L 0x3E8A v_mira_al_lado  MF = lo que hay en el mapa en la direccion MF desde el tren; 255 si cae fuera de la ventana
+L 0x3E87 v_pinta_carga  La carga del tren A, en toneladas: 10 por rail
+L 0x3E84 v_panel_con_pitido  Pita, borra y pinta el panel de siempre
+L 0x3E81 v_nada_3E81  Un `ret`: a el van los huecos de la tabla de saltos
+L 0x3E7E v_pinta_panel  El panel que toque: ajustes de noche, o el de siempre
+L 0x3E7B v_nada_3E7B  Un `ret`: a el van los huecos de la tabla de saltos
+L 0x3E78 v_descarga_material  Deja 25 railes en la estacion
+L 0x3E75 v_carga_material  Coge un monton de 25 railes de la estacion
+L 0x3E72 v_pinta_si_se_ve  Pinta A0 en la casilla (A1, A2) del mapa si cae en la ventana
+L 0x3E6F v_nada_3E6F  Un `ret`: a el van los huecos de la tabla de saltos
+L 0x3E6C v_nada_3E6C  Un `ret`: a el van los huecos de la tabla de saltos
+L 0x3E69 v_mueve_tren  Un paso de un tren: la salida, la via, los puntos y la estacion
+L 0x3E66 v_color_de_ahora  Pone el color del suelo que toca a la hora que es
+L 0x3E63 v_nada_3E63  Un `ret`: a el van los huecos de la tabla de saltos
+L 0x3E60 v_avanza_reloj  Media hora mas; a medianoche cierra las cuentas del dia
+L 0x3E5D v_teclas_generales  Las teclas que valen siempre, el fin del plazo y el paso al tren siguiente
+L 0x3E5A v_trenes_en  MF = cuantos trenes tocan la casilla (A1, A2), y los repinta
+L 0x3E57 v_pinta_tren  Borra la casilla que deja el tren y pinta sus dos coches
+L 0x3E54 v_mueve_ventana  Sube o baja la ventana ocho filas
+L 0x3E51 v_pinta_mapa  Pinta las 25 filas de la ventana y los trenes que se vean
+L 0x3E4E v_pitido  B0 ondas en el altavoz del teclado: B1 y B2, lo que duran la mitad de arriba y la de abajo
+L 0x3E4B v_altavoz_abajo  Lo baja
+L 0x3E48 v_altavoz_arriba  Sube el bit de la tecla (puerto AA)
+L 0x3E45 v_resto_borra_filas  Restos: escribe B filas de espacios
+L 0x3E42 v_multiplica  DE = D x E, sumando
+L 0x3E3F v_recupera_punteros  Los saca
+L 0x3E3C v_guarda_punteros  Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+L 0x3E39 v_nada_3E39  Un `ret`: a el van los huecos de la tabla de saltos
+L 0x3E36 v_nada_3E36  Un `ret`: a el van los huecos de la tabla de saltos
+L 0x3E30 v_resto_color  Restos: llama a la entrada 0xC78C, que tampoco hace nada
+L 0x3E2D v_nada_3E2D  Un `ret`: a el van los huecos de la tabla de saltos
+L 0x3E2A v_nada_3E2A  Un `ret`: a el van los huecos de la tabla de saltos
+L 0x3E27 v_sin_color  Un `ret`: ponia el color en otra version
+L 0x3E24 v_borra_lista  Borra solo la lista de trenes del panel
+L 0x3E21 v_borra_panel  Borra el panel de la derecha si hace falta
+L 0x3E1E v_borra_nada  Un `ret`: aqui borraba la pantalla el PC-8801
+L 0x3E1B v_borra_pantalla  Rellena la pagina 1 entera del color 1
+L 0x3E18 v_nada_3E18  Un `ret`: a el van los huecos de la tabla de saltos
+L 0x3E15 v_recupera_variables  Al reves: de 0x7A80 a las variables del BASIC
+L 0x3E12 v_guarda_variables  Copia 40 variables del BASIC, de BM a T1 del informe, a la ficha 0x7A80
+L 0x3E0F v_nada_3E0F  Un `ret`: a el van los huecos de la tabla de saltos
+L 0x3E0C v_nada_3E0C  Un `ret`: a el van los huecos de la tabla de saltos
+L 0x3E09 v_pinta_celda_calada  Como pinta_celda, pero el color 0 no tapa
+L 0x3E06 v_pinta_celda  Copia el dibujo A0 a la casilla (A1, A2) de la ventana, salvo que sea uno de los diez camuflados
+L 0x3E03 v_pinta_fina_calada  Como pinta_fina, pero el color 0 no tapa
+L 0x3E00 v_pinta_fina  Copia el dibujo A0 al punto (A1 x 4, A2 x 4) de la pagina C8A4
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---
+C 0x3e00 Copia el dibujo A0 al punto
+C 0x3e03 Como pinta_fina, pero el color 0 no tapa
+C 0x3e06 Copia el dibujo A0 a la casilla
+C 0x3e09 Como pinta_celda, pero el color 0 no tapa
+C 0x3e0c Un `ret`
+C 0x3e0f Un `ret`
+C 0x3e12 Copia 40 variables del BASIC, de BM a T1 del informe, a la ficha 0x7A80
+C 0x3e15 Al reves
+C 0x3e18 Un `ret`
+C 0x3e1b Rellena la pagina 1 entera del color 1
+C 0x3e1e Un `ret`
+C 0x3e21 Borra el panel de la derecha si hace falta
+C 0x3e24 Borra solo la lista de trenes del panel
+C 0x3e27 Un `ret`
+C 0x3e2a Un `ret`
+C 0x3e2d Un `ret`
+C 0x3e30 Restos
+C 0x3e36 Un `ret`
+C 0x3e39 Un `ret`
+C 0x3e3c Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x3e3f Los saca
+C 0x3e42 DE = D x E, sumando
+C 0x3e45 Restos
+C 0x3e48 Sube el bit de la tecla
+C 0x3e4b Lo baja
+C 0x3e4e B0 ondas en el altavoz del teclado
+C 0x3e51 Pinta las 25 filas de la ventana y los trenes que se vean
+C 0x3e54 Sube o baja la ventana ocho filas
+C 0x3e57 Borra la casilla que deja el tren y pinta sus dos coches
+C 0x3e5a MF = cuantos trenes tocan la casilla
+C 0x3e5d Las teclas que valen siempre, el fin del plazo y el paso al tren siguiente
+C 0x3e60 Media hora mas
+C 0x3e63 Un `ret`
+C 0x3e66 Pone el color del suelo que toca a la hora que es
+C 0x3e69 Un paso de un tren
+C 0x3e6c Un `ret`
+C 0x3e6f Un `ret`
+C 0x3e72 Pinta A0 en la casilla
+C 0x3e75 Coge un monton de 25 railes de la estacion
+C 0x3e78 Deja 25 railes en la estacion
+C 0x3e7b Un `ret`
+C 0x3e7e El panel que toque
+C 0x3e81 Un `ret`
+C 0x3e84 Pita, borra y pinta el panel de siempre
+C 0x3e87 La carga del tren A, en toneladas
+C 0x3e8a MF = lo que hay en el mapa en la direccion MF desde el tren
+C 0x3e8d El tren A da un paso en la direccion M1
+C 0x3e90 Da de alta el punto donde esta el tren, si no lo estaba
+C 0x3e93 Da de baja el punto donde esta el tren
+C 0x3e96 El panel de siempre
+C 0x3e99 De noche el tren A sigue por la via en la direccion RJ
+C 0x3e9c Con el informe abierto o de noche
+C 0x3e9f Las palabras INS y DEL, con la que manda en negativo
+C 0x3ea2 El panel de los puntos y las estaciones
+C 0x3ea5 Quita el cursor de los ajustes
+C 0x3ea8 Una tecla del modo de ajustes
+C 0x3eab Quita el informe y repinta el mapa
+C 0x3eae Pone en el informe los trenes y sus cargas
+C 0x3eb1 Repinta el tren que toca
+C 0x3eb4 Los gastos y los ingresos de hoy
+C 0x3eb7 Un `ret`
+C 0x3eba Si la casilla es una de las diez camufladas, DE = lo que se ensena y C881 = 1
+C 0x3ebd Un `ret`
+C 0x3ec0 Un `ret`
+C 0x3ec3 Guarda el tren de turno y carga el tren A
+C 0x3ec6 INS y DEL eligen
+C 0x3ec9 RD = la cifra de la tecla
+C 0x3ecc Quita la via donde esta el tren y la carga
+C 0x3ecf Segun el dibujo que va a quedar, da de alta o de baja el punto
+C 0x3ed2 Pone la via A0 donde esta el tren y la descuenta de la carga
+C 0x3ed5 Une la via a la que ya habia en la casilla de llegada
+C 0x3ed8 1
+C 0x3edb 1
+C 0x3ede 1
+C 0x3ee1 2
+C 0x3ee4 4
+C 0x3ee7 50
+C 0x3eea 200
+C 0x3eed 100
+C 0x3ef0 400
+C 0x3ef3 200
+C 0x3ef6 1800 mas 51 por pasajero
+C 0x3ef9 Un `ret`
+C 0x3efc Lo que cuesta lo que habia en la casilla del accidente, y lo que queda
+C 0x3eff En espiral, la primera casilla vacia o con un campo
+C 0x3f02 Las 25 casillas de alrededor, a la matriz S del BASIC
+C 0x3f05 Mapa
+C 0x3f08 A0 = mapa
+C 0x3f0b Alta, cambio o baja de una ficha de punto
+C 0x3f0e PD = la posicion del punto para el tren PT
+C 0x3f11 Alta
+C 0x3f14 SI, SH y SS de la estacion que hay ahi
+C 0x3f17 Las 16 variables del tren, a su ficha
+C 0x3f1a Las 16 variables del tren, desde su ficha
+C 0x3f1d TZ = 1 + el tren con el que choca, o 0
+C 0x3f20 El punto o estacion donde esta el cursor, el siguiente o el anterior
+C 0x3f23 NP y NS
+C 0x3f29 HMMM de 8 x 8 desde la pagina 0
+C 0x3f2f Si la casilla es una de las diez camufladas, DE = lo que se ensena y C881 = 1
+C 0x3f39 HMMM de 8 x 8 a la casilla de la ventana, en la pagina 1
+C 0x3f3e A0: dibujo, o dato de paso
+C 0x3f47 HMMM de 8 x 8 a la casilla de la ventana, en la pagina 1
+C 0x3f4b A0: dibujo, o dato de paso
+C 0x3f57 R#14 = 3
+C 0x3f59 Espera a que acabe la orden del VDP y deja R#17 en 32, para escribir la siguiente
+C 0x3f5e A0: dibujo, o dato de paso
+C 0x3f6d R#32, SX, baja
+C 0x3f70 R#33, SX, alta
+C 0x3f7b R#34, SY, baja
+C 0x3f7f R#35, SY: la pagina
+C 0x3f81 A1: columna
+C 0x3f88 R#36, DX, baja
+C 0x3f8b R#37, DX, alta
+C 0x3f8d A2: fila
+C 0x3f94 R#38, DY, baja
+C 0x3f96 pagina de la VRAM
+C 0x3f99 R#39, DY: la pagina
+C 0x3f9d R#40, NX, baja
+C 0x3fa0 R#41, NX, alta
+C 0x3fa4 R#42, NY, baja
+C 0x3fa7 R#43, NY, alta
+C 0x3fa9 R#44, el color
+C 0x3fab R#45, hacia donde
+C 0x3faf R#46, la orden
+C 0x3fb8 R#14 = 3
+C 0x3fba Espera a que acabe la orden del VDP y deja R#17 en 32, para escribir la siguiente
+C 0x3fbf A0: dibujo, o dato de paso
+C 0x3fce R#32, SX, baja
+C 0x3fd1 R#33, SX, alta
+C 0x3fdc R#34, SY, baja
+C 0x3fe0 R#35, SY: la pagina
+C 0x3fec R#36, DX, baja
+C 0x3fef R#37, DX, alta
+C 0x3ff1 A2: fila
+C 0x3ffb R#38, DY, baja
+C 0x3fff R#39, DY: la pagina
+C 0x4003 R#40, NX, baja
+C 0x4006 R#41, NX, alta
+C 0x400a R#42, NY, baja
+C 0x400d R#43, NY, alta
+C 0x4011 R#45, hacia donde
+C 0x4015 R#46, la orden
+C 0x401e R#15 = 2
+C 0x4020 el registro de estado
+C 0x4024 Espera a que acabe la orden del VDP y deja R#17 en 32, para escribir la siguiente
+C 0x402c R#15 = 0
+C 0x402e el registro de estado
+C 0x4036 R#17 = 32
+C 0x4039 RP: 1, informe abierto
+C 0x403c RP: 0?
+C 0x4060 LMMM de 8 x 8 con TIMP
+C 0x4066 Si la casilla es una de las diez camufladas, DE = lo que se ensena y C881 = 1
+C 0x4069 la respuesta
+C 0x4070 LMMM de 8 x 8 con TIMP a la casilla de la ventana
+C 0x4075 A0: dibujo, o dato de paso
+C 0x407a A0: dibujo, o dato de paso
+C 0x407e LMMM de 8 x 8 con TIMP a la casilla de la ventana
+C 0x4082 A0: dibujo, o dato de paso
+C 0x408e R#14 = 3
+C 0x4090 Espera a que acabe la orden del VDP y deja R#17 en 32, para escribir la siguiente
+C 0x4095 A0: dibujo, o dato de paso
+C 0x40a4 R#32, SX, baja
+C 0x40a7 R#33, SX, alta
+C 0x40b2 R#34, SY, baja
+C 0x40b6 R#35, SY: la pagina
+C 0x40b8 A1: columna
+C 0x40bf R#36, DX, baja
+C 0x40c2 R#37, DX, alta
+C 0x40c4 A2: fila
+C 0x40cb R#38, DY, baja
+C 0x40cd pagina de la VRAM
+C 0x40d0 R#39, DY: la pagina
+C 0x40d4 R#40, NX, baja
+C 0x40d7 R#41, NX, alta
+C 0x40db R#42, NY, baja
+C 0x40de R#43, NY, alta
+C 0x40e0 R#44, el color
+C 0x40e2 R#45, hacia donde
+C 0x40e6 R#46, la orden
+C 0x40ef R#14 = 3
+C 0x40f1 Espera a que acabe la orden del VDP y deja R#17 en 32, para escribir la siguiente
+C 0x40f6 A0: dibujo, o dato de paso
+C 0x4105 R#32, SX, baja
+C 0x4108 R#33, SX, alta
+C 0x4113 R#34, SY, baja
+C 0x4117 R#35, SY: la pagina
+C 0x4119 A1: columna
+C 0x4123 R#36, DX, baja
+C 0x4126 R#37, DX, alta
+C 0x4128 A2: fila
+C 0x4132 R#38, DY, baja
+C 0x4136 R#39, DY: la pagina
+C 0x413a R#40, NX, baja
+C 0x413d R#41, NX, alta
+C 0x4141 R#42, NY, baja
+C 0x4144 R#43, NY, alta
+C 0x4146 R#44, el color
+C 0x4148 R#45, hacia donde
+C 0x414c R#46, la orden
+C 0x4152 RP: 0?
+C 0x415d trabajo del PC-8801
+C 0x4163 trabajo del PC-8801
+C 0x4196 A0: dibujo, o dato de paso
+C 0x419a A1: columna
+C 0x419e A2: fila
+C 0x41b6 A0: dibujo, o dato de paso
+C 0x41ba A1: columna
+C 0x41be A2: fila
+C 0x41e1 HL = HL - DE
+C 0x41f1 BM: alto del mapa
+C 0x4225 R#15 = 2
+C 0x4227 el registro de estado
+C 0x422b Rellena la pagina 1 entera del color 1
+C 0x4233 R#15 = 0
+C 0x4235 el registro de estado
+C 0x423d R#17 = 36
+C 0x4240 R#36, DX, baja
+C 0x4242 R#37, DX, alta
+C 0x4244 R#38, DY, baja
+C 0x4248 R#39, DY: la pagina
+C 0x424c R#40, NX, baja
+C 0x4250 R#41, NX, alta
+C 0x4254 R#42, NY, baja
+C 0x4257 R#43, NY, alta
+C 0x425b R#44, el color
+C 0x425f R#45, hacia donde
+C 0x4263 R#46, la orden
+C 0x4266 WF: 1, hay que borrar el panel
+C 0x4269 WF: 0?
+C 0x426e WF: 1, hay que borrar el panel
+C 0x4271 la respuesta
+C 0x4275 Lo baja
+C 0x427a la respuesta
+C 0x427f SP del PC-8801
+C 0x42a3 SP del PC-8801
+C 0x42ac Lo baja
+C 0x42c0 Restos
+C 0x42c4 C881 = 0 si hay que borrar la parte derecha antes de escribir
+C 0x42c7 la respuesta
+C 0x42d4 R#15 = 2
+C 0x42d6 el registro de estado
+C 0x42e2 R#15 = 0
+C 0x42e4 el registro de estado
+C 0x42ec R#17 = 36
+C 0x42f0 R#36, DX, baja
+C 0x42f3 R#37, DX, alta
+C 0x42f5 R#38, DY, baja
+C 0x42f9 R#39, DY: la pagina
+C 0x42fd R#40, NX, baja
+C 0x4301 R#41, NX, alta
+C 0x4305 R#42, NY, baja
+C 0x4308 R#43, NY, alta
+C 0x430c R#44, el color
+C 0x4310 R#45, hacia donde
+C 0x4314 R#46, la orden
+C 0x4317 C881 = 0 si hay que borrar la parte derecha antes de escribir
+C 0x431a la respuesta
+C 0x4327 R#15 = 2
+C 0x4329 el registro de estado
+C 0x4335 R#15 = 0
+C 0x4337 el registro de estado
+C 0x433f R#17 = 36
+C 0x4343 R#36, DX, baja
+C 0x4346 R#37, DX, alta
+C 0x434a R#38, DY, baja
+C 0x434e R#39, DY: la pagina
+C 0x4352 R#40, NX, baja
+C 0x4356 R#41, NX, alta
+C 0x435a R#42, NY, baja
+C 0x435d R#43, NY, alta
+C 0x4361 R#44, el color
+C 0x4365 R#45, hacia donde
+C 0x4369 R#46, la orden
+C 0x436f Un `ret`
+C 0x437c primer puntero
+C 0x4381 segundo puntero
+C 0x4386 tercer puntero
+C 0x438f tercer puntero
+C 0x4394 segundo puntero
+C 0x4399 primer puntero
+C 0x43c0 primer puntero
+C 0x43c4 Columna D y fila E, en letras de 8 x 8
+C 0x43c9 El texto de C87B, acabado en 0
+C 0x43e8 B1: media onda alta
+C 0x43eb media onda alta
+C 0x43ee B2: media onda baja
+C 0x43f1 media onda baja
+C 0x43f4 B0: ondas del pitido
+C 0x43fb Lo que dura la mitad de abajo
+C 0x43fe Sube el bit de la tecla
+C 0x4401 Lo que dura la mitad de arriba
+C 0x4406 Lo baja
+C 0x440c media onda alta
+C 0x4412 media onda baja
+C 0x4429 tercer puntero
+C 0x4431 E filas de mapa a partir de la D de la ventana
+C 0x4434 Los ocho trenes, cada uno donde este
+C 0x4438 dato guardado
+C 0x443c dato guardado
+C 0x4442 primer puntero
+C 0x4446 tercer puntero
+C 0x444a A2: fila
+C 0x444e primer puntero
+C 0x4452 A1: columna
+C 0x4456 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4459 A0 = mapa
+C 0x445c Los saca
+C 0x445f dato guardado
+C 0x4464 A2, byte alto
+C 0x4468 A2: fila
+C 0x446b Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x446e Copia el dibujo A0 a la casilla
+C 0x4471 Los saca
+C 0x4474 primer puntero
+C 0x4478 primer puntero
+C 0x447f compara HL con BC
+C 0x4483 tercer puntero
+C 0x4487 tercer puntero
+C 0x4494 dato guardado
+C 0x4498 dato guardado
+C 0x449d TN: el tren de turno
+C 0x44a1 tercer puntero
+C 0x44a8 TN: el tren de turno
+C 0x44ab Carga el tren TN guardando los punteros
+C 0x44ae Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x44b1 Pinta el tren TN sin que cuente como gasto
+C 0x44b4 Los saca
+C 0x44b8 TE: el ultimo tren, 7
+C 0x44c3 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x44c6 Las 16 variables del tren, a su ficha
+C 0x44c9 Los saca
+C 0x44cc A1: columna
+C 0x44d0 A2: fila
+C 0x44d5 MF, byte alto
+C 0x44d9 MF: respuesta de la rutina
+C 0x44dc TN: el tren de turno
+C 0x44e0 tercer puntero
+C 0x44e7 primer puntero
+C 0x44eb primer puntero
+C 0x44ef TN: el tren de turno
+C 0x44f3 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x44f6 Las 16 variables del tren, desde su ficha
+C 0x44f9 Los saca
+C 0x44fc TX: columna de la cabeza
+C 0x4502 TY: fila de la cabeza
+C 0x4508 TN: el tren de turno
+C 0x450b TN: 0?
+C 0x4515 T2: fila de la cola
+C 0x451b Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x451e Pinta el tren TN sin que cuente como gasto
+C 0x4521 Los saca
+C 0x4524 MF: respuesta de la rutina
+C 0x4528 primer puntero
+C 0x452c primer puntero
+C 0x452f TE: el ultimo tren, 7
+C 0x4533 primer puntero
+C 0x4537 compara HL con BC
+C 0x453d tercer puntero
+C 0x4541 TN: el tren de turno
+C 0x4545 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4548 Las 16 variables del tren, desde su ficha
+C 0x454b Los saca
+C 0x454f QM: gastos de hoy
+C 0x4553 OT: hay que hacer el ruido del tren
+C 0x4557 primer puntero
+C 0x455b Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x455e Los dos coches, si se ven
+C 0x4561 Los saca
+C 0x4564 primer puntero
+C 0x4568 OT: hay que hacer el ruido del tren
+C 0x456c QM: gastos de hoy
+C 0x4571 KB: la tecla
+C 0x4574 KB: 31?
+C 0x4578 KB: 30?
+C 0x457c BP: primera fila que se ve
+C 0x4583 compara HL con BC
+C 0x458e YR: la fila mas al norte a la que ha llegado el tren A
+C 0x4593 compara HL con BC
+C 0x4599 BP: primera fila que se ve
+C 0x45a2 YM: alto de la ventana, menos 1
+C 0x45ac BP: primera fila que se ve
+C 0x45b0 A2: fila
+C 0x45b4 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x45b7 Pinta las 25 filas de la ventana y los trenes que se vean
+C 0x45ba Los saca
+C 0x45be TX: columna de la cabeza
+C 0x45c2 T3: columna que hay que borrar
+C 0x45c8 TY: fila de la cabeza
+C 0x45cc T4: fila que hay que borrar
+C 0x45d0 Los dos coches, si se ven
+C 0x45d2 TD: direccion del tren; 0 accidentado, 5 parado
+C 0x45d6 TD: 0?
+C 0x45db TD: 5?
+C 0x45e0 T4: fila que hay que borrar
+C 0x45e4 BP: primera fila que se ve
+C 0x45ea Los dos coches, si se ven
+C 0x45ec BP: primera fila que se ve
+C 0x45f0 YM: alto de la ventana, menos 1
+C 0x45f5 T4: fila que hay que borrar
+C 0x45fb Los dos coches, si se ven
+C 0x45fd T3: columna que hay que borrar
+C 0x4601 A1: columna
+C 0x4604 T4: fila que hay que borrar
+C 0x4608 A2: fila
+C 0x460b Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x460e A0 = mapa
+C 0x4611 Los saca
+C 0x4614 T4: fila que hay que borrar
+C 0x4618 BP: primera fila que se ve
+C 0x461c al reves: A cambiado de signo
+C 0x461f A2: fila
+C 0x4622 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4625 Copia el dibujo A0 a la casilla
+C 0x4628 Los saca
+C 0x462b BP: primera fila que se ve
+C 0x462f TY: fila de la cabeza
+C 0x4635 YM: alto de la ventana, menos 1
+C 0x463a TY: fila de la cabeza
+C 0x4642 TM: marcha atras; 2, sin comprar
+C 0x4646 TM: 0?
+C 0x464a TD: direccion del tren; 0 accidentado, 5 parado
+C 0x464e TD: 0?
+C 0x4652 El dibujo del coche de atras segun el tipo de tren
+C 0x4657 TD: direccion del tren; 0 accidentado, 5 parado
+C 0x465b TD: 0?
+C 0x4662 TN: el tren de turno
+C 0x4668 DE = DE + BC
+C 0x4670 A0: dibujo, o dato de paso
+C 0x4674 TX: columna de la cabeza
+C 0x4678 A1: columna
+C 0x467b TY: fila de la cabeza
+C 0x467f BP: primera fila que se ve
+C 0x4683 al reves: A cambiado de signo
+C 0x4686 A2: fila
+C 0x4689 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x468c Como pinta_celda, pero el color 0 no tapa
+C 0x468f Los saca
+C 0x4692 OT: hay que hacer el ruido del tren
+C 0x469a TD: 0?
+C 0x469e TD: 5?
+C 0x46a2 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x46a8 Los saca
+C 0x46ab TF: 0 el tren A, 1 pasajeros, 2 mercancias
+C 0x46b2 MV: se ha movido algun tren
+C 0x46b6 TF: 0 el tren A, 1 pasajeros, 2 mercancias
+C 0x46ba TF: 0?
+C 0x46bf BP: primera fila que se ve
+C 0x46c3 T2: fila de la cola
+C 0x46ca YM: alto de la ventana, menos 1
+C 0x46cf T2: fila de la cola
+C 0x46d8 TM: marcha atras; 2, sin comprar
+C 0x46dc TM: 0?
+C 0x46e1 TD: direccion del tren; 0 accidentado, 5 parado
+C 0x46e5 TD: 0?
+C 0x46e9 El dibujo del coche de atras segun el tipo de tren
+C 0x46ee TD: direccion del tren; 0 accidentado, 5 parado
+C 0x46f2 TD: 0?
+C 0x46f9 TN: el tren de turno
+C 0x46ff DE = DE + BC
+C 0x4707 A0: dibujo, o dato de paso
+C 0x470b T1: columna de la cola
+C 0x470f A1: columna
+C 0x4712 T2: fila de la cola
+C 0x4716 BP: primera fila que se ve
+C 0x471a al reves: A cambiado de signo
+C 0x471d A2: fila
+C 0x4720 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4723 Como pinta_celda, pero el color 0 no tapa
+C 0x4726 Los saca
+C 0x4729 OT: hay que hacer el ruido del tren
+C 0x472d TD: direccion del tren; 0 accidentado, 5 parado
+C 0x4731 TF: 0 el tren A, 1 pasajeros, 2 mercancias
+C 0x4734 TF: 0?
+C 0x473c YR: la fila mas al norte a la que ha llegado el tren A
+C 0x4743 compara DE con BC
+C 0x4747 YR: la fila mas al norte a la que ha llegado el tren A
+C 0x474c TN: el tren de turno
+C 0x4750 TN: 7?
+C 0x4757 TF: 0 el tren A, 1 pasajeros, 2 mercancias
+C 0x475d DE = DE + BC
+C 0x4760 TC: railes a bordo
+C 0x4763 TC: 0?
+C 0x4769 DE = DE + 1
+C 0x4772 KB: la tecla
+C 0x4776 KB: 0?
+C 0x477d RP: 0?
+C 0x4786 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4789 Guarda el tren y mueve la ventana
+C 0x478c Los saca
+C 0x4793 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4796 Guarda el tren y mueve la ventana
+C 0x4799 Los saca
+C 0x47a0 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x47a3 La tecla D
+C 0x47a6 Los saca
+C 0x47ad Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x47b0 Suceso 2
+C 0x47b3 Los saca
+C 0x47ba Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x47bd Suceso 99
+C 0x47c0 Los saca
+C 0x47c7 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x47ca Suceso 3
+C 0x47cd Los saca
+C 0x47d4 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x47d7 Suceso 3
+C 0x47da Los saca
+C 0x47dd DY: dia
+C 0x47e7 compara HL con BC
+C 0x47ed Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x47f0 Suceso 4
+C 0x47f3 Los saca
+C 0x47f7 KB: la tecla
+C 0x47fa Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x47fd Las 16 variables del tren, a su ficha
+C 0x4800 Los saca
+C 0x4803 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4806 Escribe el mensaje MS y lo quita al cabo de cinco vueltas
+C 0x4809 Los saca
+C 0x4811 TN: el tren de turno
+C 0x4816 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4819 Las 16 variables del tren, a su ficha
+C 0x481c Los saca
+C 0x481f Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4822 Sube o baja la ventana ocho filas
+C 0x4825 Los saca
+C 0x482c El panel que toque
+C 0x4830 1: no pites
+C 0x4845 WN: 0?
+C 0x484a WN: suceso: 1 meta, 2 pausa, 3 grabar, 4 plazo, 99 parar
+C 0x484e CM: 1, en los ajustes
+C 0x4851 CM: 0?
+C 0x4857 CM: 1, en los ajustes
+C 0x485a DN: 1, de noche
+C 0x485e DN: 1?
+C 0x4862 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4865 Quita el cursor de los ajustes
+C 0x4868 Los saca
+C 0x486d CM: 1, en los ajustes
+C 0x4871 CM: 1, en los ajustes
+C 0x4875 DN: 1, de noche
+C 0x487b 257
+C 0x487f compara HL con BC
+C 0x4883 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4886 El panel de los puntos y las estaciones
+C 0x4889 Los saca
+C 0x488d 1: no pites
+C 0x4895 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4898 Pita, borra y pinta el panel de siempre
+C 0x489b Los saca
+C 0x489f Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x48a2 El panel de siempre
+C 0x48a5 Los saca
+C 0x48a9 TI: hora
+C 0x48ad TT: 1, y media
+C 0x48ba Q4: ingresos de antes de ayer
+C 0x48c2 Q3: ingresos de ayer
+C 0x48ca Q2: gastos de antes de ayer
+C 0x48ce Q0: gastos del dia
+C 0x48d2 Q1: gastos de ayer
+C 0x48dd QP: ingresos de hoy
+C 0x48e1 QM: gastos de hoy
+C 0x48e5 DY: dia
+C 0x48eb 334
+C 0x48ef compara HL con BC
+C 0x48fa TN: el tren de turno
+C 0x48fd Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4900 Las 16 variables del tren, desde su ficha
+C 0x4903 Los saca
+C 0x4907 MF: respuesta de la rutina
+C 0x490a TT: 1, y media
+C 0x4917 TT: 1, y media
+C 0x4920 TI: hora
+C 0x492f DY: dia
+C 0x4936 TI: hora
+C 0x493e Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4941 A las 5
+C 0x4944 Los saca
+C 0x494b Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x494e A las 7
+C 0x4951 Los saca
+C 0x4958 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x495b A las 17
+C 0x495e Los saca
+C 0x4965 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4968 A las 19
+C 0x496b Los saca
+C 0x496e MF: respuesta de la rutina
+C 0x4971 MF: 0?
+C 0x4973 El dia y la hora, abajo a la derecha, a las horas en punto
+C 0x4979 RP: 1?
+C 0x497d Pone a la vista la pagina 1 y la borra
+C 0x4980 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4983 Quita el informe y repinta el mapa
+C 0x4986 Los saca
+C 0x498b CM: 1, en los ajustes
+C 0x498f CM: 1?
+C 0x4997 DN: 0?
+C 0x499c Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x499f Quita el cursor de los ajustes
+C 0x49a2 Los saca
+C 0x49a6 CM: 1, en los ajustes
+C 0x49a9 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x49ac Pita, borra y pinta el panel de siempre
+C 0x49af Los saca
+C 0x49b2 TT: 1, y media
+C 0x49b5 TT: 0?
+C 0x49bd Columna D y fila E, en letras de 8 x 8
+C 0x49c0 DY: dia
+C 0x49c4 DE en tres cifras, con espacios delante
+C 0x49ca primer puntero
+C 0x49ce El texto de C87B, acabado en 0
+C 0x49d5 Columna D y fila E, en letras de 8 x 8
+C 0x49d8 TI: hora
+C 0x49dc DE en tres cifras, con espacios delante
+C 0x49e2 primer puntero
+C 0x49e6 El texto de C87B, acabado en 0
+C 0x49ee TI: hora
+C 0x49f2 TI: 5?
+C 0x49f4 A las 19
+C 0x49f6 TI: 7?
+C 0x49f8 A las 5
+C 0x49fa TI: 17?
+C 0x49fc A las 7
+C 0x49fe TI: 19?
+C 0x4a00 A las 17
+C 0x4a12 un byte de la paleta
+C 0x4a15 DN: 1, de noche
+C 0x4a1b MF: respuesta de la rutina
+C 0x4a2d un byte de la paleta
+C 0x4a3e un byte de la paleta
+C 0x4a47 R#16 = 10
+C 0x4a4f un byte de la paleta
+C 0x4a54 DN: 1, de noche
+C 0x4a58 MF: respuesta de la rutina
+C 0x4a5e RJ: rumbo del tren A de noche
+C 0x4a65 TN: 0?
+C 0x4a6d TD: 0?
+C 0x4a77 TS: medias horas de espera
+C 0x4a7b TM: marcha atras; 2, sin comprar
+C 0x4a90 TS: medias horas de espera
+C 0x4a9c T3: columna que hay que borrar
+C 0x4a9f T2: fila de la cola
+C 0x4aa2 T4: fila que hay que borrar
+C 0x4aa8 T1: columna de la cola
+C 0x4aab TY: fila de la cabeza
+C 0x4aae T2: fila de la cola
+C 0x4ab1 TX: columna de la cabeza
+C 0x4ab4 A1: columna
+C 0x4ab7 TY: fila de la cabeza
+C 0x4aba A2: fila
+C 0x4abd TD: direccion del tren; 0 accidentado, 5 parado
+C 0x4ac0 A8: direccion
+C 0x4ac3 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4ac9 Los saca
+C 0x4acc A1: columna
+C 0x4acf TX: columna de la cabeza
+C 0x4ad2 A2: fila
+C 0x4ad5 TY: fila de la cabeza
+C 0x4ad8 TX: columna de la cabeza
+C 0x4adb A1: columna
+C 0x4ae1 A2: fila
+C 0x4ae4 TN: el tren de turno
+C 0x4ae7 ST: el tren que mira la estacion
+C 0x4aea Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4aed SI, SH y SS de la estacion que hay ahi
+C 0x4af0 Los saca
+C 0x4af3 SF: 0 si hay estacion
+C 0x4af6 SF: 0?
+C 0x4afa Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4afd Borra la casilla que deja el tren y pinta sus dos coches
+C 0x4b00 Los saca
+C 0x4b03 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4b09 Los saca
+C 0x4b0c TN: el tren de turno
+C 0x4b10 TN: 7?
+C 0x4b1b TX: columna de la cabeza
+C 0x4b1e A1: columna
+C 0x4b21 TY: fila de la cabeza
+C 0x4b24 A2: fila
+C 0x4b27 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4b2d Los saca
+C 0x4b30 TD: direccion del tren; 0 accidentado, 5 parado
+C 0x4b36 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4b39 Por la via A0 viniendo en la direccion A8
+C 0x4b3c Los saca
+C 0x4b3f A8: direccion
+C 0x4b43 A8: 0?
+C 0x4b47 TD: direccion del tren; 0 accidentado, 5 parado
+C 0x4b50 A8: direccion
+C 0x4b54 TD: direccion del tren; 0 accidentado, 5 parado
+C 0x4b5b A9: 0?
+C 0x4b61 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4b64 Borra la casilla que deja el tren y pinta sus dos coches
+C 0x4b67 Los saca
+C 0x4b6f A8: direccion
+C 0x4b73 TD: direccion del tren; 0 accidentado, 5 parado
+C 0x4b76 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4b79 Cambia la cabeza por la cola
+C 0x4b7c Los saca
+C 0x4b82 TN: el tren de turno
+C 0x4b86 PT: tren (posicion en la ficha del punto)
+C 0x4b89 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4b8f Los saca
+C 0x4b92 PD: como esta el punto
+C 0x4b9d TD: direccion del tren; 0 accidentado, 5 parado
+C 0x4ba0 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4ba3 Borra la casilla que deja el tren y pinta sus dos coches
+C 0x4ba6 Los saca
+C 0x4bac MF: respuesta de la rutina
+C 0x4bb0 TF: 0 el tren A, 1 pasajeros, 2 mercancias
+C 0x4bb4 TF: 2?
+C 0x4bb8 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4bbb Un tren de mercancias vacio carga 25 railes en las vias 22 y 23 de la salida
+C 0x4bbe Los saca
+C 0x4bc1 TN: el tren de turno
+C 0x4bc9 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4bcc Si el tren del presidente toca
+C 0x4bcf Los saca
+C 0x4bd2 OT: hay que hacer el ruido del tren
+C 0x4bd5 OT: 0?
+C 0x4bda OT: hay que hacer el ruido del tren
+C 0x4bdf B0: ondas del pitido
+C 0x4be4 B1: media onda alta
+C 0x4be7 B2: media onda baja
+C 0x4bea B0 ondas en el altavoz del teclado
+C 0x4bf0 SS: salida, 0 HH, 1 las 6, 2 las 12, 3 las 18, 4 las 21
+C 0x4c10 TI: hora
+C 0x4c14 al reves: A cambiado de signo
+C 0x4c29 TT: 1, y media
+C 0x4c2c TT: 0?
+C 0x4c33 TS: medias horas de espera
+C 0x4c38 TX: columna de la cabeza
+C 0x4c3c T1: columna de la cola
+C 0x4c40 TX: columna de la cabeza
+C 0x4c44 T1: columna de la cola
+C 0x4c47 TY: fila de la cabeza
+C 0x4c4b T2: fila de la cola
+C 0x4c4f TY: fila de la cabeza
+C 0x4c53 T2: fila de la cola
+C 0x4c56 TM: marcha atras; 2, sin comprar
+C 0x4c5a TM: 0?
+C 0x4c62 TM: marcha atras; 2, sin comprar
+C 0x4c66 TY: fila de la cabeza
+C 0x4c6f TX: columna de la cabeza
+C 0x4c78 TC: railes a bordo
+C 0x4c81 TD: direccion del tren; 0 accidentado, 5 parado
+C 0x4c8d A0: dibujo, o dato de paso
+C 0x4c94 A1: columna
+C 0x4c98 Un dibujo de la carga del almacen, con el altavoz abajo
+C 0x4c9b Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4c9e 50
+C 0x4ca1 Los saca
+C 0x4ca4 TC: railes a bordo
+C 0x4cad DE = DE + BC
+C 0x4cb0 TC: railes a bordo
+C 0x4cb4 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4cb7 Borra la casilla que deja el tren y pinta sus dos coches
+C 0x4cba Los saca
+C 0x4cc0 A0: dibujo, o dato de paso
+C 0x4cc7 A1: columna
+C 0x4ccb Un dibujo de la carga del almacen, con el altavoz abajo
+C 0x4cd1 A0: dibujo, o dato de paso
+C 0x4cd8 A1: columna
+C 0x4cdc Un dibujo de la carga del almacen, con el altavoz arriba
+C 0x4ce2 A0: dibujo, o dato de paso
+C 0x4ce9 A1: columna
+C 0x4ced Un dibujo de la carga del almacen, con el altavoz abajo
+C 0x4cf3 A0: dibujo, o dato de paso
+C 0x4cfa A1: columna
+C 0x4cfe Un dibujo de la carga del almacen, con el altavoz arriba
+C 0x4d04 A0: dibujo, o dato de paso
+C 0x4d0b A1: columna
+C 0x4d0f Lo baja
+C 0x4d14 Sube el bit de la tecla
+C 0x4d1a A2: fila
+C 0x4d1e Pinta A0 en la casilla
+C 0x4d24 primer puntero
+C 0x4d2c primer puntero
+C 0x4d30 HL = 0?
+C 0x4d33 Lo baja
+C 0x4d37 TX: columna de la cabeza
+C 0x4d3f TY: fila de la cabeza
+C 0x4d47 T1: columna de la cola
+C 0x4d4b T1: 18?
+C 0x4d4f T2: fila de la cola
+C 0x4d53 T2: 9?
+C 0x4d5b WN: 0?
+C 0x4d62 VF: 0?
+C 0x4d69 WN: suceso: 1 meta, 2 pausa, 3 grabar, 4 plazo, 99 parar
+C 0x4d6e A2: fila
+C 0x4d72 BP: primera fila que se ve
+C 0x4d79 DE = DE - BC
+C 0x4d80 YM: alto de la ventana, menos 1
+C 0x4d87 compara DE con BC
+C 0x4d8d A2: fila
+C 0x4d91 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4d94 Copia el dibujo A0 a la casilla
+C 0x4d97 Los saca
+C 0x4d9c CS: 1 campanilla de cargar, 2 de descargar
+C 0x4d9f TX: columna de la cabeza
+C 0x4da3 A1: columna
+C 0x4da6 TY: fila de la cabeza
+C 0x4daa A2: fila
+C 0x4dad Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4db0 Las 25 casillas de alrededor, a la matriz S del BASIC
+C 0x4db3 primer puntero
+C 0x4db7 Los saca
+C 0x4dba primer puntero
+C 0x4dbe primer puntero
+C 0x4dc1 32 casillas atras
+C 0x4dcb El primer monton de una estacion vertical, a su izquierda
+C 0x4dce la respuesta
+C 0x4ddc A1: columna
+C 0x4ddf TY: fila de la cabeza
+C 0x4de4 A2: fila
+C 0x4de9 El primer monton de una estacion horizontal, encima
+C 0x4dec la respuesta
+C 0x4dfa A2: fila
+C 0x4dfd TX: columna de la cabeza
+C 0x4e02 A1: columna
+C 0x4e08 A0: dibujo, o dato de paso
+C 0x4e0c Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4e0f Mapa
+C 0x4e12 Los saca
+C 0x4e15 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4e18 Pinta A0 en la casilla
+C 0x4e1b Los saca
+C 0x4e27 DE = DE + BC
+C 0x4e2a TC: railes a bordo
+C 0x4e2e Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4e31 Borra la casilla que deja el tren y pinta sus dos coches
+C 0x4e34 Los saca
+C 0x4e37 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4e3a 4
+C 0x4e3d Los saca
+C 0x4e40 CS: 1 campanilla de cargar, 2 de descargar
+C 0x4e45 primer puntero
+C 0x4e53 primer puntero
+C 0x4e56 2 casillas atras
+C 0x4e61 primer puntero
+C 0x4e64 34 casillas atras
+C 0x4e6b primer puntero
+C 0x4e6e 63 casillas atras
+C 0x4e79 primer puntero
+C 0x4e7c 64 casillas atras
+C 0x4e87 primer puntero
+C 0x4e8a 65 casillas atras
+C 0x4e97 la respuesta
+C 0x4e9c CS: 1 campanilla de cargar, 2 de descargar
+C 0x4e9f TX: columna de la cabeza
+C 0x4ea3 A1: columna
+C 0x4ea6 TY: fila de la cabeza
+C 0x4eaa A2: fila
+C 0x4ead Las 25 casillas de alrededor, a la matriz S del BASIC
+C 0x4eb0 primer puntero
+C 0x4eb3 32 casillas atras
+C 0x4ebe El primer hueco libre a la izquierda de una estacion vertical
+C 0x4ec1 la respuesta
+C 0x4ecb El primer hueco libre encima de una estacion horizontal
+C 0x4ece la respuesta
+C 0x4ed8 A0: dibujo, o dato de paso
+C 0x4edc Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4edf Mapa
+C 0x4ee2 Los saca
+C 0x4ee5 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4ee8 Pinta A0 en la casilla
+C 0x4eeb Los saca
+C 0x4eee TC: railes a bordo
+C 0x4ef8 DE = DE - BC
+C 0x4efc TC: railes a bordo
+C 0x4f00 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4f03 Borra la casilla que deja el tren y pinta sus dos coches
+C 0x4f06 Los saca
+C 0x4f09 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4f0c 4
+C 0x4f0f Los saca
+C 0x4f19 primer puntero
+C 0x4f1c 34 casillas atras
+C 0x4f2c D = trenes que hay en el hueco
+C 0x4f35 primer puntero
+C 0x4f38 2 casillas atras
+C 0x4f46 D = trenes que hay en el hueco
+C 0x4f4f primer puntero
+C 0x4f60 D = trenes que hay en el hueco
+C 0x4f6b la respuesta
+C 0x4f6f primer puntero
+C 0x4f72 65 casillas atras
+C 0x4f80 D = trenes que hay en el hueco
+C 0x4f88 primer puntero
+C 0x4f8b 64 casillas atras
+C 0x4f9a D = trenes que hay en el hueco
+C 0x4fa2 primer puntero
+C 0x4fa5 63 casillas atras
+C 0x4fb4 D = trenes que hay en el hueco
+C 0x4fbe la respuesta
+C 0x4fc2 TX: columna de la cabeza
+C 0x4fc7 TY: fila de la cabeza
+C 0x4fcd A1: columna
+C 0x4fd1 A2: fila
+C 0x4fd4 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x4fd7 MF = cuantos trenes tocan la casilla
+C 0x4fda Los saca
+C 0x4fdd MF: respuesta de la rutina
+C 0x4fed la respuesta
+C 0x4ff5 B0: ondas del pitido
+C 0x4ffa B1: media onda alta
+C 0x4ffd B2: media onda baja
+C 0x5000 B0 ondas en el altavoz del teclado
+C 0x5004 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5007 Borra el panel de la derecha si hace falta
+C 0x500a Los saca
+C 0x500d Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5010 Las palabras INS y DEL, con la que manda en negativo
+C 0x5013 La carga del tren A, en toneladas
+C 0x5016 Los saca
+C 0x5019 El marco verde del panel
+C 0x5020 Columna D y fila E, en letras de 8 x 8
+C 0x5026 primer puntero
+C 0x502a El texto de C87B, acabado en 0
+C 0x5031 Columna D y fila E, en letras de 8 x 8
+C 0x5037 primer puntero
+C 0x503b El texto de C87B, acabado en 0
+C 0x5041 tercer puntero
+C 0x5049 El dibujo C87F en el panel
+C 0x5050 Columna D y fila E, en letras de 8 x 8
+C 0x5056 primer puntero
+C 0x505a El texto de C87B, acabado en 0
+C 0x5060 tercer puntero
+C 0x5068 El dibujo C87F en el panel
+C 0x506f Columna D y fila E, en letras de 8 x 8
+C 0x5075 primer puntero
+C 0x5079 El texto de C87B, acabado en 0
+C 0x507f tercer puntero
+C 0x5087 El dibujo C87F en el panel
+C 0x508a DN: 1, de noche
+C 0x508d DN: 0?
+C 0x5095 Columna D y fila E, en letras de 8 x 8
+C 0x509b primer puntero
+C 0x509f El texto de C87B, acabado en 0
+C 0x50a5 tercer puntero
+C 0x50ad El dibujo C87F en el panel
+C 0x50b3 WF: 1, hay que borrar el panel
+C 0x50bb Columna D y fila E, en letras de 8 x 8
+C 0x50c1 primer puntero
+C 0x50c5 El texto de C87B, acabado en 0
+C 0x50cc Columna D y fila E, en letras de 8 x 8
+C 0x50d2 primer puntero
+C 0x50d6 El texto de C87B, acabado en 0
+C 0x50df Columna D y fila E, en letras de 8 x 8
+C 0x50e4 La letra A en
+C 0x50ff Columna D y fila E, en letras de 8 x 8
+C 0x5105 primer puntero
+C 0x5109 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x510c El texto de C87B, acabado en 0
+C 0x510f Los saca
+C 0x5115 tercer puntero
+C 0x511d El dibujo C87F en el panel
+C 0x5124 Columna D y fila E, en letras de 8 x 8
+C 0x512a primer puntero
+C 0x512e Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5131 El texto de C87B, acabado en 0
+C 0x5134 Los saca
+C 0x513b Columna D y fila E, en letras de 8 x 8
+C 0x5141 primer puntero
+C 0x5145 El texto de C87B, acabado en 0
+C 0x514c Columna D y fila E, en letras de 8 x 8
+C 0x5152 primer puntero
+C 0x5156 El texto de C87B, acabado en 0
+C 0x515d Columna D y fila E, en letras de 8 x 8
+C 0x5163 primer puntero
+C 0x5167 El texto de C87B, acabado en 0
+C 0x516e Columna D y fila E, en letras de 8 x 8
+C 0x5174 primer puntero
+C 0x5178 El texto de C87B, acabado en 0
+C 0x517b RM: 0 INS, 1 DEL
+C 0x5181 Invierte la fila de DEL
+C 0x5185 Invierte la fila de INS
+C 0x519b R#15 = 2
+C 0x519d el registro de estado
+C 0x51a1 Invierte la fila de INS
+C 0x51a9 R#15 = 0
+C 0x51ab el registro de estado
+C 0x51b3 R#17 = 36
+C 0x51b7 R#36, DX, baja
+C 0x51ba R#37, DX, alta
+C 0x51be R#38, DY, baja
+C 0x51c2 R#39, DY: la pagina
+C 0x51c6 R#40, NX, baja
+C 0x51ca R#41, NX, alta
+C 0x51ce R#42, NY, baja
+C 0x51d1 R#43, NY, alta
+C 0x51d5 R#44, el color
+C 0x51d9 R#45, hacia donde
+C 0x51dd R#46, la orden
+C 0x51e6 R#15 = 2
+C 0x51e8 el registro de estado
+C 0x51ec Invierte la fila de DEL
+C 0x51f4 R#15 = 0
+C 0x51f6 el registro de estado
+C 0x51fe R#17 = 36
+C 0x5202 R#36, DX, baja
+C 0x5205 R#37, DX, alta
+C 0x5209 R#38, DY, baja
+C 0x520d R#39, DY: la pagina
+C 0x5211 R#40, NX, baja
+C 0x5215 R#41, NX, alta
+C 0x5219 R#42, NY, baja
+C 0x521c R#43, NY, alta
+C 0x5220 R#44, el color
+C 0x5224 R#45, hacia donde
+C 0x5228 R#46, la orden
+C 0x522b DN: 1, de noche
+C 0x522f DN: 0?
+C 0x5233 CM: 1, en los ajustes
+C 0x5237 RP: 1, informe abierto
+C 0x523c DE = 0?
+C 0x5244 Columna D y fila E, en letras de 8 x 8
+C 0x5247 AC: carga del tren A, la que se ensena
+C 0x5257 AC: carga del tren A, la que se ensena
+C 0x5261 DE en tres cifras, con espacios delante
+C 0x5267 primer puntero
+C 0x526b El texto de C87B, acabado en 0
+C 0x526f DE = 0?
+C 0x5274 La letra D
+C 0x5278 tercer puntero
+C 0x527c A0: dibujo, o dato de paso
+C 0x5281 A1: columna
+C 0x5285 A2: fila
+C 0x5288 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x528b Como pinta_fina, pero el color 0 no tapa
+C 0x528e Los saca
+C 0x5292 tercer puntero
+C 0x5296 A0: dibujo, o dato de paso
+C 0x529b A1: columna
+C 0x529f A2: fila
+C 0x52a2 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x52a5 Copia el dibujo A0 al punto
+C 0x52a8 Los saca
+C 0x52cd TX: columna de la cabeza
+C 0x52d1 A1: columna
+C 0x52d4 TY: fila de la cabeza
+C 0x52d8 A2: fila
+C 0x52df A8: direccion
+C 0x52e2 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x52e5 Un paso en la direccion A8
+C 0x52e8 Los saca
+C 0x52eb Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x52ee A0 = mapa
+C 0x52f1 Los saca
+C 0x52f8 A2: fila
+C 0x52ff compara DE con BC
+C 0x5305 YM: alto de la ventana, menos 1
+C 0x530b A2: fila
+C 0x5312 compara DE con BC
+C 0x5316 A0: dibujo, o dato de paso
+C 0x531f MF: respuesta de la rutina
+C 0x5324 M1: direccion en la que mover
+C 0x5327 TD: direccion del tren; 0 accidentado, 5 parado
+C 0x532a A8: direccion
+C 0x532d TX: columna de la cabeza
+C 0x5331 A1: columna
+C 0x5334 TY: fila de la cabeza
+C 0x5338 A2: fila
+C 0x533c Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x533f Un paso en la direccion A8
+C 0x5342 Los saca
+C 0x5345 A1: columna
+C 0x5348 TX: columna de la cabeza
+C 0x534b A2: fila
+C 0x534e TY: fila de la cabeza
+C 0x5353 T1: columna de la cola
+C 0x5356 T3: columna que hay que borrar
+C 0x535a T2: fila de la cola
+C 0x535d T4: fila que hay que borrar
+C 0x5360 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5363 Borra la casilla que deja el tren y pinta sus dos coches
+C 0x5366 Los saca
+C 0x5369 TX: columna de la cabeza
+C 0x536c A1: columna
+C 0x536f TY: fila de la cabeza
+C 0x5372 A2: fila
+C 0x5378 ST: el tren que mira la estacion
+C 0x537b Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x537e SI, SH y SS de la estacion que hay ahi
+C 0x5381 Los saca
+C 0x5384 SF: 0 si hay estacion
+C 0x5388 SF: 0?
+C 0x5390 RM: 0 INS, 1 DEL
+C 0x539e Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x53a1 Coge un monton de 25 railes de la estacion
+C 0x53a4 Los saca
+C 0x53af Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x53b2 Deja 25 railes en la estacion
+C 0x53b5 Los saca
+C 0x53b8 TC: railes a bordo
+C 0x53bc AC: carga del tren A, la que se ensena
+C 0x53c0 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x53c3 La carga del tren A, en toneladas
+C 0x53c6 Los saca
+C 0x53cd PT: tren (posicion en la ficha del punto)
+C 0x53d1 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x53d4 PD = la posicion del punto para el tren PT
+C 0x53d7 Los saca
+C 0x53e4 compara HL con BC
+C 0x53e9 TX: columna de la cabeza
+C 0x53ec A1: columna
+C 0x53ef TY: fila de la cabeza
+C 0x53f3 A2: fila
+C 0x53f7 PT, byte alto
+C 0x53fb PT: tren (posicion en la ficha del punto)
+C 0x53fe Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5401 Alta, cambio o baja de una ficha de punto
+C 0x5404 Los saca
+C 0x5408 TX: columna de la cabeza
+C 0x540b A1: columna
+C 0x540e TY: fila de la cabeza
+C 0x5417 PT: tren (posicion en la ficha del punto)
+C 0x541b Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x541e Alta, cambio o baja de una ficha de punto
+C 0x5421 Los saca
+C 0x5425 KB: la tecla
+C 0x542d KB: 57?
+C 0x5436 al reves: A cambiado de signo
+C 0x5439 RJ: rumbo del tren A de noche
+C 0x543c RJ: rumbo del tren A de noche
+C 0x5440 RJ: 0?
+C 0x5445 RJ: 9?
+C 0x5452 TX: columna de la cabeza
+C 0x5456 TY: fila de la cabeza
+C 0x545b A1: columna
+C 0x545f A2: fila
+C 0x5462 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5465 A0 = mapa
+C 0x5468 Los saca
+C 0x546b A0: dibujo, o dato de paso
+C 0x5477 RJ: rumbo del tren A de noche
+C 0x547b A8: direccion
+C 0x547e Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5481 Por la via A0 viniendo en la direccion A8
+C 0x5484 Los saca
+C 0x5487 A9: la otra direccion
+C 0x548b A9: 0?
+C 0x548f A8: direccion
+C 0x5493 A8: 0?
+C 0x5498 RJ: rumbo del tren A de noche
+C 0x549b RJ: rumbo del tren A de noche
+C 0x549f A8: direccion
+C 0x54a2 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x54a5 A0 = la via que resulta de salir de la via A0 en la direccion A8
+C 0x54a8 Los saca
+C 0x54ab A0: dibujo, o dato de paso
+C 0x54b5 RJ: rumbo del tren A de noche
+C 0x54b9 MF: respuesta de la rutina
+C 0x54bc Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x54bf MF = lo que hay en el mapa en la direccion MF desde el tren
+C 0x54c2 Los saca
+C 0x54c5 A0: dibujo, o dato de paso
+C 0x54cd A0: 47?
+C 0x54d3 RJ: rumbo del tren A de noche
+C 0x54d7 A8: direccion
+C 0x54da Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x54dd Por la via A0 viniendo en la direccion A8
+C 0x54e0 Los saca
+C 0x54e3 A8: direccion
+C 0x54e7 A8: 0?
+C 0x54eb RJ: rumbo del tren A de noche
+C 0x54ef M1: direccion en la que mover
+C 0x54f2 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x54f5 El tren A da un paso en la direccion M1
+C 0x54f8 Los saca
+C 0x54fb Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x54fe A0 = mapa
+C 0x5501 Los saca
+C 0x5504 A0: dibujo, o dato de paso
+C 0x550c A0: 32?
+C 0x5512 KB: la tecla
+C 0x5516 KB: 0?
+C 0x551d MS: mensaje pedido
+C 0x5523 RJ: rumbo del tren A de noche
+C 0x5528 MV: se ha movido algun tren
+C 0x552b DN: 1, de noche
+C 0x5533 TN: el tren de turno
+C 0x553f TN: el tren de turno
+C 0x5543 R1: el tren que estaba de turno
+C 0x5546 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5549 Las 16 variables del tren, a su ficha
+C 0x554c Los saca
+C 0x5550 TN: el tren de turno
+C 0x5553 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5556 Las 16 variables del tren, desde su ficha
+C 0x5559 Los saca
+C 0x555c TD: direccion del tren; 0 accidentado, 5 parado
+C 0x5560 TD: 0?
+C 0x5564 KB: la tecla
+C 0x556e KB: la tecla
+C 0x5571 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5574 De noche el tren A sigue por la via en la direccion RJ
+C 0x5577 Los saca
+C 0x557d KB: la tecla
+C 0x5580 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5583 Las 16 variables del tren, a su ficha
+C 0x5586 Los saca
+C 0x558e R1: el tren que estaba de turno
+C 0x5592 TN: el tren de turno
+C 0x5595 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5598 Las 16 variables del tren, desde su ficha
+C 0x559b Los saca
+C 0x55a1 MF: respuesta de la rutina
+C 0x55ab B0: ondas del pitido
+C 0x55b0 B1: media onda alta
+C 0x55b3 B2: media onda baja
+C 0x55b6 B0 ondas en el altavoz del teclado
+C 0x55ba Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x55bd Borra el panel de la derecha si hace falta
+C 0x55c0 Los saca
+C 0x55c3 El marco verde del panel
+C 0x55cb primer puntero
+C 0x55d0 D x 4
+C 0x55d8 A2: fila
+C 0x55de A1: columna
+C 0x55e4 A0: dibujo, o dato de paso
+C 0x55e7 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x55ea Un `ret`
+C 0x55ed Los saca
+C 0x55f0 A1: columna
+C 0x55f4 primer puntero
+C 0x55f8 A0: dibujo, o dato de paso
+C 0x55fc Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x55ff Como pinta_fina, pero el color 0 no tapa
+C 0x5602 Los saca
+C 0x5605 primer puntero
+C 0x560c primer puntero
+C 0x5610 TE: el ultimo tren, 7
+C 0x561b WF: 1, hay que borrar el panel
+C 0x561e Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5621 La flecha de la fila elegida
+C 0x5624 Los saca
+C 0x5627 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x562a Una tecla del modo de ajustes
+C 0x562d Los saca
+C 0x5630 WF: 1, hay que borrar el panel
+C 0x5634 WF: 0?
+C 0x5639 PF: el cursor de los ajustes, 0 en un punto, 1 en una estacion
+C 0x563d PF: 0?
+C 0x5641 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5644 Como tiene cada tren ese punto
+C 0x5647 Los saca
+C 0x564f Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5652 A que hora sale cada tren de esa estacion, y las casas que tiene cerca
+C 0x5655 Los saca
+C 0x5659 Una tecla del modo de ajustes
+C 0x565c PF: el cursor de los ajustes, 0 en un punto, 1 en una estacion
+C 0x5660 PF: 2?
+C 0x5664 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5667 Lo que tapaba el cursor
+C 0x566a Los saca
+C 0x566e BP: primera fila que se ve
+C 0x5672 PY: fila del cursor de los ajustes
+C 0x5679 compara DE con BC
+C 0x5685 DE = DE + BC
+C 0x5688 PY: fila del cursor de los ajustes
+C 0x568f compara DE con BC
+C 0x5693 PY: fila del cursor de los ajustes
+C 0x5698 PF: el cursor de los ajustes, 0 en un punto, 1 en una estacion
+C 0x569b Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x569e El punto o estacion donde esta el cursor, el siguiente o el anterior
+C 0x56a1 Los saca
+C 0x56a4 PF: el cursor de los ajustes, 0 en un punto, 1 en una estacion
+C 0x56a8 PF: 2?
+C 0x56ae Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x56b1 Lleva el cursor al punto o estacion siguiente
+C 0x56b4 Los saca
+C 0x56b7 PF: el cursor de los ajustes, 0 en un punto, 1 en una estacion
+C 0x56c1 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x56c4 Lleva el cursor al punto o estacion siguiente
+C 0x56c7 Los saca
+C 0x56ca PF: el cursor de los ajustes, 0 en un punto, 1 en una estacion
+C 0x56ce PF: 2?
+C 0x56d5 WF: 1, hay que borrar el panel
+C 0x56dc Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x56df El cuadro del cursor
+C 0x56e2 Los saca
+C 0x56e5 KB: la tecla
+C 0x56e9 KB: 0?
+C 0x56ff Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5702 Las teclas 0 a 6
+C 0x5705 Los saca
+C 0x570a PF: el cursor de los ajustes, 0 en un punto, 1 en una estacion
+C 0x570e PF: 1?
+C 0x5712 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5715 RETURN sobre una estacion
+C 0x5718 Los saca
+C 0x5720 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5723 RETURN sobre un punto
+C 0x5726 Los saca
+C 0x572b Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x572e Lo que tapaba el cursor
+C 0x5731 Los saca
+C 0x5734 Lleva el cursor al punto o estacion siguiente
+C 0x5737 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x573a La lista que toque
+C 0x573d Los saca
+C 0x5740 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5743 El cuadro del cursor
+C 0x5746 Los saca
+C 0x574a PF: el cursor de los ajustes, 0 en un punto, 1 en una estacion
+C 0x5753 PX: columna del cursor de los ajustes
+C 0x575c PY: fila del cursor de los ajustes
+C 0x5766 PF: el cursor de los ajustes, 0 en un punto, 1 en una estacion
+C 0x5769 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x576c El punto o estacion donde esta el cursor, el siguiente o el anterior
+C 0x576f Los saca
+C 0x5772 PF: el cursor de los ajustes, 0 en un punto, 1 en una estacion
+C 0x5776 PF: 2?
+C 0x577a BP: primera fila que se ve
+C 0x577e PY: fila del cursor de los ajustes
+C 0x5785 compara DE con BC
+C 0x578b YM: alto de la ventana, menos 1
+C 0x5791 DE = DE + BC
+C 0x5794 PY: fila del cursor de los ajustes
+C 0x579b compara DE con BC
+C 0x57a4 PF: el cursor de los ajustes, 0 en un punto, 1 en una estacion
+C 0x57aa Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x57ad Borra solo la lista de trenes del panel
+C 0x57b0 Los saca
+C 0x57b7 Columna D y fila E, en letras de 8 x 8
+C 0x57bd primer puntero
+C 0x57c1 El texto de C87B, acabado en 0
+C 0x57c8 PY: fila del cursor de los ajustes
+C 0x57ce PX: columna del cursor de los ajustes
+C 0x57d4 PF: el cursor de los ajustes, 0 en un punto, 1 en una estacion
+C 0x57d8 PX: columna del cursor de los ajustes
+C 0x57dc A1: columna
+C 0x57df PY: fila del cursor de los ajustes
+C 0x57e3 A2: fila
+C 0x57e9 PT: tren (posicion en la ficha del punto)
+C 0x57ec Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x57ef PD = la posicion del punto para el tren PT
+C 0x57f2 Los saca
+C 0x57f5 tren elegido, menos 1
+C 0x57fb PT: tren (posicion en la ficha del punto)
+C 0x57fe Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5801 Alta, cambio o baja de una ficha de punto
+C 0x5804 Los saca
+C 0x5807 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x580a 1
+C 0x580d Los saca
+C 0x5810 tren elegido, menos 1
+C 0x5816 PT: tren (posicion en la ficha del punto)
+C 0x5819 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x581c PD = la posicion del punto para el tren PT
+C 0x581f Los saca
+C 0x5822 PD: como esta el punto
+C 0x582b DE = DE + BC
+C 0x582e A0: dibujo, o dato de paso
+C 0x5835 A1: columna
+C 0x5838 tren elegido, menos 1
+C 0x583d D x 4
+C 0x5845 A2: fila
+C 0x5848 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x584b Copia el dibujo A0 al punto
+C 0x584e Los saca
+C 0x5855 SF: 0 si hay estacion
+C 0x5858 PX: columna del cursor de los ajustes
+C 0x585c A1: columna
+C 0x585f PY: fila del cursor de los ajustes
+C 0x5863 A2: fila
+C 0x5866 tren elegido, menos 1
+C 0x586c ST: el tren que mira la estacion
+C 0x586f Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5872 Alta
+C 0x5875 Los saca
+C 0x5878 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x587b SI, SH y SS de la estacion que hay ahi
+C 0x587e Los saca
+C 0x5881 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5884 1
+C 0x5887 Los saca
+C 0x588a tren elegido, menos 1
+C 0x5895 A2: fila
+C 0x5898 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x589b La salida
+C 0x589e Los saca
+C 0x58a5 A0: dibujo, o dato de paso
+C 0x58a9 PX: columna del cursor de los ajustes
+C 0x58ad A1: columna
+C 0x58b0 PY: fila del cursor de los ajustes
+C 0x58b4 BP: primera fila que se ve
+C 0x58b8 al reves: A cambiado de signo
+C 0x58bb A2: fila
+C 0x58be Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x58c1 Como pinta_celda, pero el color 0 no tapa
+C 0x58c4 Los saca
+C 0x58c8 PX: columna del cursor de los ajustes
+C 0x58cc A1: columna
+C 0x58cf PY: fila del cursor de los ajustes
+C 0x58d3 A2: fila
+C 0x58d6 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x58d9 A0 = mapa
+C 0x58dc Los saca
+C 0x58df BP: primera fila que se ve
+C 0x58e3 al reves: A cambiado de signo
+C 0x58e6 A2: fila
+C 0x58e9 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x58ec Copia el dibujo A0 a la casilla
+C 0x58ef Los saca
+C 0x58f2 BP: primera fila que se ve
+C 0x58f7 A2: fila
+C 0x58fa Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x58fd MF = cuantos trenes tocan la casilla
+C 0x5900 Los saca
+C 0x5904 KB: la tecla
+C 0x5908 KB: 42?
+C 0x591a tren elegido, menos 1
+C 0x5924 al reves: A cambiado de signo
+C 0x5927 tren elegido, menos 1
+C 0x592d A0: dibujo, o dato de paso
+C 0x5934 A1: columna
+C 0x5938 el de antes
+C 0x593c E x 4
+C 0x5944 A2: fila
+C 0x5948 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x594b Copia el dibujo A0 al punto
+C 0x594e Los saca
+C 0x5954 A0: dibujo, o dato de paso
+C 0x595b A1: columna
+C 0x595f tren elegido, menos 1
+C 0x5963 E x 4
+C 0x596b A2: fila
+C 0x596f Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5972 Copia el dibujo A0 al punto
+C 0x5975 Los saca
+C 0x597d Columna D y fila E, en letras de 8 x 8
+C 0x5983 primer puntero
+C 0x5987 El texto de C87B, acabado en 0
+C 0x598f primer puntero
+C 0x5993 PX: columna del cursor de los ajustes
+C 0x5997 A1: columna
+C 0x599a PY: fila del cursor de los ajustes
+C 0x599e A2: fila
+C 0x59a2 PT: tren (posicion en la ficha del punto)
+C 0x59a5 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x59a8 PD = la posicion del punto para el tren PT
+C 0x59ab Los saca
+C 0x59ae PD: como esta el punto
+C 0x59b2 primer puntero
+C 0x59ba tercer puntero
+C 0x59be D x 4
+C 0x59c6 A2: fila
+C 0x59cc A1: columna
+C 0x59d2 A0: dibujo, o dato de paso
+C 0x59d5 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x59d8 Un `ret`
+C 0x59db Los saca
+C 0x59e1 A1: columna
+C 0x59e4 tercer puntero
+C 0x59e8 A0: dibujo, o dato de paso
+C 0x59ec Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x59ef Como pinta_fina, pero el color 0 no tapa
+C 0x59f2 Los saca
+C 0x59f6 TE: el ultimo tren, 7
+C 0x5a01 WF: 1, hay que borrar el panel
+C 0x5a0b PX: columna del cursor de los ajustes
+C 0x5a0f A1: columna
+C 0x5a12 PY: fila del cursor de los ajustes
+C 0x5a16 A2: fila
+C 0x5a1c ST: el tren que mira la estacion
+C 0x5a1f Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5a22 SI, SH y SS de la estacion que hay ahi
+C 0x5a25 Los saca
+C 0x5a2c Columna D y fila E, en letras de 8 x 8
+C 0x5a32 primer puntero
+C 0x5a36 El texto de C87B, acabado en 0
+C 0x5a3b PX: columna del cursor de los ajustes
+C 0x5a3f A1: columna
+C 0x5a42 PY: fila del cursor de los ajustes
+C 0x5a46 A2: fila
+C 0x5a4a ST: el tren que mira la estacion
+C 0x5a4d Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5a50 SI, SH y SS de la estacion que hay ahi
+C 0x5a53 Los saca
+C 0x5a5d A2: fila
+C 0x5a63 A1: columna
+C 0x5a69 A0: dibujo, o dato de paso
+C 0x5a6c Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5a6f Un `ret`
+C 0x5a72 Los saca
+C 0x5a75 La salida
+C 0x5a78 Un `ret`
+C 0x5a7c TE: el ultimo tren, 7
+C 0x5a88 Columna D y fila E, en letras de 8 x 8
+C 0x5a8e primer puntero
+C 0x5a92 El texto de C87B, acabado en 0
+C 0x5a95 SH: casas alrededor
+C 0x5a99 DE en tres cifras, con espacios delante
+C 0x5a9f WF: 1, hay que borrar el panel
+C 0x5aa3 SS: salida, 0 HH, 1 las 6, 2 las 12, 3 las 18, 4 las 21
+C 0x5ac2 A2: fila
+C 0x5ac6 Columna D y fila E, en letras de 8 x 8
+C 0x5acc primer puntero
+C 0x5ad0 El texto de C87B, acabado en 0
+C 0x5ad8 A2: fila
+C 0x5adc Columna D y fila E, en letras de 8 x 8
+C 0x5ae2 primer puntero
+C 0x5ae6 El texto de C87B, acabado en 0
+C 0x5aee A2: fila
+C 0x5af2 Columna D y fila E, en letras de 8 x 8
+C 0x5af8 primer puntero
+C 0x5afc El texto de C87B, acabado en 0
+C 0x5b04 A2: fila
+C 0x5b08 Columna D y fila E, en letras de 8 x 8
+C 0x5b0e primer puntero
+C 0x5b12 El texto de C87B, acabado en 0
+C 0x5b1a A2: fila
+C 0x5b1e Columna D y fila E, en letras de 8 x 8
+C 0x5b24 primer puntero
+C 0x5b28 El texto de C87B, acabado en 0
+C 0x5b54 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5b5a Los saca
+C 0x5b5e RP: 1, informe abierto
+C 0x5b61 BP: primera fila que se ve
+C 0x5b64 A2: fila
+C 0x5b67 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5b6a Pinta las 25 filas de la ventana y los trenes que se vean
+C 0x5b6d Los saca
+C 0x5b73 WF: 1, hay que borrar el panel
+C 0x5b77 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5b7a Los dibujos de los seis trenes del informe
+C 0x5b7d Los saca
+C 0x5b80 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5b83 La carga de los seis trenes
+C 0x5b86 Los saca
+C 0x5b8c WF: 1, hay que borrar el panel
+C 0x5b90 RP: 1, informe abierto
+C 0x5b95 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5b98 Las 16 variables del tren, a su ficha
+C 0x5b9b Los saca
+C 0x5b9e Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5ba1 Los dibujos de los seis trenes del informe
+C 0x5ba4 Los saca
+C 0x5ba7 TN: el tren de turno
+C 0x5bab Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5bae La carga del tren E
+C 0x5bb1 Los saca
+C 0x5bb4 TN: el tren de turno
+C 0x5bb8 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5bbb Las 16 variables del tren, desde su ficha
+C 0x5bbe Los saca
+C 0x5bc2 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5bc5 Las 16 variables del tren, a su ficha
+C 0x5bc8 Los saca
+C 0x5bcb TN: el tren de turno
+C 0x5bcf tercer puntero
+C 0x5bd6 TN: el tren de turno
+C 0x5bd9 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5bdc Las 16 variables del tren, desde su ficha
+C 0x5bdf Los saca
+C 0x5be2 TD: direccion del tren; 0 accidentado, 5 parado
+C 0x5be5 TD: 0?
+C 0x5be9 TN: el tren de turno
+C 0x5bed primer puntero
+C 0x5bf1 primer puntero
+C 0x5bf8 primer puntero
+C 0x5bfd El coche de delante
+C 0x5c03 primer puntero
+C 0x5c0c primer puntero
+C 0x5c12 El coche de delante
+C 0x5c17 El coche de atras
+C 0x5c22 TN: el tren de turno
+C 0x5c25 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5c28 Las 16 variables del tren, desde su ficha
+C 0x5c2b Los saca
+C 0x5c2e TD: direccion del tren; 0 accidentado, 5 parado
+C 0x5c31 TD: 0?
+C 0x5c35 TN: el tren de turno
+C 0x5c39 primer puntero
+C 0x5c3d primer puntero
+C 0x5c44 primer puntero
+C 0x5c49 El coche de delante
+C 0x5c4f primer puntero
+C 0x5c53 TC: railes a bordo
+C 0x5c56 TC: 0?
+C 0x5c5a primer puntero
+C 0x5c5e primer puntero
+C 0x5c66 primer puntero
+C 0x5c6c El coche de delante
+C 0x5c71 El coche de atras
+C 0x5c7b tercer puntero
+C 0x5c7f TN: el tren de turno
+C 0x5c83 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5c86 Las 16 variables del tren, desde su ficha
+C 0x5c89 Los saca
+C 0x5c8d tercer puntero
+C 0x5c92 segundo puntero
+C 0x5c97 primer puntero
+C 0x5c9e dato guardado
+C 0x5ca1 primer puntero
+C 0x5ca5 A0: dibujo, o dato de paso
+C 0x5cac A1: columna
+C 0x5cb1 tercer puntero
+C 0x5cb6 segundo puntero
+C 0x5cbb primer puntero
+C 0x5cc2 dato guardado
+C 0x5cc5 primer puntero
+C 0x5cc9 A0: dibujo, o dato de paso
+C 0x5cd0 A1: columna
+C 0x5cd3 TN: el tren de turno
+C 0x5cd9 dato guardado
+C 0x5cde A2: fila
+C 0x5ce1 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5ce4 Copia el dibujo A0 al punto
+C 0x5ce7 Los saca
+C 0x5cec primer puntero
+C 0x5cf1 segundo puntero
+C 0x5cf6 tercer puntero
+C 0x5cfb Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5cfe Las 16 variables del tren, a su ficha
+C 0x5d01 Los saca
+C 0x5d04 TN: el tren de turno
+C 0x5d08 tercer puntero
+C 0x5d0e Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5d11 La carga del tren E
+C 0x5d14 Los saca
+C 0x5d1d tercer puntero
+C 0x5d21 TN: el tren de turno
+C 0x5d25 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5d28 Las 16 variables del tren, desde su ficha
+C 0x5d2b Los saca
+C 0x5d3f TN: el tren de turno
+C 0x5d47 TN: el tren de turno
+C 0x5d4c Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5d4f Las 16 variables del tren, desde su ficha
+C 0x5d52 Los saca
+C 0x5d5b dato guardado
+C 0x5d60 dato guardado
+C 0x5d66 TN: el tren de turno
+C 0x5d6b Columna D y fila E, en letras de 8 x 8
+C 0x5d6e TM: marcha atras; 2, sin comprar
+C 0x5d72 TM: 2?
+C 0x5d79 primer puntero
+C 0x5d7d El texto de C87B, acabado en 0
+C 0x5d83 dato guardado
+C 0x5d8d TC: railes a bordo
+C 0x5d98 TP: pasajeros
+C 0x5da1 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5da4 DE en tres cifras, con espacios delante
+C 0x5da7 Los saca
+C 0x5dac 10
+C 0x5db0 compara HL con BC
+C 0x5db6 100
+C 0x5dba compara HL con BC
+C 0x5dc0 999
+C 0x5dc4 compara HL con BC
+C 0x5dcd primer puntero
+C 0x5dd6 primer puntero
+C 0x5ddf primer puntero
+C 0x5de3 El texto de C87B, acabado en 0
+C 0x5de9 primer puntero
+C 0x5ded dato guardado
+C 0x5df8 primer puntero
+C 0x5dfc El texto de C87B, acabado en 0
+C 0x5e07 Q0: gastos del dia
+C 0x5e0b tercer puntero
+C 0x5e0f Una cantidad con un 0 detras
+C 0x5e16 QP: ingresos de hoy
+C 0x5e1a tercer puntero
+C 0x5e1e Una cantidad con un 0 detras
+C 0x5e22 Columna D y fila E, en letras de 8 x 8
+C 0x5e25 tercer puntero
+C 0x5e29 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5e2c DE en cinco cifras, con espacios delante
+C 0x5e2f Los saca
+C 0x5e35 primer puntero
+C 0x5e39 El texto de C87B, acabado en 0
+C 0x5e52 A0: dibujo, o dato de paso
+C 0x5e58 236
+C 0x5e5c compara HL con BC
+C 0x5e61 A1: columna
+C 0x5e65 A2: fila
+C 0x5e69 BP: primera fila que se ve
+C 0x5e84 compara HL con BC
+C 0x5e8e compara HL con BC
+C 0x5e98 compara HL con BC
+C 0x5ea2 compara HL con BC
+C 0x5eac compara HL con BC
+C 0x5eb6 compara HL con BC
+C 0x5ec0 compara HL con BC
+C 0x5eca compara HL con BC
+C 0x5ed4 compara HL con BC
+C 0x5ede compara HL con BC
+C 0x5ee3 la respuesta
+C 0x5f10 la respuesta
+C 0x5f15 MV: se ha movido algun tren
+C 0x5f18 TN: el tren de turno
+C 0x5f1c R1: el tren que estaba de turno
+C 0x5f20 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5f23 Las 16 variables del tren, a su ficha
+C 0x5f26 Los saca
+C 0x5f2a TN: el tren de turno
+C 0x5f2d Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5f30 Las 16 variables del tren, desde su ficha
+C 0x5f33 Los saca
+C 0x5f38 MF: respuesta de la rutina
+C 0x5f3b KB: la tecla
+C 0x5f4b RM: 0 INS, 1 DEL
+C 0x5f4e RM: 0?
+C 0x5f59 RM: 0 INS, 1 DEL
+C 0x5f5c Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5f5f Las palabras INS y DEL, con la que manda en negativo
+C 0x5f62 Los saca
+C 0x5f6e MF: respuesta de la rutina
+C 0x5f73 KB: la tecla
+C 0x5f7a al reves: A cambiado de signo
+C 0x5f7d RD: direccion pedida
+C 0x5f81 MF: respuesta de la rutina
+C 0x5f84 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5f87 MF = lo que hay en el mapa en la direccion MF desde el tren
+C 0x5f8a Los saca
+C 0x5f8e TC: railes a bordo
+C 0x5f92 TC: railes a bordo
+C 0x5f96 AC: carga del tren A, la que se ensena
+C 0x5f9a A0: dibujo, o dato de paso
+C 0x5f9d TX: columna de la cabeza
+C 0x5fa1 A1: columna
+C 0x5fa4 TY: fila de la cabeza
+C 0x5fa8 A2: fila
+C 0x5fab Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5fae Mapa
+C 0x5fb1 Los saca
+C 0x5fb4 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5fb7 Da de baja el punto donde esta el tren
+C 0x5fba Los saca
+C 0x5fbd Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5fc0 2
+C 0x5fc3 Los saca
+C 0x5fc6 RN: railes puestos
+C 0x5fd0 DE = DE - BC
+C 0x5fd4 RN: railes puestos
+C 0x5fd8 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5fdb La carga del tren A, en toneladas
+C 0x5fde Los saca
+C 0x5fe2 A0: dibujo, o dato de paso
+C 0x5fea A0: 32?
+C 0x5fee Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5ff1 Da de alta el punto donde esta el tren, si no lo estaba
+C 0x5ff4 Los saca
+C 0x5ff9 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x5ffc Da de baja el punto donde esta el tren
+C 0x5fff Los saca
+C 0x6003 TX: columna de la cabeza
+C 0x6007 A1: columna
+C 0x600a TY: fila de la cabeza
+C 0x600e A2: fila
+C 0x6011 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x6017 Los saca
+C 0x601a TC: railes a bordo
+C 0x601e TC: railes a bordo
+C 0x6022 AC: carga del tren A, la que se ensena
+C 0x6025 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x6028 1
+C 0x602b Los saca
+C 0x602e RN: railes puestos
+C 0x6037 DE = DE + BC
+C 0x603a RN: railes puestos
+C 0x603e Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x6041 La carga del tren A, en toneladas
+C 0x6044 Los saca
+C 0x6048 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x604b A0 = mapa
+C 0x604e Los saca
+C 0x6051 A0: dibujo, o dato de paso
+C 0x6059 A0: 48?
+C 0x6063 al reves: A cambiado de signo
+C 0x6066 A8: direccion
+C 0x6069 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x606f Los saca
+C 0x6072 A0: dibujo, o dato de paso
+C 0x607a A0: 40?
+C 0x6087 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x608a Mapa
+C 0x608d Los saca
+C 0x6091 WN: suceso: 1 meta, 2 pausa, 3 grabar, 4 plazo, 99 parar
+C 0x6094 WN: 0?
+C 0x609b el mensaje
+C 0x60a2 MT: lo que le queda al mensaje
+C 0x60a5 MT: 0?
+C 0x60a9 TN: el tren de turno
+C 0x60ac TN: 0?
+C 0x60b4 MT: lo que le queda al mensaje
+C 0x60bf MS: mensaje pedido
+C 0x60c3 MS: 17?
+C 0x60c9 MT: lo que le queda al mensaje
+C 0x60cd MS: mensaje pedido
+C 0x60d2 DE = D x E, sumando
+C 0x60d9 primer puntero
+C 0x60e1 Columna D y fila E, en letras de 8 x 8
+C 0x60e4 El texto de C87B, acabado en 0
+C 0x60ec primer puntero
+C 0x60f3 Columna D y fila E, en letras de 8 x 8
+C 0x60f6 El texto de C87B, acabado en 0
+C 0x60f9 el mensaje
+C 0x6102 B0: ondas del pitido
+C 0x6107 B1: media onda alta
+C 0x610a B2: media onda baja
+C 0x610d B0 ondas en el altavoz del teclado
+C 0x61e2 QM = QM + DE, sin pasar de 30.000
+C 0x61e8 QM = QM + DE, sin pasar de 30.000
+C 0x61ee QM = QM + DE, sin pasar de 30.000
+C 0x61f4 QM = QM + DE, sin pasar de 30.000
+C 0x61fa QM = QM + DE, sin pasar de 30.000
+C 0x6200 QM = QM + DE, sin pasar de 30.000
+C 0x6206 QM = QM + DE, sin pasar de 30.000
+C 0x620c QM = QM + DE, sin pasar de 30.000
+C 0x6212 QM = QM + DE, sin pasar de 30.000
+C 0x6218 QM = QM + DE, sin pasar de 30.000
+C 0x621b TP: pasajeros
+C 0x6221 DE = D x E, sumando
+C 0x6229 DE = DE + BC
+C 0x622c QM = QM + DE, sin pasar de 30.000
+C 0x622f Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x6232 A0 = mapa
+C 0x6235 Los saca
+C 0x6238 A0: dibujo, o dato de paso
+C 0x623c A0: 8?
+C 0x6241 A0: 48?
+C 0x6246 A0: 54?
+C 0x624b A0: 54?
+C 0x6250 A0: 128?
+C 0x6255 A0: 144?
+C 0x625a A0: 175?
+C 0x6261 La casilla se queda vacia
+C 0x6267 La casilla se queda vacia
+C 0x626e A0: dibujo, o dato de paso
+C 0x6271 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x6274 Mapa
+C 0x6277 Los saca
+C 0x627e QM = QM + DE, sin pasar de 30.000
+C 0x6284 QM = QM + DE, sin pasar de 30.000
+C 0x628a QM = QM + DE, sin pasar de 30.000
+C 0x628d QM: gastos de hoy
+C 0x62a2 QM: gastos de hoy
+C 0x62bb C87B = 0x1E00 + 32 x A2 + A1
+C 0x62be A0: dibujo, o dato de paso
+C 0x62c2 primer puntero
+C 0x62cd DE = D x E, sumando
+C 0x62d0 A1: columna
+C 0x62d6 20480
+C 0x62da compara HL con BC
+C 0x62e5 primer puntero
+C 0x62e9 primer puntero
+C 0x62ed primer puntero
+C 0x62f1 C87B = 0x1E00 + 32 x A2 + A1
+C 0x62f6 primer puntero
+C 0x62fa A0: dibujo, o dato de paso
+C 0x6302 primer puntero
+C 0x6309 tercer puntero
+C 0x630d A1: columna
+C 0x6311 A2: fila
+C 0x6315 La ficha con esa casilla, o la primera libre
+C 0x6318 la respuesta
+C 0x6320 PT: tren (posicion en la ficha del punto)
+C 0x6329 PT: 15?
+C 0x6332 A1: columna
+C 0x6336 A2: fila
+C 0x633a primer puntero
+C 0x6341 primer puntero
+C 0x634b primer puntero
+C 0x6350 primer puntero
+C 0x6359 PT: tren (posicion en la ficha del punto)
+C 0x635d A1: columna
+C 0x6361 A2: fila
+C 0x6365 primer puntero
+C 0x636b primer puntero
+C 0x636e PT: tren (posicion en la ficha del punto)
+C 0x6372 primer puntero
+C 0x6388 PD: como esta el punto
+C 0x638f primer puntero
+C 0x6396 tercer puntero
+C 0x639a A1: columna
+C 0x639e A2: fila
+C 0x63a2 La ficha con esa casilla, o la primera libre
+C 0x63a5 PT: tren (posicion en la ficha del punto)
+C 0x63a9 la respuesta
+C 0x63b0 primer puntero
+C 0x63b3 BC = la palabra de ahi
+C 0x63b6 tercer puntero
+C 0x63ba tercer puntero
+C 0x63be HL = 0?
+C 0x63ca primer puntero
+C 0x63ce primer puntero
+C 0x63d9 PD: como esta el punto
+C 0x63de tercer puntero
+C 0x63e3 la ultima ficha
+C 0x63ea tercer puntero
+C 0x63ee primer puntero
+C 0x63f1 BC = la palabra de ahi
+C 0x63f7 compara DE con BC
+C 0x63fb tercer puntero
+C 0x63ff HL = 0?
+C 0x6402 primer puntero
+C 0x6405 BC = la palabra de ahi
+C 0x6408 tercer puntero
+C 0x640c compara HL con BC
+C 0x6410 primer puntero
+C 0x6413 tercer puntero
+C 0x6416 primer puntero
+C 0x6419 la ficha siguiente
+C 0x641d primer puntero
+C 0x6420 la ultima ficha
+C 0x6424 primer puntero
+C 0x642c la ultima ficha
+C 0x6430 tercer puntero
+C 0x6434 compara HL con BC
+C 0x643a la respuesta
+C 0x643f tercer puntero
+C 0x6443 primer puntero
+C 0x6448 la respuesta
+C 0x644c tercer puntero
+C 0x6454 primer puntero
+C 0x645b tercer puntero
+C 0x645f A1: columna
+C 0x6463 A2: fila
+C 0x6467 La ficha con esa casilla, o la primera libre
+C 0x646a la respuesta
+C 0x6472 SF: 0 si hay estacion
+C 0x6476 SF: 1?
+C 0x6481 E = casas
+C 0x6485 Los saca
+C 0x6489 primer puntero
+C 0x6493 A1: columna
+C 0x6497 A2: fila
+C 0x649b primer puntero
+C 0x64a2 primer puntero
+C 0x64a8 primer puntero
+C 0x64ad primer puntero
+C 0x64b6 primer puntero
+C 0x64bb primer puntero
+C 0x64c9 primer puntero
+C 0x64ce primer puntero
+C 0x64d6 SI: progreso de la estacion
+C 0x64e4 ST: el tren que mira la estacion
+C 0x64e8 ST: 0?
+C 0x64ec ST: 9?
+C 0x64f0 primer puntero
+C 0x64f9 primer puntero
+C 0x6508 primer puntero
+C 0x6514 SF: 0 si hay estacion
+C 0x6519 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x651c C87B = 0x1E00 + 32 x A2 + A1
+C 0x651f primer puntero
+C 0x6523 Los saca
+C 0x6526 primer puntero
+C 0x652a primer puntero
+C 0x6532 primer puntero
+C 0x6536 A1: columna
+C 0x653d al reves: A cambiado de signo
+C 0x6546 dato guardado
+C 0x6549 A1: columna
+C 0x655a dato guardado
+C 0x6560 tercer puntero
+C 0x6567 128 casillas atras
+C 0x656b primer puntero
+C 0x6571 filas que faltan
+C 0x6574 dato guardado
+C 0x6578 primer puntero
+C 0x658c tercer puntero
+C 0x6590 tercer puntero
+C 0x6594 dato guardado
+C 0x659c primer puntero
+C 0x659f una fila mas abajo
+C 0x65a3 primer puntero
+C 0x65ac tercer puntero
+C 0x65b4 PD: como esta el punto
+C 0x65bb primer puntero
+C 0x65c2 tercer puntero
+C 0x65c6 A1: columna
+C 0x65ca A2: fila
+C 0x65ce La ficha con esa casilla, o la primera libre
+C 0x65d1 la respuesta
+C 0x65d8 primer puntero
+C 0x65db BC = la palabra de ahi
+C 0x65de tercer puntero
+C 0x65e2 tercer puntero
+C 0x65e6 HL = 0?
+C 0x65e9 primer puntero
+C 0x65f0 DE = la palabra de ahi
+C 0x65f3 SI: progreso de la estacion
+C 0x65f7 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x65fa E = casas
+C 0x65fe Los saca
+C 0x6602 SH: casas alrededor
+C 0x6605 ST: el tren que mira la estacion
+C 0x6609 ST: 0?
+C 0x660d ST: 13?
+C 0x6611 primer puntero
+C 0x661a primer puntero
+C 0x661f SS: salida, 0 HH, 1 las 6, 2 las 12, 3 las 18, 4 las 21
+C 0x662a SF: 0 si hay estacion
+C 0x662f C87B = 0x1E00 + 32 x A2 + A1
+C 0x6632 primer puntero
+C 0x6637 ARYTAB: donde empieza la matriz S
+C 0x663e sitio en la matriz
+C 0x6641 primer puntero
+C 0x6648 primer puntero
+C 0x664b Cinco casillas a la matriz
+C 0x664e Una fila mas abajo
+C 0x6651 Una fila mas abajo
+C 0x6654 Una fila mas abajo
+C 0x6657 Una fila mas abajo
+C 0x665b primer puntero
+C 0x6660 primer puntero
+C 0x6667 primer puntero
+C 0x666c primer puntero
+C 0x6671 primer puntero
+C 0x6674 sitio en la matriz
+C 0x667a sitio en la matriz
+C 0x6682 MF: respuesta de la rutina
+C 0x6688 primer puntero
+C 0x668c pasos de cada lado
+C 0x6690 A1: columna
+C 0x6695 DE = 0?
+C 0x669b 32767
+C 0x669f compara HL con BC
+C 0x66aa 28
+C 0x66ae compara HL con BC
+C 0x66b5 A1: columna
+C 0x66b9 A2: fila
+C 0x66bf 32767
+C 0x66c3 compara HL con BC
+C 0x66ce 255
+C 0x66d2 compara HL con BC
+C 0x66d7 A2: fila
+C 0x66db C881 = 1 si la casilla esta vacia o es de 0xA0 a 0xAF
+C 0x66de la respuesta
+C 0x66e6 pasos de cada lado
+C 0x66ea primer puntero
+C 0x66f2 Prueba con la columna nueva
+C 0x66f5 la respuesta
+C 0x66fd primer puntero
+C 0x6701 primer puntero
+C 0x6705 HL = 0?
+C 0x6708 pasos de cada lado
+C 0x670c primer puntero
+C 0x6716 DE = DE + 1
+C 0x6719 Prueba con la fila nueva
+C 0x671c la respuesta
+C 0x6724 primer puntero
+C 0x6728 primer puntero
+C 0x672c HL = 0?
+C 0x672f pasos de cada lado
+C 0x6733 primer puntero
+C 0x6737 primer puntero
+C 0x673b primer puntero
+C 0x673e primer puntero
+C 0x6742 pasos de cada lado
+C 0x674a Prueba con la columna nueva
+C 0x674d la respuesta
+C 0x6754 primer puntero
+C 0x6758 primer puntero
+C 0x675c HL = 0?
+C 0x675f pasos de cada lado
+C 0x6763 primer puntero
+C 0x676d DE = DE - 1
+C 0x6770 Prueba con la fila nueva
+C 0x6773 la respuesta
+C 0x677a primer puntero
+C 0x677e primer puntero
+C 0x6782 HL = 0?
+C 0x6785 pasos de cada lado
+C 0x6789 primer puntero
+C 0x678d primer puntero
+C 0x6791 primer puntero
+C 0x6794 primer puntero
+C 0x6798 pasos de cada lado
+C 0x679c primer puntero
+C 0x67a3 compara HL con BC
+C 0x67aa A1: columna
+C 0x67af DE = 0?
+C 0x67b6 28
+C 0x67ba compara HL con BC
+C 0x67be A2: fila
+C 0x67c3 DE = 0?
+C 0x67c8 255
+C 0x67cc compara HL con BC
+C 0x67d0 MF: respuesta de la rutina
+C 0x67d4 pasos de cada lado
+C 0x67d8 primer puntero
+C 0x67dd A1: columna
+C 0x67e5 A1: 28?
+C 0x67eb A2: fila
+C 0x67f0 DE = 0?
+C 0x67f5 254
+C 0x67f9 compara HL con BC
+C 0x67fb C881 = 1 si la casilla esta vacia o es de 0xA0 a 0xAF
+C 0x67ff Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x6802 A0 = mapa
+C 0x6805 Los saca
+C 0x6808 A0: dibujo, o dato de paso
+C 0x680c A0: 0?
+C 0x6810 A0: 160?
+C 0x6814 A0: 176?
+C 0x6819 la respuesta
+C 0x681f la respuesta
+C 0x6823 tercer puntero
+C 0x6828 la ultima ficha
+C 0x682f tercer puntero
+C 0x6833 primer puntero
+C 0x6836 BC = la palabra de ahi
+C 0x683c compara DE con BC
+C 0x6840 tercer puntero
+C 0x6844 HL = 0?
+C 0x6847 primer puntero
+C 0x684a BC = la palabra de ahi
+C 0x684d tercer puntero
+C 0x6851 compara HL con BC
+C 0x6855 primer puntero
+C 0x6858 tercer puntero
+C 0x685b primer puntero
+C 0x685e la ficha siguiente
+C 0x6862 primer puntero
+C 0x6865 la ultima ficha
+C 0x6869 primer puntero
+C 0x686d compara HL con BC
+C 0x6871 la ultima ficha
+C 0x6875 tercer puntero
+C 0x6879 compara HL con BC
+C 0x687f la respuesta
+C 0x6884 tercer puntero
+C 0x6888 primer puntero
+C 0x688d la respuesta
+C 0x6891 tercer puntero
+C 0x6896 C87B = 0x7A00 + 16 x TN
+C 0x6899 TN: el tren de turno
+C 0x689c primer puntero
+C 0x68b0 C87B = 0x7A00 + 16 x TN
+C 0x68b3 TD: direccion del tren; 0 accidentado, 5 parado
+C 0x68b6 primer puntero
+C 0x68cb C87B = 0x7A00 + 16 x TN
+C 0x68cf TZ: 1 + el tren con el que choca
+C 0x68d2 Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x68d5 Dos trenes en la misma casilla
+C 0x68d8 Los saca
+C 0x68db Mete en la pila DE y los tres punteros de trabajo, 0xC87B, 0xC87D y 0xC87F
+C 0x68de Dos trenes que se cruzan en diagonal
+C 0x68e1 Los saca
+C 0x68e9 primer puntero
+C 0x68ed TN: el tren de turno
+C 0x68f1 TN: 7?
+C 0x68f9 DE = D x E, sumando
+C 0x68fc primer puntero
+C 0x6900 primer puntero
+C 0x6913 tercer puntero
+C 0x6918 Mira si algun tren tiene la cabeza o la cola en C87F
+C 0x691d BC = la palabra de ahi
+C 0x6920 tercer puntero
+C 0x692f primer puntero
+C 0x6933 primer puntero
+C 0x6938 BC = la palabra de ahi
+C 0x693b tercer puntero
+C 0x693f compara HL con BC
+C 0x6947 TN: el tren de turno
+C 0x694d primer puntero
+C 0x6959 primer puntero
+C 0x6960 BC = la palabra de ahi
+C 0x6963 tercer puntero
+C 0x6967 compara HL con BC
+C 0x696b primer puntero
+C 0x696f TN: el tren de turno
+C 0x6975 primer puntero
+C 0x6978 la ficha siguiente
+C 0x697c primer puntero
+C 0x697f 0x7A7F, el final de las fichas
+C 0x6983 compara HL con BC
+C 0x698c TZ: 1 + el tren con el que choca
+C 0x69a3 centro del tren, X
+C 0x69b3 centro del tren, Y
+C 0x69b7 primer puntero
+C 0x69bf primer puntero
+C 0x69c4 DE = la palabra de ahi
+C 0x69ce primer puntero
+C 0x69d4 primer puntero
+C 0x69df centro del tren, X
+C 0x69e6 compara DE con BC
+C 0x69ea primer puntero
+C 0x69fb centro del tren, Y
+C 0x6a00 compara HL con BC
+C 0x6a04 primer puntero
+C 0x6a08 TN: el tren de turno
+C 0x6a10 TZ: 1 + el tren con el que choca
+C 0x6a13 primer puntero
+C 0x6a16 la ficha siguiente
+C 0x6a1a primer puntero
+C 0x6a1d 0x7A7F, el final de las fichas
+C 0x6a21 compara HL con BC
+C 0x6a2a primer puntero
+C 0x6a2e PY: fila del cursor de los ajustes
+C 0x6a32 PX: columna del cursor de los ajustes
+C 0x6a36 tercer puntero
+C 0x6a3e PF: 28?
+C 0x6a42 PF: 29?
+C 0x6a46 La de esa misma casilla
+C 0x6a4b La casilla mas alta de las que van antes
+C 0x6a50 La casilla mas baja de las que van despues
+C 0x6a54 DE = 0?
+C 0x6a5d compara HL con BC
+C 0x6a62 PY, byte alto
+C 0x6a66 PY: fila del cursor de los ajustes
+C 0x6a6a PX, byte alto
+C 0x6a6e PX: columna del cursor de los ajustes
+C 0x6a72 PF, byte alto
+C 0x6a76 PF: el cursor de los ajustes, 0 en un punto, 1 en una estacion
+C 0x6a79 primer puntero
+C 0x6a7c 0x7600, el final de las fichas
+C 0x6a80 compara HL con BC
+C 0x6a84 PF: el cursor de los ajustes, 0 en un punto, 1 en una estacion
+C 0x6a88 primer puntero
+C 0x6a8b 0x79FF, el final de las fichas
+C 0x6a8f compara HL con BC
+C 0x6a97 PF: el cursor de los ajustes, 0 en un punto, 1 en una estacion
+C 0x6a9f tercer puntero
+C 0x6aa3 la casilla del cursor
+C 0x6aa7 primer puntero
+C 0x6aab la mejor ficha
+C 0x6aaf la mejor casilla
+C 0x6ab3 primer puntero
+C 0x6aba la casilla del cursor
+C 0x6ac1 compara DE con BC
+C 0x6ac5 la mejor casilla
+C 0x6acc compara DE con BC
+C 0x6ad2 la mejor casilla
+C 0x6ad6 primer puntero
+C 0x6ada la mejor ficha
+C 0x6ade primer puntero
+C 0x6ae1 la ficha siguiente
+C 0x6ae5 primer puntero
+C 0x6ae8 0x7600, el final de las fichas
+C 0x6aec compara HL con BC
+C 0x6af2 primer puntero
+C 0x6af5 0x79FF, el final de las fichas
+C 0x6af9 compara HL con BC
+C 0x6afd la mejor casilla
+C 0x6b01 la mejor ficha
+C 0x6b05 primer puntero
+C 0x6b09 la casilla del cursor
+C 0x6b0d tercer puntero
+C 0x6b15 tercer puntero
+C 0x6b19 la casilla del cursor
+C 0x6b1d primer puntero
+C 0x6b21 la mejor ficha
+C 0x6b25 la mejor casilla
+C 0x6b29 primer puntero
+C 0x6b30 la casilla del cursor
+C 0x6b37 compara DE con BC
+C 0x6b3d la mejor casilla
+C 0x6b44 compara DE con BC
+C 0x6b48 la mejor casilla
+C 0x6b4c primer puntero
+C 0x6b50 la mejor ficha
+C 0x6b54 primer puntero
+C 0x6b57 la ficha siguiente
+C 0x6b5b primer puntero
+C 0x6b5e 0x7600, el final de las fichas
+C 0x6b62 compara HL con BC
+C 0x6b68 primer puntero
+C 0x6b6b 0x79FF, el final de las fichas
+C 0x6b6f compara HL con BC
+C 0x6b73 la mejor casilla
+C 0x6b77 la mejor ficha
+C 0x6b7b primer puntero
+C 0x6b7f la casilla del cursor
+C 0x6b83 tercer puntero
+C 0x6b88 tercer puntero
+C 0x6b8f primer puntero
+C 0x6b92 BC = la palabra de ahi
+C 0x6b98 compara DE con BC
+C 0x6b9c primer puntero
+C 0x6b9f la ficha siguiente
+C 0x6ba3 primer puntero
+C 0x6ba6 0x7600, el final de las fichas
+C 0x6baa compara HL con BC
+C 0x6bb0 primer puntero
+C 0x6bb3 0x79FF, el final de las fichas
+C 0x6bb7 compara HL con BC
+C 0x6bc2 primer puntero
+C 0x6bc9 tercer puntero
+C 0x6bcd Cuantas fichas de 16 bytes no estan vacias
+C 0x6bd0 tercer puntero
+C 0x6bd4 NP: puntos
+C 0x6bdb primer puntero
+C 0x6be2 tercer puntero
+C 0x6be6 Cuantas fichas de 16 bytes no estan vacias
+C 0x6be9 tercer puntero
+C 0x6bed NS: estaciones
+C 0x6bf2 tercer puntero
+C 0x6bf6 la ultima ficha
+C 0x6bfd tercer puntero
+C 0x6c01 primer puntero
+C 0x6c04 DE = la palabra de ahi
+C 0x6c08 DE = 0?
+C 0x6c0b tercer puntero
+C 0x6c0f tercer puntero
+C 0x6c12 primer puntero
+C 0x6c15 la ficha siguiente
+C 0x6c19 primer puntero
+C 0x6c1c la ultima ficha
+C 0x6c20 primer puntero
+C 0x6c24 compara HL con BC
+C 0x6c28 la ultima ficha
+C 0x6c2c primer puntero

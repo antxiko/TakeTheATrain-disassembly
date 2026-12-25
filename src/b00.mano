@@ -1,0 +1,49 @@
+B 0x4000 ===== EL ARRANQUE =====
+B 0x4000 La cabecera solo sirve para copiar 0x1C2 bytes a 0xC000 y seguir alli: hay que mover las ranuras de sitio y el cartucho deja de verse.
+D 0x4000 0x4010 cabecera  AB, INIT = 0x4010 y ceros
+L 0x4010 arranque  Se copia a la RAM y salta
+L 0x401F en_ram  Esto corre en 0xC000: busca donde hay RAM para las paginas 0 y 1
+L 0x4042 otra_ranura  Prueba las cuatro ranuras primarias, y en cada una las cuatro secundarias
+D 0x41E1 0x4E00 relleno_arranque  Relleno: lo que habia en la memoria al grabar la ROM
+401F las ranuras de ahora
+4024 y las secundarias, que se leen del reves
+402B dos paginas que buscar
+4044 pagina 0, o 1 en la segunda vuelta, con la ranura E
+4057 hay RAM si se puede escribir 55
+405F y AA
+406E encontrada
+4070 la secundaria siguiente
+407A la primaria siguiente
+4084 la apunta en C200
+4099 la pagina siguiente
+40A7 junta las dos
+40D4 no hay: apunta FF y sigue igual
+40DE C208: RAM en la pagina 0 y cartucho en las 1 y 2
+40F7 C20A: RAM en las paginas 0 y 1
+4141 el banco 0 en 0x8000
+4146 el mapa: 8 KB desde ROM 0x2000 a 0x1E00
+4151 ahora con la RAM tambien en la pagina 1
+415C las fichas y las reglas de las vias: desde ROM 0x0E00 a 0x6E00
+4172 el banco 3
+4182 las rutinas de la partida: 12 KB a 0x3E00
+4198 el banco 4
+419D las que llama el BASIC: a 0xC780
+41A8 les deja apuntadas las ranuras
+41C9 el banco 2 en 0x4000
+41CE y el 1, con el BASIC, en 0x8000
+41D3 las ranuras del encendido
+41DE y reinicia: ahora la BIOS encuentra el programa en BASIC
+4037 un paso de 1 en la ranura que toque
+404A la primaria de esa pagina
+4052 y la secundaria
+4055 lo que hubiera, para dejarlo igual
+4067 y lo repone
+4075 cuatro secundarias
+407F cuatro primarias
+4095 la pagina siguiente va dos bits mas arriba
+40AE los otros cuatro bits, los de antes
+40CA y vuelven las ranuras de antes
+40E1 la ranura donde se ve el cartucho en la pagina 1
+40E9 la misma para la pagina 2
+4159 las dos paginas de abajo son RAM
+416A vuelve el cartucho a la pagina 1, para cambiar de banco

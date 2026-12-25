@@ -1,0 +1,4 @@
+B 0x1E00 ===== EL MAPA (se copia a la RAM, a 0x1E00) =====
+D 0x1E00 0x3E00 mapa  256 filas de 32 casillas; se usan las columnas 1 a 26. Cada byte es un dibujo del banco 2
+F 0x1E00 32
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

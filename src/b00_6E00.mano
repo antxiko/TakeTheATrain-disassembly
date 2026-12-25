@@ -1,0 +1,36 @@
+B 0x6E00 ===== LAS FICHAS DE LA PARTIDA, TAL COMO EMPIEZA (se copian a la RAM, a 0x6E00) =====
+D 0x6E00 0x7600 puntos  128 fichas de 16 bytes: fila, columna y la posicion para cada tren (1 a 7); al principio no hay ninguna de verdad
+F 0x6E00 16
+D 0x7600 0x7A00 estaciones  64 fichas de 16 bytes: fila, columna, la salida de cada tren, en 13 y 14 el progreso y en 15 las casas de alrededor
+F 0x7600 16
+D 0x7A00 0x7A80 trenes  Ocho fichas de 16 bytes: numero, direccion, X e Y de la cabeza, de la cola y de lo que se borra, tipo (0 el tren A, 1 pasajeros, 2 mercancias), sentido (2, sin comprar), ultima estacion, pasajeros, carga, espera y un byte sin usar
+F 0x7A00 16
+D 0x7A80 0x7AE0 variables_guardadas  40 palabras: las variables del BASIC de BM en adelante
+F 0x7A80 w8
+B 0x7AE0 ===== LAS REGLAS DE LAS VIAS =====
+B 0x7AE0 Las direcciones van como en el teclado numerico: 8 arriba, 6 a la derecha, 2 abajo, 4 a la izquierda; 5, parado.
+L 0x7AEC sigue_la_via  Por la via A0 viniendo en la direccion A8: A8 = la salida; en un punto, A9 = la otra
+L 0x7B35 via_con_ramal  A0 = la via que resulta de salir de la via A0 en la direccion A8; 0 si no puede ser
+L 0x7B60 suma_direccion  Un paso en la direccion A8: A1 y A2
+L 0x7B92 via_entre  A0 = la via que entra en la direccion A9 y sale en la A8; 99 si no puede ser
+D 0x7BC3 0x7DA3 tabla_seguir  48 vias x 10 direcciones de llegada: la de salida; 16 o mas, la salida desviada mas 16
+F 0x7BC3 10
+D 0x7DA3 0x7F83 tabla_ramal  48 vias x 10 direcciones de salida: la via que queda; 0, imposible
+F 0x7DA3 10
+D 0x7F83 0x7F97 tabla_pasos  Para cada direccion, de 0 a 9, lo que cambian X e Y, mas 1
+F 0x7F83 10
+D 0x7F97 0x7FFB tabla_via_nueva  10 direcciones de llegada x 10 de salida: la via; 0x63, imposible
+F 0x7F97 10
+D 0x7FFB 0x8000 relleno_6E00  Cinco bytes de relleno
+7AF0 mas de 0x2F no es via: como si no hubiera nada
+7AF7 diez por via
+7B02 480 entradas como mucho
+7B1C 16 o mas: es la salida desviada
+7B25 A9, la otra salida
+7B39 mas de 0x2F no es via
+7B5A tabla_ramal
+7B6B tabla_pasos
+7B7A la tabla lleva 1 de mas
+7B85 la segunda mitad de la tabla, la Y
+7BA8 100 entradas como mucho
+7BB7 tabla_via_nueva

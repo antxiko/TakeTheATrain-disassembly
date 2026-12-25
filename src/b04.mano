@@ -1,0 +1,2 @@
+D 0x9780 0xC000 relleno_banco_4  Relleno: lo que habia en la memoria al grabar la ROM. El codigo de 0xC780 acaba en 0x9453
+F 0x9780 32

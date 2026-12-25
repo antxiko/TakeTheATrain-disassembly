@@ -1,0 +1,87 @@
+# direccion (trozo:direccion; img: si es un dibujo)	original	espanol	ingles
+b05:8086	Copyright PONY CANYON INC.	Copyright PONY CANYON INC.	Copyright PONY CANYON INC.
+b05:80A1	START (space-key)	EMPEZAR (tecla de espacio)	START (space key)
+b04_C780:D699	NEW GAME (Y/N)	PARTIDA NUEVA (Y sí / N no)	NEW GAME (Y/N)
+b04_C780:DA62	NOT SAVE !	¡NO HAY PARTIDA GUARDADA!	NO SAVED GAME!
+b04_C780:DB76	THEME MUSIC (Y/N)	MÚSICA DEL TEMA (Y sí / N no)	THEME MUSIC (Y/N)
+b03_3E00:52AC	レール	Raíles	Rails
+b03_3E00:5189	INS	PONER	INSERT
+b03_3E00:518D	DEL	QUITAR	DELETE
+b03_3E00:52B0	カモツ	Carga	Cargo
+b03_3E00:52C7	Ｑ セーブ	Q Guardar	Q Save
+b03_3E00:52B6	タテル	Construir	Build
+b03_3E00:52BA	コワス	Demoler	Demolish
+b03_3E00:52BE	レポート	Informe	Report
+b03_3E00:52C3	P/S	P/S (puntos y estaciones)	P/S (points and stations)
+b03_3E00:49EA	日	día	day
+b03_3E00:49EC	時	hora	hour
+b03_3E00:5A05	ポイント	Puntos (desvíos)	Points (switches)
+b03_3E00:5B2E	エキ	Estación	Station
+b03_3E00:5B34	マチ	Ciudad	Town
+b03_3E00:5B40	HH時	Sin hora fija	No fixed hour
+b03_3E00:5B44	06時	A las 6	At 6:00
+b03_3E00:5B48	12時	A las 12	At 12:00
+b03_3E00:5B4C	18時	A las 18	At 18:00
+b03_3E00:5B50	21時	A las 21	At 21:00
+b04_C780:D2F9	スタート	Salida	Departure
+b04_C780:D67D	ウンコウ	En marcha	Running
+b03_3E00:611F	シザイ / ガナイ	No hay material	No materials
+b03_3E00:612B	モウ / ツメマセン	No cabe más carga	Cannot load any more
+b03_3E00:6137	アト 1時 / デス	Queda 1 hora	1 hour left
+b03_3E00:6143	エキ / デス ヨ	Es una estación	This is a station
+b03_3E00:614F	デキ / マセン	No se puede	Cannot do that
+b03_3E00:615B	ユルサレ / マセン	No está permitido	Not allowed
+b03_3E00:6167	ホウガク / ワルシ	Mala dirección	Bad direction
+b03_3E00:6173	ポイント / ガオオイ	Hay demasiados puntos	Too many points
+b03_3E00:617F	ヒツヨウ / アリマセン	No hace falta	Not needed
+b03_3E00:618B	エキ ガ / オオイ	Hay demasiadas estaciones	Too many stations
+b03_3E00:6197	シキチ / ガセマイ	El solar es pequeño	The site is too small
+b03_3E00:61A3	デキマ / セン	No se puede	Cannot do that
+b03_3E00:61AF	デキ / マセン	No se puede	Cannot do that
+b03_3E00:61BB	ブツカリ / マスヨ	¡Van a chocar!	They will collide!
+b03_3E00:61C7	モウ / アリマス	Ya lo tienes	You already have it
+b03_3E00:61D3	シキンガ / アブナイ	El dinero peligra	Funds are in danger
+b04_C780:D0FA	カイシャ ノ キボ	Tamaño de la empresa	Company size
+b04_C780:D11E	レール ・・・	Raíles	Rails
+b04_C780:D126	ポイント ・	Puntos	Points
+b04_C780:D12E	エキ ・・・・	Estaciones	Stations
+b04_C780:D136	コーテイ ・・	Recorrido	Distance covered
+b04_C780:D105	シャリョウ データ	Datos de los trenes	Train data
+b03_3E00:5E43	人	personas	people
+b03_3E00:5E45	t	t (toneladas)	t (tonnes)
+b03_3E00:5E3D	-----	----- (no lo tienes)	----- (not owned)
+b04_C780:D110	シキン	Fondos	Funds
+b04_C780:D13E	シキン	Fondos	Funds
+b04_C780:D142	ソウガク	Total	Total
+b04_C780:D148	ケイヒ  キョウ	Gastos: hoy	Expenses: today
+b04_C780:D151	1日マエ	Hace 1 día	1 day ago
+b04_C780:D156	2日マエ	Hace 2 días	2 days ago
+b04_C780:D15B	ウリアゲキョウ	Ingresos: hoy	Sales: today
+b04_C780:D164	1日マエ	Hace 1 día	1 day ago
+b04_C780:D169	2日マエ	Hace 2 días	2 days ago
+b04_C780:D114	シャリョウヲ カウ	Comprar trenes	Buy trains
+b04_C780:D50C	(0-5)キー	Teclas 0 a 5	Keys 0 to 5
+b04_C780:D514	カエマセン	No se puede comprar	Cannot buy
+b04_C780:D16E	REPORT	INFORME	REPORT
+b04_C780:D848	PAUSE(ESC-key)	PAUSA (tecla ESC)	PAUSE (ESC key)
+b04_C780:D87F	To be continued	Continuará	To be continued
+b04_C780:D88F	SAVE THE MAP ? (Y/N)	¿GUARDAR EL MAPA? (Y sí / N no)	SAVE THE MAP? (Y/N)
+b04_C780:DB52	OK ? (Y-key)	¿SEGURO? (tecla Y)	OK? (Y key)
+b04_C780:D8CC	President was died !	¡El presidente ha muerto!	The President has died!
+b04_C780:DAB7	A-Train was broken !	¡El tren A está destrozado!	The A-Train is wrecked!
+b04_C780:DAF4	Time out! over a year.	¡Se acabó el tiempo! Ha pasado un año.	Time out! Over a year has passed.
+b04_C780:DB33	No money !	¡No queda dinero!	No money left!
+b04_C780:D8E1	Retry (space-key)	Otra vez (tecla de espacio)	Retry (space key)
+b04_C780:D9D6	Thank you	Gracias	Thank you
+b04_C780:D9E0	YOUR RECORDS	TUS MARCAS	YOUR RECORDS
+b04_C780:D9ED	Date ........	Día	Date
+b04_C780:D9FC	Time ........	Hora	Time
+b04_C780:DA0B	Money .......	Dinero	Money
+b04_C780:DA1A	Rail ........	Raíles	Rails
+b04_C780:DA29	Station .....	Estaciones	Stations
+b04_C780:DA38	Point .......	Puntos	Points
+b04_C780:DA81	HIT ANY KEY !	¡PULSA UNA TECLA!	HIT ANY KEY!
+img:b05:81ED	A列車で行こう	Vamos en el tren A	Let's take the A train
+img:b05:81ED	TAKE THE A TRAIN.	COGE EL TREN A.	TAKE THE A TRAIN.
+img:b05:81ED	MSX	MSX	MSX
+img:b05:81ED	ARTDINK	ARTDINK	ARTDINK

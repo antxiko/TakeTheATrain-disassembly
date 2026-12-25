@@ -1,0 +1,1307 @@
+B 0xC780 ===== LO QUE EL BASIC LLAMA CON USR (se copia a la RAM, a 0xC780) =====
+B 0xC780 Una tabla de saltos. Casi todas las entradas ponen la RAM en las paginas 0 y 1, llaman a la rutina de 0x3E00 y vuelven a dejar el BASIC.
+L 0xC8F7 apunta_ranuras  Guarda en C877 y C878 las ranuras con las que corre el BASIC
+L 0xC907 rehace_codigo  Vuelve a copiar del banco 4 el codigo de 0xCA00 en adelante
+L 0xC928 escribe_letra  La letra A en (C8A2, C8A3), 8 x 8, tapando
+L 0xC988 escribe_letra_calada  Lo mismo, con el color 0 transparente
+L 0xC9E8 espera_orden  Espera a que acabe la orden del VDP
+L 0xCA01 linea  LINE con lo que hay en C8A2 a C8A8
+L 0xCA0C rectangulo  HMMV con lo que hay en C8A2 a C8A8
+L 0xCA17 prepara_orden  Los nueve registros comunes, por R#17
+L 0xCA4F escribe  El texto de C87B, acabado en 0
+L 0xCA5E escribe_calado  El texto de C87B, sin tapar el fondo
+L 0xCA6D situa  Columna D y fila E, en letras de 8 x 8
+L 0xCA84 escribe_3_cifras  DE en tres cifras, con espacios delante
+L 0xCABF escribe_5_cifras  DE en cinco cifras, con espacios delante
+L 0xCB56 nada_2  Un `ret`
+L 0xCB57 resto_lee_tecla  Restos: leia una tecla en KB; no lo llama nadie
+L 0xCB6A a_cifras  DE en cinco cifras, a CAB8-CABC
+L 0xCBCB escribe_d  La letra D
+L 0xCBD8 usr_nada_1  Un `ret`; detras queda la llamada a 0x1E00 que ha dejado de usarse
+L 0xCBD9 resto_1E00  Restos: llamaba a 0x1E00, donde ahora esta el mapa
+L 0xCBE1 usr_nada_2  Un `ret`; detras queda la llamada a 0x1E03
+L 0xCBE2 resto_1E03  Restos: llamaba a 0x1E03, donde ahora esta el mapa
+L 0xCCD3 resto_800F  Restos: llamaba a 0x800F
+L 0xCD7C usr_nada_3  Un `ret`; detras queda la llamada a 0x8018
+L 0xCD7D resto_8018  Restos: llamaba a 0x8018
+L 0xCDE5 pon_ram  Paginas 0 y 1 a la RAM; sin interrupciones
+L 0xCDF4 pon_basic  Las ranuras del BASIC; con interrupciones
+L 0xCE02 usr_nada_4  Un `ret`
+L 0xCE2B intercambia  Cambia entre si C87D bytes de C87B y de C87F: las variables A0, A1 y A2
+L 0xCE67 pantalla_de_juego  SCREEN 5, los dibujos del banco 2 y la pagina de los recuadros
+L 0xCEB8 pon_modo  Los registros del VDP
+L 0xCEF3 pinta_informe  Los cuatro recuadros del informe, en la pagina 2, y sus rotulos
+L 0xD175 borra_pagina  Rellena de negro la pagina C8A4
+L 0xD195 paleta_y_borra  Borra la pagina y pone la paleta del banco 5
+L 0xD1AF ret_suelto  Un `ret`
+L 0xD1B0 lee_teclado  La tecla pulsada, a KB, con las letras traducidas a cifras y ordenes
+L 0xD286 ensena_mapa  Pone a la vista la pagina 1, el mapa
+L 0xD29C ensena_informe  Pone a la vista la pagina 2, el informe
+L 0xD2B5 vuelve_al_mapa  Pone a la vista la pagina 1 y la borra
+L 0xD2C9 mensaje_de_salida  La hora y la palabra de que un tren sale
+L 0xD2FE hay_partida  C8B8 = 255 si en la RAM con pila estan 55 y AA
+L 0xD32A graba  A la RAM con pila: lo que ha cambiado del mapa y todas las fichas
+L 0xD35E recupera  Al reves
+L 0xD388 partida_nueva  El mapa y las fichas, de la ROM
+L 0xD3BF pon_cartucho  Pone a la vista el cartucho, con la RAM con pila en 0x8000
+L 0xD3D0 graba_mapa  Recorre el mapa y guarda las casillas que pueden cambiar
+L 0xD3F2 recupera_mapa  Recorre el mapa y repone las casillas que pueden cambiar
+L 0xD415 se_guarda  Acarreo si la casilla es de las que se guardan: menos de 0x40, 0x80 a 0x8F y 0x98 a 0xAF
+L 0xD42A informe_empresa  Railes, puntos, estaciones y progreso
+L 0xD471 informe_cuentas  El dinero, y los gastos y los ingresos de ayer y de antes de ayer
+L 0xD4E8 se_puede_comprar  El rotulo de las teclas 0 a 5
+L 0xD4FA no_se_puede_comprar  El rotulo de que no se puede comprar
+L 0xD51F dinero_a_cifras  El dinero, ZS, en seis cifras y el signo
+L 0xD660 cifra_alta  La cifra de arriba de un byte
+L 0xD669 rotulo_sale  La palabra de que el tren del presidente anda
+L 0xD682 pregunta_nueva  NEW GAME (Y/N)
+L 0xD6A8 recuadro_medio  Un recuadro en el centro, sobre negro
+L 0xD70C recuadro_final  El recuadro de los finales
+L 0xD745 recuadro_grabar  El recuadro de grabar, sobre negro
+L 0xD7A9 recuadro_abajo  El recuadro de las preguntas del principio
+L 0xD7E2 borde  Las cuatro rayas blancas de un recuadro
+L 0xD830 nada_4  Un `ret`
+L 0xD831 rotulo_pausa  PAUSE(ESC-key)
+L 0xD857 rotulo_grabar  To be continued y SAVE THE MAP ? (Y/N)
+L 0xD8A4 final_presidente  President was died !
+L 0xD8F3 final_bueno  La fotografia, Thank you y las cifras de la partida
+L 0xDA4B rotulo_sin_grabar  NOT SAVE !
+L 0xDA6D rotulo_pulsa  HIT ANY KEY !
+L 0xDA8F final_tren_a  A-Train was broken !
+L 0xDACC final_plazo  Time out! over a year.
+L 0xDB0B final_dinero  No money !
+L 0xDB3E rotulo_ok  OK ? (Y-key)
+L 0xDB5F pregunta_musica  THEME MUSIC (Y/N)
+L 0xDB88 pinta_fotografia  La fotografia de la locomotora, de los bancos 6 y 7
+L 0xDBAA pinta_titulo  Borra y pinta el rotulo del banco 5
+L 0xDBC7 interrupciones_del_vdp  R#1 = 0x20: con interrupciones y la pantalla apagada
+D 0xC873 0xC883 ranuras_y_punteros  C873 y C874, las ranuras de la RAM; C877 y C878, las del BASIC; C87B, C87D y C87F, los tres punteros de trabajo; C881, el resultado de una pregunta
+D 0xC89E 0xC8A9 ranuras_y_vdp  C89E y C89F, ranuras con el cartucho; C8A0 y C8A1, con la RAM abajo; C8A2 a C8A8, los datos de la orden del VDP: X, Y, pagina, ancho, alto, color y direccion
+D 0xC8B8 0xC8B9 hay_partida_guardada  255 si la hay
+D 0xC8EF 0xC8F0 no_es_la_primera  Distinto de 0 despues de jugar: el BASIC no vuelve a borrar las teclas de funcion
+D 0xC8F0 0xC8F7 trabajo_recuadros  C8F0 a C8F2, cuentas de la pantalla del titulo; C8F3 a C8F6, las esquinas del recuadro
+D 0xC906 0xC907 byte_suelto  Un byte a 0 entre dos rutinas
+D 0xCAB7 0xCABF cifras  Las cifras que se van a escribir, y un 0 que cierra
+D 0xD0FA 0xD175 texto_informe_grande  Los rotulos del informe
+D 0xD2F7 0xD2FE texto_salida  El signo de hora y la palabra de la salida
+D 0xD46F 0xD471 texto_porcentaje  El signo de tanto por ciento
+D 0xD50C 0xD51F texto_compra  Los dos rotulos de comprar trenes, el 0 que se escribe detras de las cantidades y el signo del dinero
+D 0xD67D 0xD682 texto_sale  La palabra de que el tren del presidente anda
+D 0xD699 0xD6A8 texto_nueva  NEW GAME (Y/N)
+D 0xD848 0xD857 texto_pausa  PAUSE(ESC-key)
+D 0xD87F 0xD8A4 texto_grabar  To be continued y SAVE THE MAP ? (Y/N)
+D 0xD8CC 0xD8F3 texto_presidente  President was died ! y Retry (space-key)
+D 0xD9D6 0xDA4B texto_final  Thank you, YOUR RECORDS y las seis cifras
+D 0xDA62 0xDA6D texto_sin_grabar  NOT SAVE !
+D 0xDA81 0xDA8F texto_pulsa  HIT ANY KEY !
+D 0xDAB7 0xDACC texto_tren_a  A-Train was broken !
+D 0xDAF4 0xDB0B texto_plazo  Time out! over a year.
+D 0xDB33 0xDB3E texto_dinero  No money !
+D 0xDB52 0xDB5F texto_ok  OK ? (Y-key)
+D 0xDB76 0xDB88 texto_musica  THEME MUSIC (Y/N)
+D 0xDBD4 0xDF00 relleno_C780  Relleno: lo que habia en la memoria al grabar la ROM; tambien se copia
+C 0xC90D el banco 4
+C 0xC912 0xCA00 en adelante, en el banco 4
+C 0xC918 0x1200 bytes: hasta 0xDBFF
+C 0xC920 vuelve el BASIC
+C 0xC937 A x 8: la columna de la letra
+C 0xC949 la fila: 192 + 8 x (A / 32), en la pagina 0
+C 0xC97B 0xD0: HMMM
+C 0xC9DB 0x98: LMMM con TIMP
+C 0xCA04 0x70: LINE
+C 0xCA0F 0xC0: HMMV
+C 0xCA6F por ocho
+C 0xCA79 por ocho
+C 0xCA87 las centenas
+C 0xCAA0 si las centenas y las decenas son 0, otro espacio
+C 0xCB81 las decenas de millar
+C 0xCB93 los millares
+C 0xCBA5 las centenas
+C 0xCBB5 las decenas
+C 0xCBC4 y las unidades
+C 0xCDE6 sin interrupciones: la BIOS no esta
+C 0xCE03 lo gastado al comprar un tren
+C 0xCE5D cuenta los bytes
+C 0xCE78 desde la direccion 0x4000 de la VRAM, por el R#14
+C 0xCE81 el banco 2: los 256 dibujos y las 256 letras
+C 0xCEA0 la pagina 2 es la del informe
+C 0xCEB8 R#0 = 6: SCREEN 5
+C 0xCEC0 R#1 = 0x60
+C 0xCEC8 R#9 = 0x80: 212 lineas
+C 0xCED0 R#8 = 0x0A: sin sprites
+C 0xCED8 R#7: el borde
+C 0xCEE2 R#2 = 0x3F: a la vista la pagina 1
+C 0xCEEA R#14 = 1
+C 0xD19C el banco 5
+C 0xD1BD J, 1: abajo a la izquierda
+C 0xD1CA K, 2: abajo
+C 0xD1D7 L, 3: abajo a la derecha
+C 0xD1E4 U, 4: a la izquierda
+C 0xD1F1 I, 5: parado
+C 0xD1FE O, 6: a la derecha
+C 0xD20A N y los dos puntos, 0x2A
+C 0xD216 coma y punto y coma, 0x2B: construir una estacion
+C 0xD222 M, 0x2D: quitarla
+C 0xD22A E, 0x1E: arriba
+C 0xD236 C, 0x1F: abajo
+C 0xD242 R, 0x2B: construir una estacion
+C 0xD24E V, 0x2D: quitarla
+C 0xD25A D, 0x2E: los ajustes de noche
+C 0xD266 S, 0x1D: el anterior
+C 0xD272 F, 0x1C: el siguiente
+C 0xD27E a la variable KB del BASIC
+C 0xD281 BIOS KILBUF: las que esten esperando se pierden
+C 0xD305 la firma: 55 y AA
+C 0xD333 la RAM en la pagina 1, y la de pila en la 2
+C 0xD33E las fichas: 0x6E00 a 0x7ACF, 3280 bytes, a 0x8C60
+C 0xD349 la firma, lo ultimo
+C 0xD372 de 0x8C60 a 0x6E00
+C 0xD393 el mapa: 0x2000 bytes del banco 0
+C 0xD3A9 las fichas: 4603 bytes del banco 0
+C 0xD3CA 0x10: la RAM con pila
+C 0xD3D0 seis casillas de cada fila no son mapa
+C 0xD3D3 el primer byte guardado, en 0x8010
+C 0xD3D7 desde la fila 1, columna 1
+C 0xD3DA 254 filas
+C 0xD3DC 26 columnas
+C 0xD3E2 si no cambia nunca, no la guarda
+C 0xD415 menos de 0x40: suelo, vias, estaciones y montones
+C 0xD418 de 0xB0 en adelante, no
+C 0xD41B de 0x40 a 0x7F, bosque y agua, no
+C 0xD41F de 0x80 a 0x8F, casas, si
+C 0xD422 de 0x90 a 0x97, no
+C 0xD426 de 0x98 a 0xAF, si
+C 0xD536 el signo de ZS: bit 7 del primer byte
+C 0xD53D un guion
+C 0xD542 el exponente: 6, seis cifras enteras
+C 0xD58B cinco
+C 0xD5CB cuatro
+C 0xD600 tres
+C 0xD62B dos
+C 0xD64B una
+C 0xD8F7 el banco 5
+C 0xD8FC la fotografia del final y la paleta de grises
+C 0xDB8C el banco 6: la mitad de arriba y la paleta de grises
+C 0xDB97 el banco 7: la de abajo
+C 0xDBB1 el banco 5: la paleta y el rotulo
+L 0xCE23 p_gasto_accidente  1800 mas 51 por pasajero
+L 0xCE1B p_gasto_quitar_estacion  200: quitar una estacion
+L 0xCE13 p_gasto_estacion  400: construir una estacion
+L 0xCE0B p_gasto_grua  100: retirar un tren accidentado
+L 0xCE03 p_gasto_tren  200: comprar un tren
+L 0xCDDD p_empalma  Une la via a la que ya habia en la casilla de llegada
+L 0xCDD5 p_tiende_via  Pone la via A0 donde esta el tren y la descuenta de la carga
+L 0xCDCD p_alta_o_baja_punto  Segun el dibujo que va a quedar, da de alta o de baja el punto
+L 0xCDC5 p_levanta_via  Quita la via donde esta el tren y la carga
+L 0xCDBD p_direccion_pedida  RD = la cifra de la tecla; MF = lo que hay alli
+L 0xCDB5 p_tecla_ins_del  INS y DEL eligen; el espacio cambia de uno a otro. MF = 1 si la tecla es de construir
+L 0xCDAD p_coge_el_A  Guarda el tren de turno y carga el tren A
+L 0xCDA5 p_sin_color  Un `ret`: ponia el color en otra version
+L 0xCD9D p_borra_lista  Borra solo la lista de trenes del panel
+L 0xCD95 p_borra_panel  Borra el panel de la derecha si hace falta
+L 0xCD8D p_borra_nada  Un `ret`: aqui borraba la pantalla el PC-8801
+L 0xCD85 p_borra_pantalla  Rellena la pagina 1 entera del color 1
+L 0xCD74 p_pinta_celda_calada  Como pinta_celda, pero el color 0 no tapa
+L 0xCD6C p_pinta_celda  Copia el dibujo A0 a la casilla (A1, A2) de la ventana, salvo que sea uno de los diez camuflados
+L 0xCD64 p_pinta_fina  Copia el dibujo A0 al punto (A1 x 4, A2 x 4) de la pagina C8A4
+L 0xCD5C p_cuenta_fichas  NP y NS: puntos y estaciones que hay
+L 0xCD54 p_busca_choque  TZ = 1 + el tren con el que choca, o 0
+L 0xCD4C p_carga_tren  Las 16 variables del tren, desde su ficha
+L 0xCD44 p_guarda_tren  Las 16 variables del tren, a su ficha
+L 0xCD3C p_lee_estacion  SI, SH y SS de la estacion que hay ahi; SF = 1 si no hay
+L 0xCD34 p_escribe_estacion  Alta (SF 0), cambio (SF 1) o baja (SF 255) de una ficha de estacion
+L 0xCD2C p_lee_punto  PD = la posicion del punto para el tren PT; 0xFFFF si no hay punto
+L 0xCD24 p_escribe_punto  Alta, cambio o baja de una ficha de punto
+L 0xCD1B p_lee_mapa  A0 = mapa(A1, A2)
+L 0xCD13 p_escribe_mapa  Mapa(A1, A2) = A0
+L 0xCD0B p_copia_vecinas  Las 25 casillas de alrededor, a la matriz S del BASIC
+L 0xCD03 p_busca_solar  En espiral, la primera casilla vacia o con un campo; MF = 1 si no hay
+L 0xCCFB p_trenes_en  MF = cuantos trenes tocan la casilla (A1, A2), y los repinta
+L 0xCCF3 p_pinta_tren  Borra la casilla que deja el tren y pinta sus dos coches
+L 0xCCEB p_mueve_ventana  Sube o baja la ventana ocho filas
+L 0xCCE3 p_pinta_mapa  Pinta las 25 filas de la ventana y los trenes que se vean
+L 0xCCDB p_danos  Lo que cuesta lo que habia en la casilla del accidente, y lo que queda
+L 0xCCCB p_via_entre  A0 = la via que entra en la direccion A9 y sale en la A8; 99 si no puede ser
+L 0xCCC3 p_via_con_ramal  A0 = la via que resulta de salir de la via A0 en la direccion A8; 0 si no puede ser
+L 0xCCBB p_sigue_la_via  Por la via A0 viniendo en la direccion A8: A8 = la salida; en un punto, A9 = la otra
+L 0xCCB3 p_recupera_variables  Al reves: de 0x7A80 a las variables del BASIC
+L 0xCCAB p_guarda_variables  Copia 40 variables del BASIC, de BM a T1 del informe, a la ficha 0x7A80
+L 0xCCA3 p_turno_de_ajustes  Una tecla del modo de ajustes
+L 0xCC9B p_quita_cursor_ajustes  Quita el cursor de los ajustes
+L 0xCC93 p_panel_ajustes  El panel de los puntos y las estaciones
+L 0xCC8B p_turno_de_noche  Con el informe abierto o de noche: mueve el tren A una vez de cada cuatro
+L 0xCC83 p_borra_punto  Da de baja el punto donde esta el tren
+L 0xCC7B p_apunta_punto  Da de alta el punto donde esta el tren, si no lo estaba
+L 0xCC73 p_avanza_el_A  El tren A da un paso en la direccion M1; si llega a una estacion, carga o descarga
+L 0xCC6B p_mira_al_lado  MF = lo que hay en el mapa en la direccion MF desde el tren; 255 si cae fuera de la ventana
+L 0xCC63 p_pinta_carga  La carga del tren A, en toneladas: 10 por rail
+L 0xCC5B p_panel_con_pitido  Pita, borra y pinta el panel de siempre
+L 0xCC53 p_marcha_de_noche  De noche el tren A sigue por la via en la direccion RJ
+L 0xCC4B p_informe_dinero  Los gastos y los ingresos de hoy
+L 0xCC43 p_refresca_informe  Repinta el tren que toca
+L 0xCC3A p_abre_informe  Pone en el informe los trenes y sus cargas
+L 0xCC32 p_cierra_informe  Quita el informe y repinta el mapa
+L 0xCC2A p_intercambia  Cambia entre si C87D bytes de C87B y de C87F: las variables A0, A1 y A2
+L 0xCC22 p_pinta_panel  El panel que toque: ajustes de noche, o el de siempre
+L 0xCC1A p_descarga_material  Deja 25 railes en la estacion
+L 0xCC12 p_carga_material  Coge un monton de 25 railes de la estacion
+L 0xCC0A p_pinta_si_se_ve  Pinta A0 en la casilla (A1, A2) del mapa si cae en la ventana
+L 0xCC02 p_mueve_tren  Un paso de un tren: la salida, la via, los puntos y la estacion
+L 0xCBFA p_color_de_ahora  Pone el color del suelo que toca a la hora que es
+L 0xCBF2 p_avanza_reloj  Media hora mas; a medianoche cierra las cuentas del dia
+L 0xCBEA p_teclas_generales  Las teclas que valen siempre, el fin del plazo y el paso al tren siguiente
+L 0xCBD0 p_pitido  B0 ondas en el altavoz del teclado: B1 y B2, lo que duran la mitad de arriba y la de abajo
+L 0xC8EC usr_interrupciones_del_vdp  R#1 = 0x20: con interrupciones y la pantalla apagada
+L 0xC8E9 usr_pregunta_musica  THEME MUSIC (Y/N)
+L 0xC8E6 usr_pinta_fotografia  La fotografia de la locomotora, de los bancos 6 y 7
+L 0xC8E3 usr_pinta_titulo  Borra y pinta el rotulo del banco 5
+L 0xC8E0 usr_rehace_codigo  Vuelve a copiar del banco 4 el codigo de 0xCA00 en adelante
+L 0xC8DD usr_rotulo_ok  OK ? (Y-key)
+L 0xC8DA usr_final_dinero  No money !
+L 0xC8D7 usr_final_plazo  Time out! over a year.
+L 0xC8D4 usr_final_tren_a  A-Train was broken !
+L 0xC8D1 usr_rotulo_pulsa  HIT ANY KEY !
+L 0xC8CE usr_rotulo_sin_grabar  NOT SAVE !
+L 0xC8CB usr_final_bueno  La fotografia, Thank you y las cifras de la partida
+L 0xC8C8 usr_final_presidente  President was died !
+L 0xC8C5 usr_rotulo_grabar  To be continued y SAVE THE MAP ? (Y/N)
+L 0xC8C2 usr_rotulo_pausa  PAUSE(ESC-key)
+L 0xC8BF usr_nada_4_C8BF  Un `ret`
+L 0xC8BC usr_pregunta_nueva  NEW GAME (Y/N)
+L 0xC8B9 usr_rotulo_sale  La palabra de que el tren del presidente anda
+L 0xC8B5 usr_escribe_5_cifras  DE en cinco cifras, con espacios delante
+L 0xC8B2 usr_no_se_puede_comprar  El rotulo de que no se puede comprar
+L 0xC8AF usr_se_puede_comprar  El rotulo de las teclas 0 a 5
+L 0xC8AC usr_informe_cuentas  El dinero, y los gastos y los ingresos de ayer y de antes de ayer
+L 0xC8A9 usr_informe_empresa  Railes, puntos, estaciones y progreso
+L 0xC89B usr_partida_nueva  El mapa y las fichas, de la ROM
+L 0xC898 usr_recupera  Al reves
+L 0xC895 usr_graba  A la RAM con pila: lo que ha cambiado del mapa y todas las fichas
+L 0xC892 usr_hay_partida  C8B8 = 255 si en la RAM con pila estan 55 y AA
+L 0xC88F usr_escribe_letra  La letra A en (C8A2, C8A3), 8 x 8, tapando
+L 0xC88C usr_mensaje_de_salida  La hora y la palabra de que un tren sale
+L 0xC889 usr_vuelve_al_mapa  Pone a la vista la pagina 1 y la borra
+L 0xC886 usr_ensena_informe  Pone a la vista la pagina 2, el informe
+L 0xC883 usr_ensena_mapa  Pone a la vista la pagina 1, el mapa
+L 0xC870 usr_gasto_accidente  1800 mas 51 por pasajero
+L 0xC86D usr_gasto_quitar_estacion  200: quitar una estacion
+L 0xC86A usr_gasto_estacion  400: construir una estacion
+L 0xC867 usr_gasto_grua  100: retirar un tren accidentado
+L 0xC864 usr_gasto_tren  200: comprar un tren
+L 0xC861 usr_paleta_y_borra  Borra la pagina y pone la paleta del banco 5
+L 0xC85E usr_pantalla_de_juego  SCREEN 5, los dibujos del banco 2 y la pagina de los recuadros
+L 0xC85B usr_empalma  Une la via a la que ya habia en la casilla de llegada
+L 0xC858 usr_tiende_via  Pone la via A0 donde esta el tren y la descuenta de la carga
+L 0xC855 usr_alta_o_baja_punto  Segun el dibujo que va a quedar, da de alta o de baja el punto
+L 0xC852 usr_levanta_via  Quita la via donde esta el tren y la carga
+L 0xC84F usr_direccion_pedida  RD = la cifra de la tecla; MF = lo que hay alli
+L 0xC84C usr_tecla_ins_del  INS y DEL eligen; el espacio cambia de uno a otro. MF = 1 si la tecla es de construir
+L 0xC849 usr_coge_el_A  Guarda el tren de turno y carga el tren A
+L 0xC846 usr_informe_dinero  Los gastos y los ingresos de hoy
+L 0xC843 usr_sin_color  Un `ret`: ponia el color en otra version
+L 0xC840 usr_borra_lista  Borra solo la lista de trenes del panel
+L 0xC83D usr_borra_panel  Borra el panel de la derecha si hace falta
+L 0xC83A usr_borra_nada  Un `ret`: aqui borraba la pantalla el PC-8801
+L 0xC837 usr_nada_4_C837  Un `ret`
+L 0xC834 usr_borra_pantalla  Rellena la pagina 1 entera del color 1
+L 0xC831 usr_nada_3_C831  Un `ret`; detras queda la llamada a 0x8018
+L 0xC82E usr_pinta_celda_calada  Como pinta_celda, pero el color 0 no tapa
+L 0xC82B usr_pinta_celda  Copia el dibujo A0 a la casilla (A1, A2) de la ventana, salvo que sea uno de los diez camuflados
+L 0xC828 usr_pinta_fina  Copia el dibujo A0 al punto (A1 x 4, A2 x 4) de la pagina C8A4
+L 0xC825 usr_cuenta_fichas  NP y NS: puntos y estaciones que hay
+L 0xC822 usr_busca_choque  TZ = 1 + el tren con el que choca, o 0
+L 0xC81F usr_carga_tren  Las 16 variables del tren, desde su ficha
+L 0xC81C usr_guarda_tren  Las 16 variables del tren, a su ficha
+L 0xC819 usr_lee_estacion  SI, SH y SS de la estacion que hay ahi; SF = 1 si no hay
+L 0xC816 usr_escribe_estacion  Alta (SF 0), cambio (SF 1) o baja (SF 255) de una ficha de estacion
+L 0xC813 usr_lee_punto  PD = la posicion del punto para el tren PT; 0xFFFF si no hay punto
+L 0xC810 usr_escribe_punto  Alta, cambio o baja de una ficha de punto
+L 0xC80D usr_lee_mapa  A0 = mapa(A1, A2)
+L 0xC80A usr_escribe_mapa  Mapa(A1, A2) = A0
+L 0xC807 usr_copia_vecinas  Las 25 casillas de alrededor, a la matriz S del BASIC
+L 0xC804 usr_busca_solar  En espiral, la primera casilla vacia o con un campo; MF = 1 si no hay
+L 0xC801 usr_danos  Lo que cuesta lo que habia en la casilla del accidente, y lo que queda
+L 0xC7FE usr_trenes_en  MF = cuantos trenes tocan la casilla (A1, A2), y los repinta
+L 0xC7FB usr_pinta_tren  Borra la casilla que deja el tren y pinta sus dos coches
+L 0xC7F8 usr_mueve_ventana  Sube o baja la ventana ocho filas
+L 0xC7F5 usr_pinta_mapa  Pinta las 25 filas de la ventana y los trenes que se vean
+L 0xC7F2 usr_lee_teclado  La tecla pulsada, a KB, con las letras traducidas a cifras y ordenes
+L 0xC7EF usr_nada_4_C7EF  Un `ret`
+L 0xC7EC usr_via_entre  A0 = la via que entra en la direccion A9 y sale en la A8; 99 si no puede ser
+L 0xC7E9 usr_via_con_ramal  A0 = la via que resulta de salir de la via A0 en la direccion A8; 0 si no puede ser
+L 0xC7E6 usr_sigue_la_via  Por la via A0 viniendo en la direccion A8: A8 = la salida; en un punto, A9 = la otra
+L 0xC7E3 usr_recupera_variables  Al reves: de 0x7A80 a las variables del BASIC
+L 0xC7E0 usr_guarda_variables  Copia 40 variables del BASIC, de BM a T1 del informe, a la ficha 0x7A80
+L 0xC7DD usr_turno_de_ajustes  Una tecla del modo de ajustes
+L 0xC7DA usr_quita_cursor_ajustes  Quita el cursor de los ajustes
+L 0xC7D7 usr_panel_ajustes  El panel de los puntos y las estaciones
+L 0xC7D4 usr_turno_de_noche  Con el informe abierto o de noche: mueve el tren A una vez de cada cuatro
+L 0xC7D1 usr_borra_punto  Da de baja el punto donde esta el tren
+L 0xC7CE usr_apunta_punto  Da de alta el punto donde esta el tren, si no lo estaba
+L 0xC7CB usr_avanza_el_A  El tren A da un paso en la direccion M1; si llega a una estacion, carga o descarga
+L 0xC7C8 usr_mira_al_lado  MF = lo que hay en el mapa en la direccion MF desde el tren; 255 si cae fuera de la ventana
+L 0xC7C5 usr_pinta_carga  La carga del tren A, en toneladas: 10 por rail
+L 0xC7C2 usr_panel_con_pitido  Pita, borra y pinta el panel de siempre
+L 0xC7BF usr_marcha_de_noche  De noche el tren A sigue por la via en la direccion RJ
+L 0xC7BC usr_refresca_informe  Repinta el tren que toca
+L 0xC7B9 usr_abre_informe  Pone en el informe los trenes y sus cargas
+L 0xC7B6 usr_cierra_informe  Quita el informe y repinta el mapa
+L 0xC7B3 usr_intercambia  Cambia entre si C87D bytes de C87B y de C87F: las variables A0, A1 y A2
+L 0xC7B0 usr_pinta_panel  El panel que toque: ajustes de noche, o el de siempre
+L 0xC7AD usr_descarga_material  Deja 25 railes en la estacion
+L 0xC7AA usr_carga_material  Coge un monton de 25 railes de la estacion
+L 0xC7A7 usr_pinta_si_se_ve  Pinta A0 en la casilla (A1, A2) del mapa si cae en la ventana
+L 0xC7A4 usr_mueve_tren  Un paso de un tren: la salida, la via, los puntos y la estacion
+L 0xC7A1 usr_color_de_ahora  Pone el color del suelo que toca a la hora que es
+L 0xC79E usr_avanza_reloj  Media hora mas; a medianoche cierra las cuentas del dia
+L 0xC79B usr_teclas_generales  Las teclas que valen siempre, el fin del plazo y el paso al tren siguiente
+L 0xC798 usr_nada_1_C798  Un `ret`; detras queda la llamada a 0x1E00 que ha dejado de usarse
+L 0xC795 usr_pitido  B0 ondas en el altavoz del teclado: B1 y B2, lo que duran la mitad de arriba y la de abajo
+L 0xC792 usr_nada_2_C792  Un `ret`; detras queda la llamada a 0x1E03
+L 0xC78F usr_escribe_d  La letra D
+L 0xC78C usr_nada_2_C78C  Un `ret`
+L 0xC789 usr_escribe_3_cifras  DE en tres cifras, con espacios delante
+L 0xC786 usr_situa  Columna D y fila E, en letras de 8 x 8
+L 0xC783 usr_escribe  El texto de C87B, acabado en 0
+L 0xC780 usr_apunta_ranuras  Guarda en C877 y C878 las ranuras con las que corre el BASIC
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---
+C 0xc780 Guarda en C877 y C878 las ranuras con las que corre el BASIC
+C 0xc783 El texto de C87B, acabado en 0
+C 0xc786 Columna D y fila E, en letras de 8 x 8
+C 0xc789 DE en tres cifras, con espacios delante
+C 0xc78c Un `ret`
+C 0xc78f La letra D
+C 0xc792 Un `ret`
+C 0xc795 B0 ondas en el altavoz del teclado
+C 0xc798 Un `ret`
+C 0xc79b Las teclas que valen siempre, el fin del plazo y el paso al tren siguiente
+C 0xc79e Media hora mas
+C 0xc7a1 Pone el color del suelo que toca a la hora que es
+C 0xc7a4 Un paso de un tren
+C 0xc7a7 Pinta A0 en la casilla
+C 0xc7aa Coge un monton de 25 railes de la estacion
+C 0xc7ad Deja 25 railes en la estacion
+C 0xc7b0 El panel que toque
+C 0xc7b3 Cambia entre si C87D bytes de C87B y de C87F
+C 0xc7b6 Quita el informe y repinta el mapa
+C 0xc7b9 Pone en el informe los trenes y sus cargas
+C 0xc7bc Repinta el tren que toca
+C 0xc7bf De noche el tren A sigue por la via en la direccion RJ
+C 0xc7c2 Pita, borra y pinta el panel de siempre
+C 0xc7c5 La carga del tren A, en toneladas
+C 0xc7c8 MF = lo que hay en el mapa en la direccion MF desde el tren
+C 0xc7cb El tren A da un paso en la direccion M1
+C 0xc7ce Da de alta el punto donde esta el tren, si no lo estaba
+C 0xc7d1 Da de baja el punto donde esta el tren
+C 0xc7d4 Con el informe abierto o de noche
+C 0xc7d7 El panel de los puntos y las estaciones
+C 0xc7da Quita el cursor de los ajustes
+C 0xc7dd Una tecla del modo de ajustes
+C 0xc7e0 Copia 40 variables del BASIC, de BM a T1 del informe, a la ficha 0x7A80
+C 0xc7e3 Al reves
+C 0xc7e6 Por la via A0 viniendo en la direccion A8
+C 0xc7e9 A0 = la via que resulta de salir de la via A0 en la direccion A8
+C 0xc7ec A0 = la via que entra en la direccion A9 y sale en la A8
+C 0xc7ef Un `ret`
+C 0xc7f2 La tecla pulsada, a KB, con las letras traducidas a cifras y ordenes
+C 0xc7f5 Pinta las 25 filas de la ventana y los trenes que se vean
+C 0xc7f8 Sube o baja la ventana ocho filas
+C 0xc7fb Borra la casilla que deja el tren y pinta sus dos coches
+C 0xc7fe MF = cuantos trenes tocan la casilla
+C 0xc801 Lo que cuesta lo que habia en la casilla del accidente, y lo que queda
+C 0xc804 En espiral, la primera casilla vacia o con un campo
+C 0xc807 Las 25 casillas de alrededor, a la matriz S del BASIC
+C 0xc80a Mapa
+C 0xc80d A0 = mapa
+C 0xc810 Alta, cambio o baja de una ficha de punto
+C 0xc813 PD = la posicion del punto para el tren PT
+C 0xc816 Alta
+C 0xc819 SI, SH y SS de la estacion que hay ahi
+C 0xc81c Las 16 variables del tren, a su ficha
+C 0xc81f Las 16 variables del tren, desde su ficha
+C 0xc822 TZ = 1 + el tren con el que choca, o 0
+C 0xc825 NP y NS
+C 0xc828 Copia el dibujo A0 al punto
+C 0xc82b Copia el dibujo A0 a la casilla
+C 0xc82e Como pinta_celda, pero el color 0 no tapa
+C 0xc831 Un `ret`
+C 0xc834 Rellena la pagina 1 entera del color 1
+C 0xc837 Un `ret`
+C 0xc83a Un `ret`
+C 0xc83d Borra el panel de la derecha si hace falta
+C 0xc840 Borra solo la lista de trenes del panel
+C 0xc843 Un `ret`
+C 0xc846 Los gastos y los ingresos de hoy
+C 0xc849 Guarda el tren de turno y carga el tren A
+C 0xc84c INS y DEL eligen
+C 0xc84f RD = la cifra de la tecla
+C 0xc852 Quita la via donde esta el tren y la carga
+C 0xc855 Segun el dibujo que va a quedar, da de alta o de baja el punto
+C 0xc858 Pone la via A0 donde esta el tren y la descuenta de la carga
+C 0xc85b Une la via a la que ya habia en la casilla de llegada
+C 0xc85e SCREEN 5, los dibujos del banco 2 y la pagina de los recuadros
+C 0xc861 Borra la pagina y pone la paleta del banco 5
+C 0xc864 200
+C 0xc867 100
+C 0xc86a 400
+C 0xc86d 200
+C 0xc870 1800 mas 51 por pasajero
+C 0xc883 Pone a la vista la pagina 1, el mapa
+C 0xc886 Pone a la vista la pagina 2, el informe
+C 0xc889 Pone a la vista la pagina 1 y la borra
+C 0xc88c La hora y la palabra de que un tren sale
+C 0xc88f La letra A en
+C 0xc892 C8B8 = 255 si en la RAM con pila estan 55 y AA
+C 0xc895 A la RAM con pila
+C 0xc898 Al reves
+C 0xc89b El mapa y las fichas, de la ROM
+C 0xc8a9 Railes, puntos, estaciones y progreso
+C 0xc8ac El dinero, y los gastos y los ingresos de ayer y de antes de ayer
+C 0xc8af El rotulo de las teclas 0 a 5
+C 0xc8b2 El rotulo de que no se puede comprar
+C 0xc8b5 DE en cinco cifras, con espacios delante
+C 0xc8b9 La palabra de que el tren del presidente anda
+C 0xc8bc NEW GAME
+C 0xc8bf Un `ret`
+C 0xc8c2 PAUSE
+C 0xc8c5 To be continued y SAVE THE MAP ?
+C 0xc8c8 President was died !
+C 0xc8cb La fotografia, Thank you y las cifras de la partida
+C 0xc8ce NOT SAVE !
+C 0xc8d1 HIT ANY KEY !
+C 0xc8d4 A-Train was broken !
+C 0xc8d7 Time out! over a year
+C 0xc8da No money !
+C 0xc8dd OK ?
+C 0xc8e0 Vuelve a copiar del banco 4 el codigo de 0xCA00 en adelante
+C 0xc8e3 Borra y pinta el rotulo del banco 5
+C 0xc8e6 La fotografia de la locomotora, de los bancos 6 y 7
+C 0xc8e9 THEME MUSIC
+C 0xc8ec R#1 = 0x20
+C 0xc8fa ranuras del BASIC
+C 0xc8fd las ranuras secundarias
+C 0xc901 y las secundarias
+C 0xc907 Paginas 0 y 1 a la RAM
+C 0xc90a Pone a la vista el cartucho, con la RAM con pila en 0x8000
+C 0xc90f el registro del banco de 0x8000
+C 0xc91d Pone a la vista el cartucho, con la RAM con pila en 0x8000
+C 0xc922 el registro del banco de 0x8000
+C 0xc925 Las ranuras del BASIC
+C 0xc929 Espera a que acabe la orden del VDP
+C 0xc932 R#17 = 32
+C 0xc943 R#32, SX, baja
+C 0xc946 R#33, SX, alta
+C 0xc951 R#34, SY, baja
+C 0xc955 R#35, SY: la pagina
+C 0xc957 X
+C 0xc95a R#36, DX, baja
+C 0xc95d R#37, DX, alta
+C 0xc95f Y
+C 0xc962 R#38, DY, baja
+C 0xc964 pagina de la VRAM
+C 0xc967 R#39, DY: la pagina
+C 0xc96b R#40, NX, baja
+C 0xc96e R#41, NX, alta
+C 0xc972 R#42, NY, baja
+C 0xc975 R#43, NY, alta
+C 0xc977 R#44, el color
+C 0xc979 R#45, hacia donde
+C 0xc97d R#46, la orden
+C 0xc97f X
+C 0xc984 X
+C 0xc989 Espera a que acabe la orden del VDP
+C 0xc992 R#17 = 32
+C 0xc9a3 R#32, SX, baja
+C 0xc9a6 R#33, SX, alta
+C 0xc9b1 R#34, SY, baja
+C 0xc9b5 R#35, SY: la pagina
+C 0xc9b7 X
+C 0xc9ba R#36, DX, baja
+C 0xc9bd R#37, DX, alta
+C 0xc9bf Y
+C 0xc9c2 R#38, DY, baja
+C 0xc9c4 pagina de la VRAM
+C 0xc9c7 R#39, DY: la pagina
+C 0xc9cb R#40, NX, baja
+C 0xc9ce R#41, NX, alta
+C 0xc9d2 R#42, NY, baja
+C 0xc9d5 R#43, NY, alta
+C 0xc9d7 R#44, el color
+C 0xc9d9 R#45, hacia donde
+C 0xc9dd R#46, la orden
+C 0xc9df X
+C 0xc9e4 X
+C 0xc9ee R#15 = 2
+C 0xc9f0 el registro de estado
+C 0xc9f4 Espera a que acabe la orden del VDP
+C 0xc9fc R#15 = 0
+C 0xc9fe el registro de estado
+C 0xca01 Los nueve registros comunes, por R#17
+C 0xca06 R#46, la orden
+C 0xca08 Espera a que acabe la orden del VDP
+C 0xca0c Los nueve registros comunes, por R#17
+C 0xca11 R#46, la orden
+C 0xca13 Espera a que acabe la orden del VDP
+C 0xca17 Espera a que acabe la orden del VDP
+C 0xca20 R#17 = 36
+C 0xca22 X
+C 0xca25 R#36, DX, baja
+C 0xca28 R#37, DX, alta
+C 0xca2a Y
+C 0xca2d R#38, DY, baja
+C 0xca2f pagina de la VRAM
+C 0xca32 R#39, DY: la pagina
+C 0xca34 ancho
+C 0xca37 R#40, NX, baja
+C 0xca3a R#41, NX, alta
+C 0xca3c alto
+C 0xca3f R#42, NY, baja
+C 0xca42 R#43, NY, alta
+C 0xca44 color
+C 0xca47 R#44, el color
+C 0xca49 direccion
+C 0xca4c R#45, hacia donde
+C 0xca4f primer puntero
+C 0xca57 La letra A en
+C 0xca5e primer puntero
+C 0xca66 Lo mismo, con el color 0 transparente
+C 0xca75 X
+C 0xca7f Y
+C 0xca84 DE en cinco cifras, a CAB8-CABC
+C 0xca93 La letra A en
+C 0xca96 cifra 3 de 5
+C 0xca9c cifra 4 de 5
+C 0xcaa6 cifra 4 de 5
+C 0xcaab La letra A en
+C 0xcaae cifra 5 de 5
+C 0xcab3 La letra A en
+C 0xcabf DE en cinco cifras, a CAB8-CABC
+C 0xcac2 cifra 1 de 5
+C 0xcace La letra A en
+C 0xcad1 cifra 1 de 5
+C 0xcad7 cifra 2 de 5
+C 0xcae1 cifra 2 de 5
+C 0xcae6 La letra A en
+C 0xcae9 cifra 1 de 5
+C 0xcaef cifra 2 de 5
+C 0xcaf5 cifra 3 de 5
+C 0xcaff cifra 3 de 5
+C 0xcb04 La letra A en
+C 0xcb07 cifra 1 de 5
+C 0xcb0d cifra 2 de 5
+C 0xcb13 cifra 3 de 5
+C 0xcb19 cifra 4 de 5
+C 0xcb23 cifra 4 de 5
+C 0xcb28 La letra A en
+C 0xcb2b cifra 1 de 5
+C 0xcb31 cifra 2 de 5
+C 0xcb37 cifra 3 de 5
+C 0xcb3d cifra 4 de 5
+C 0xcb43 cifra 5 de 5
+C 0xcb4d cifra 5 de 5
+C 0xcb52 La letra A en
+C 0xcb57 Las ranuras del BASIC
+C 0xcb5b BIOS CHGET: la lee
+C 0xcb60 KB: la tecla
+C 0xcb63 BIOS KILBUF
+C 0xcb67 Paginas 0 y 1 a la RAM
+C 0xcb6f cifra 5 de 5
+C 0xcb72 cifra 4 de 5
+C 0xcb75 cifra 3 de 5
+C 0xcb78 cifra 2 de 5
+C 0xcb7b cifra 1 de 5
+C 0xcb82 HL = HL - DE
+C 0xcb86 cifra 1 de 5
+C 0xcb8a cifra 1 de 5
+C 0xcb94 HL = HL - DE
+C 0xcb98 cifra 2 de 5
+C 0xcb9c cifra 2 de 5
+C 0xcba6 HL = HL - DE
+C 0xcbaa cifra 3 de 5
+C 0xcbae cifra 3 de 5
+C 0xcbba cifra 4 de 5
+C 0xcbbe cifra 4 de 5
+C 0xcbc6 cifra 5 de 5
+C 0xcbcc La letra A en
+C 0xcbd0 Paginas 0 y 1 a la RAM
+C 0xcbd3 B0 ondas en el altavoz del teclado
+C 0xcbd9 Paginas 0 y 1 a la RAM
+C 0xcbe2 Paginas 0 y 1 a la RAM
+C 0xcbea Paginas 0 y 1 a la RAM
+C 0xcbed Las teclas que valen siempre, el fin del plazo y el paso al tren siguiente
+C 0xcbf2 Paginas 0 y 1 a la RAM
+C 0xcbf5 Media hora mas
+C 0xcbfa Paginas 0 y 1 a la RAM
+C 0xcbfd Pone el color del suelo que toca a la hora que es
+C 0xcc02 Paginas 0 y 1 a la RAM
+C 0xcc05 Un paso de un tren
+C 0xcc0a Paginas 0 y 1 a la RAM
+C 0xcc0d Pinta A0 en la casilla
+C 0xcc12 Paginas 0 y 1 a la RAM
+C 0xcc15 Coge un monton de 25 railes de la estacion
+C 0xcc1a Paginas 0 y 1 a la RAM
+C 0xcc1d Deja 25 railes en la estacion
+C 0xcc22 Paginas 0 y 1 a la RAM
+C 0xcc25 El panel que toque
+C 0xcc2a Paginas 0 y 1 a la RAM
+C 0xcc2d Cambia entre si C87D bytes de C87B y de C87F
+C 0xcc32 Paginas 0 y 1 a la RAM
+C 0xcc35 Quita el informe y repinta el mapa
+C 0xcc3a Paginas 0 y 1 a la RAM
+C 0xcc3d Pone en el informe los trenes y sus cargas
+C 0xcc40 Las ranuras del BASIC
+C 0xcc43 Paginas 0 y 1 a la RAM
+C 0xcc46 Repinta el tren que toca
+C 0xcc4b Paginas 0 y 1 a la RAM
+C 0xcc4e Los gastos y los ingresos de hoy
+C 0xcc53 Paginas 0 y 1 a la RAM
+C 0xcc56 De noche el tren A sigue por la via en la direccion RJ
+C 0xcc5b Paginas 0 y 1 a la RAM
+C 0xcc5e Pita, borra y pinta el panel de siempre
+C 0xcc63 Paginas 0 y 1 a la RAM
+C 0xcc66 La carga del tren A, en toneladas
+C 0xcc6b Paginas 0 y 1 a la RAM
+C 0xcc6e MF = lo que hay en el mapa en la direccion MF desde el tren
+C 0xcc73 Paginas 0 y 1 a la RAM
+C 0xcc76 El tren A da un paso en la direccion M1
+C 0xcc7b Paginas 0 y 1 a la RAM
+C 0xcc7e Da de alta el punto donde esta el tren, si no lo estaba
+C 0xcc83 Paginas 0 y 1 a la RAM
+C 0xcc86 Da de baja el punto donde esta el tren
+C 0xcc8b Paginas 0 y 1 a la RAM
+C 0xcc8e Con el informe abierto o de noche
+C 0xcc93 Paginas 0 y 1 a la RAM
+C 0xcc96 El panel de los puntos y las estaciones
+C 0xcc9b Paginas 0 y 1 a la RAM
+C 0xcc9e Quita el cursor de los ajustes
+C 0xcca3 Paginas 0 y 1 a la RAM
+C 0xcca6 Una tecla del modo de ajustes
+C 0xccab Paginas 0 y 1 a la RAM
+C 0xccae Copia 40 variables del BASIC, de BM a T1 del informe, a la ficha 0x7A80
+C 0xccb3 Paginas 0 y 1 a la RAM
+C 0xccb6 Al reves
+C 0xccbb Paginas 0 y 1 a la RAM
+C 0xccbe Por la via A0 viniendo en la direccion A8
+C 0xccc3 Paginas 0 y 1 a la RAM
+C 0xccc6 A0 = la via que resulta de salir de la via A0 en la direccion A8
+C 0xcccb Paginas 0 y 1 a la RAM
+C 0xccce A0 = la via que entra en la direccion A9 y sale en la A8
+C 0xccd3 Paginas 0 y 1 a la RAM
+C 0xccdb Paginas 0 y 1 a la RAM
+C 0xccde Lo que cuesta lo que habia en la casilla del accidente, y lo que queda
+C 0xcce3 Paginas 0 y 1 a la RAM
+C 0xcce6 Pinta las 25 filas de la ventana y los trenes que se vean
+C 0xcceb Paginas 0 y 1 a la RAM
+C 0xccee Sube o baja la ventana ocho filas
+C 0xccf3 Paginas 0 y 1 a la RAM
+C 0xccf6 Borra la casilla que deja el tren y pinta sus dos coches
+C 0xccfb Paginas 0 y 1 a la RAM
+C 0xccfe MF = cuantos trenes tocan la casilla
+C 0xcd03 Paginas 0 y 1 a la RAM
+C 0xcd06 En espiral, la primera casilla vacia o con un campo
+C 0xcd0b Paginas 0 y 1 a la RAM
+C 0xcd0e Las 25 casillas de alrededor, a la matriz S del BASIC
+C 0xcd13 Paginas 0 y 1 a la RAM
+C 0xcd16 Mapa
+C 0xcd1b Paginas 0 y 1 a la RAM
+C 0xcd1e A0 = mapa
+C 0xcd21 Las ranuras del BASIC
+C 0xcd24 Paginas 0 y 1 a la RAM
+C 0xcd27 Alta, cambio o baja de una ficha de punto
+C 0xcd2c Paginas 0 y 1 a la RAM
+C 0xcd2f PD = la posicion del punto para el tren PT
+C 0xcd34 Paginas 0 y 1 a la RAM
+C 0xcd37 Alta
+C 0xcd3c Paginas 0 y 1 a la RAM
+C 0xcd3f SI, SH y SS de la estacion que hay ahi
+C 0xcd44 Paginas 0 y 1 a la RAM
+C 0xcd47 Las 16 variables del tren, a su ficha
+C 0xcd4c Paginas 0 y 1 a la RAM
+C 0xcd4f Las 16 variables del tren, desde su ficha
+C 0xcd54 Paginas 0 y 1 a la RAM
+C 0xcd57 TZ = 1 + el tren con el que choca, o 0
+C 0xcd5c Paginas 0 y 1 a la RAM
+C 0xcd5f NP y NS
+C 0xcd64 Paginas 0 y 1 a la RAM
+C 0xcd67 Copia el dibujo A0 al punto
+C 0xcd6c Paginas 0 y 1 a la RAM
+C 0xcd6f Copia el dibujo A0 a la casilla
+C 0xcd74 Paginas 0 y 1 a la RAM
+C 0xcd77 Como pinta_celda, pero el color 0 no tapa
+C 0xcd7d Paginas 0 y 1 a la RAM
+C 0xcd85 Paginas 0 y 1 a la RAM
+C 0xcd88 Rellena la pagina 1 entera del color 1
+C 0xcd8d Paginas 0 y 1 a la RAM
+C 0xcd90 Un `ret`
+C 0xcd95 Paginas 0 y 1 a la RAM
+C 0xcd98 Borra el panel de la derecha si hace falta
+C 0xcd9d Paginas 0 y 1 a la RAM
+C 0xcda0 Borra solo la lista de trenes del panel
+C 0xcda5 Paginas 0 y 1 a la RAM
+C 0xcda8 Un `ret`
+C 0xcdad Paginas 0 y 1 a la RAM
+C 0xcdb0 Guarda el tren de turno y carga el tren A
+C 0xcdb5 Paginas 0 y 1 a la RAM
+C 0xcdb8 INS y DEL eligen
+C 0xcdbd Paginas 0 y 1 a la RAM
+C 0xcdc0 RD = la cifra de la tecla
+C 0xcdc5 Paginas 0 y 1 a la RAM
+C 0xcdc8 Quita la via donde esta el tren y la carga
+C 0xcdcd Paginas 0 y 1 a la RAM
+C 0xcdd0 Segun el dibujo que va a quedar, da de alta o de baja el punto
+C 0xcdd5 Paginas 0 y 1 a la RAM
+C 0xcdd8 Pone la via A0 donde esta el tren y la descuenta de la carga
+C 0xcddd Paginas 0 y 1 a la RAM
+C 0xcde0 Une la via a la que ya habia en la casilla de llegada
+C 0xcde7 ranuras: RAM en las paginas 0 y 1
+C 0xcdec y las secundarias
+C 0xcdef las ranuras secundarias
+C 0xcdf5 ranuras del BASIC
+C 0xcdfa y las secundarias
+C 0xcdfd las ranuras secundarias
+C 0xce06 200
+C 0xce0b Paginas 0 y 1 a la RAM
+C 0xce0e 100
+C 0xce13 Paginas 0 y 1 a la RAM
+C 0xce16 400
+C 0xce1b Paginas 0 y 1 a la RAM
+C 0xce1e 200
+C 0xce23 Paginas 0 y 1 a la RAM
+C 0xce26 1800 mas 51 por pasajero
+C 0xce2b A0: dibujo, o dato de paso
+C 0xce2f primer puntero
+C 0xce33 A1: columna
+C 0xce37 tercer puntero
+C 0xce3b A2: fila
+C 0xce3f segundo puntero
+C 0xce43 tercer puntero
+C 0xce47 primer puntero
+C 0xce4e primer puntero
+C 0xce52 tercer puntero
+C 0xce57 tercer puntero
+C 0xce5a segundo puntero
+C 0xce5e segundo puntero
+C 0xce62 HL = 0?
+C 0xce68 ranuras: RAM en las paginas 0 y 1
+C 0xce6d y las secundarias
+C 0xce70 las ranuras secundarias
+C 0xce73 Los registros del VDP
+C 0xce7e Pone a la vista el cartucho, con la RAM con pila en 0x8000
+C 0xce83 el registro del banco de 0x8000
+C 0xce8d a la VRAM
+C 0xce98 el registro del banco de 0x8000
+C 0xce9d pagina de la VRAM
+C 0xcea3 Los cuatro recuadros del informe, en la pagina 2, y sus rotulos
+C 0xcea8 pagina de la VRAM
+C 0xceab ranuras del BASIC
+C 0xceb0 y las secundarias
+C 0xceb3 las ranuras secundarias
+C 0xcecc R#0 = 129
+C 0xcee0 R#7 = 0
+C 0xcee8 R#2 = 63
+C 0xcef0 R#14 = 1
+C 0xcef5 X
+C 0xcef8 Y
+C 0xcefd pagina de la VRAM
+C 0xcf02 ancho
+C 0xcf07 alto
+C 0xcf0c color
+C 0xcf11 direccion
+C 0xcf14 HMMV con lo que hay en C8A2 a C8A8
+C 0xcf19 izquierda del recuadro
+C 0xcf1e arriba
+C 0xcf23 derecha
+C 0xcf28 abajo
+C 0xcf2b Las cuatro rayas blancas de un recuadro
+C 0xcf30 X
+C 0xcf35 Y
+C 0xcf3a pagina de la VRAM
+C 0xcf3f ancho
+C 0xcf44 alto
+C 0xcf49 color
+C 0xcf4e direccion
+C 0xcf51 HMMV con lo que hay en C8A2 a C8A8
+C 0xcf56 izquierda del recuadro
+C 0xcf5b arriba
+C 0xcf60 derecha
+C 0xcf65 abajo
+C 0xcf68 Las cuatro rayas blancas de un recuadro
+C 0xcf6d X
+C 0xcf72 Y
+C 0xcf77 pagina de la VRAM
+C 0xcf7c ancho
+C 0xcf81 alto
+C 0xcf86 color
+C 0xcf8b direccion
+C 0xcf8e HMMV con lo que hay en C8A2 a C8A8
+C 0xcf93 izquierda del recuadro
+C 0xcf98 arriba
+C 0xcf9d derecha
+C 0xcfa2 abajo
+C 0xcfa5 Las cuatro rayas blancas de un recuadro
+C 0xcfaa X
+C 0xcfaf Y
+C 0xcfb4 pagina de la VRAM
+C 0xcfb9 ancho
+C 0xcfbe alto
+C 0xcfc3 color
+C 0xcfc8 direccion
+C 0xcfcb HMMV con lo que hay en C8A2 a C8A8
+C 0xcfd0 izquierda del recuadro
+C 0xcfd5 arriba
+C 0xcfda derecha
+C 0xcfdf abajo
+C 0xcfe2 Las cuatro rayas blancas de un recuadro
+C 0xcfe7 arriba
+C 0xcfea Las cuatro rayas blancas de un recuadro
+C 0xcfef derecha
+C 0xcff2 Las cuatro rayas blancas de un recuadro
+C 0xcff8 Columna D y fila E, en letras de 8 x 8
+C 0xcffe primer puntero
+C 0xd001 El texto de C87B, sin tapar el fondo
+C 0xd007 Columna D y fila E, en letras de 8 x 8
+C 0xd00d primer puntero
+C 0xd010 El texto de C87B, sin tapar el fondo
+C 0xd016 Columna D y fila E, en letras de 8 x 8
+C 0xd01c primer puntero
+C 0xd01f El texto de C87B, sin tapar el fondo
+C 0xd025 Columna D y fila E, en letras de 8 x 8
+C 0xd02b primer puntero
+C 0xd02e El texto de C87B, sin tapar el fondo
+C 0xd033 pagina de la VRAM
+C 0xd039 Columna D y fila E, en letras de 8 x 8
+C 0xd03f primer puntero
+C 0xd042 El texto de C87B, acabado en 0
+C 0xd048 Columna D y fila E, en letras de 8 x 8
+C 0xd04e primer puntero
+C 0xd051 El texto de C87B, acabado en 0
+C 0xd057 Columna D y fila E, en letras de 8 x 8
+C 0xd05d primer puntero
+C 0xd060 El texto de C87B, acabado en 0
+C 0xd066 Columna D y fila E, en letras de 8 x 8
+C 0xd06c primer puntero
+C 0xd06f El texto de C87B, acabado en 0
+C 0xd075 Columna D y fila E, en letras de 8 x 8
+C 0xd07b primer puntero
+C 0xd07e El texto de C87B, acabado en 0
+C 0xd084 Columna D y fila E, en letras de 8 x 8
+C 0xd08a primer puntero
+C 0xd08d El texto de C87B, acabado en 0
+C 0xd093 Columna D y fila E, en letras de 8 x 8
+C 0xd099 primer puntero
+C 0xd09c El texto de C87B, acabado en 0
+C 0xd0a2 Columna D y fila E, en letras de 8 x 8
+C 0xd0a8 primer puntero
+C 0xd0ab El texto de C87B, acabado en 0
+C 0xd0b1 Columna D y fila E, en letras de 8 x 8
+C 0xd0b7 primer puntero
+C 0xd0ba El texto de C87B, acabado en 0
+C 0xd0c0 Columna D y fila E, en letras de 8 x 8
+C 0xd0c6 primer puntero
+C 0xd0c9 El texto de C87B, acabado en 0
+C 0xd0cf Columna D y fila E, en letras de 8 x 8
+C 0xd0d5 primer puntero
+C 0xd0d8 El texto de C87B, acabado en 0
+C 0xd0de Columna D y fila E, en letras de 8 x 8
+C 0xd0e4 primer puntero
+C 0xd0e7 El texto de C87B, acabado en 0
+C 0xd0ed Columna D y fila E, en letras de 8 x 8
+C 0xd0f3 primer puntero
+C 0xd0f6 El texto de C87B, acabado en 0
+C 0xd177 X
+C 0xd17a Y
+C 0xd17f ancho
+C 0xd184 alto
+C 0xd189 color
+C 0xd18e direccion
+C 0xd191 HMMV con lo que hay en C8A2 a C8A8
+C 0xd196 Rellena de negro la pagina C8A4
+C 0xd199 Pone a la vista el cartucho, con la RAM con pila en 0x8000
+C 0xd19e el registro del banco de 0x8000
+C 0xd1a4 Pone a la vista el cartucho, con la RAM con pila en 0x8000
+C 0xd1a9 el registro del banco de 0x8000
+C 0xd1ac Las ranuras del BASIC
+C 0xd1b1 BIOS CHSNS: hay una tecla?
+C 0xd1b6 BIOS CHGET: la lee
+C 0xd287 Espera a que acabe la orden del VDP
+C 0xd290 R#2 = 63
+C 0xd294 pagina de la VRAM
+C 0xd297 Rellena de negro la pagina C8A4
+C 0xd29d Espera a que acabe la orden del VDP
+C 0xd2a6 R#2 = 95
+C 0xd2aa pagina de la VRAM
+C 0xd2ad Rellena de negro la pagina C8A4
+C 0xd2b0 Los cuatro recuadros del informe, en la pagina 2, y sus rotulos
+C 0xd2b5 Espera a que acabe la orden del VDP
+C 0xd2be R#2 = 63
+C 0xd2c2 pagina de la VRAM
+C 0xd2c5 Rellena de negro la pagina C8A4
+C 0xd2ce Columna D y fila E, en letras de 8 x 8
+C 0xd2d1 TI: hora
+C 0xd2d7 DE en tres cifras, con espacios delante
+C 0xd2dd primer puntero
+C 0xd2e1 El texto de C87B, acabado en 0
+C 0xd2e8 Columna D y fila E, en letras de 8 x 8
+C 0xd2ee primer puntero
+C 0xd2f2 El texto de C87B, acabado en 0
+C 0xd2ff Paginas 0 y 1 a la RAM
+C 0xd302 Pone a la vista el cartucho, con la RAM con pila en 0x8000
+C 0xd315 hay partida guardada
+C 0xd31c hay partida guardada
+C 0xd31f Pone a la vista el cartucho, con la RAM con pila en 0x8000
+C 0xd324 el registro del banco de 0x8000
+C 0xd327 Las ranuras del BASIC
+C 0xd32a Paginas 0 y 1 a la RAM
+C 0xd32d Pone a la vista el cartucho, con la RAM con pila en 0x8000
+C 0xd330 Recorre el mapa y guarda las casillas que pueden cambiar
+C 0xd338 y las secundarias
+C 0xd33b las ranuras secundarias
+C 0xd353 Pone a la vista el cartucho, con la RAM con pila en 0x8000
+C 0xd358 el registro del banco de 0x8000
+C 0xd35b Las ranuras del BASIC
+C 0xd35e Paginas 0 y 1 a la RAM
+C 0xd361 Pone a la vista el cartucho, con la RAM con pila en 0x8000
+C 0xd364 Recorre el mapa y repone las casillas que pueden cambiar
+C 0xd367 ranuras: RAM abajo y cartucho en 0x8000
+C 0xd36c y las secundarias
+C 0xd36f las ranuras secundarias
+C 0xd37d Pone a la vista el cartucho, con la RAM con pila en 0x8000
+C 0xd382 el registro del banco de 0x8000
+C 0xd385 Las ranuras del BASIC
+C 0xd388 Paginas 0 y 1 a la RAM
+C 0xd38b Pone a la vista el cartucho, con la RAM con pila en 0x8000
+C 0xd390 el registro del banco de 0x8000
+C 0xd39e ranuras: RAM abajo y cartucho en 0x8000
+C 0xd3a3 y las secundarias
+C 0xd3a6 las ranuras secundarias
+C 0xd3b4 Pone a la vista el cartucho, con la RAM con pila en 0x8000
+C 0xd3b9 el registro del banco de 0x8000
+C 0xd3bc Las ranuras del BASIC
+C 0xd3bf ranuras: cartucho
+C 0xd3c4 y las secundarias
+C 0xd3c7 las ranuras secundarias
+C 0xd3cc el registro del banco de 0x8000
+C 0xd3df Acarreo si la casilla es de las que se guardan
+C 0xd401 Acarreo si la casilla es de las que se guardan
+C 0xd42f Columna D y fila E, en letras de 8 x 8
+C 0xd432 RN: railes puestos
+C 0xd436 DE en tres cifras, con espacios delante
+C 0xd43d Columna D y fila E, en letras de 8 x 8
+C 0xd440 NP: puntos
+C 0xd444 DE en tres cifras, con espacios delante
+C 0xd44b Columna D y fila E, en letras de 8 x 8
+C 0xd44e NS: estaciones
+C 0xd452 DE en tres cifras, con espacios delante
+C 0xd459 Columna D y fila E, en letras de 8 x 8
+C 0xd45c YX: progreso, en tanto por ciento
+C 0xd460 DE en tres cifras, con espacios delante
+C 0xd466 primer puntero
+C 0xd46a El texto de C87B, acabado en 0
+C 0xd472 El dinero, ZS, en seis cifras y el signo
+C 0xd479 Columna D y fila E, en letras de 8 x 8
+C 0xd47f primer puntero
+C 0xd483 El texto de C87B, acabado en 0
+C 0xd48a Columna D y fila E, en letras de 8 x 8
+C 0xd48d Q1: gastos de ayer
+C 0xd491 DE en cinco cifras, con espacios delante
+C 0xd497 primer puntero
+C 0xd49b El texto de C87B, acabado en 0
+C 0xd4a2 Columna D y fila E, en letras de 8 x 8
+C 0xd4a5 Q2: gastos de antes de ayer
+C 0xd4a9 DE en cinco cifras, con espacios delante
+C 0xd4af primer puntero
+C 0xd4b3 El texto de C87B, acabado en 0
+C 0xd4ba Columna D y fila E, en letras de 8 x 8
+C 0xd4bd Q3: ingresos de ayer
+C 0xd4c1 DE en cinco cifras, con espacios delante
+C 0xd4c7 primer puntero
+C 0xd4cb El texto de C87B, acabado en 0
+C 0xd4d2 Columna D y fila E, en letras de 8 x 8
+C 0xd4d5 Q4: ingresos de antes de ayer
+C 0xd4d9 DE en cinco cifras, con espacios delante
+C 0xd4df primer puntero
+C 0xd4e3 El texto de C87B, acabado en 0
+C 0xd4ec Columna D y fila E, en letras de 8 x 8
+C 0xd4f2 primer puntero
+C 0xd4f5 El texto de C87B, acabado en 0
+C 0xd4fe Columna D y fila E, en letras de 8 x 8
+C 0xd504 primer puntero
+C 0xd507 El texto de C87B, acabado en 0
+C 0xd521 cifra 5 de 5
+C 0xd524 cifra 4 de 5
+C 0xd527 cifra 3 de 5
+C 0xd52a cifra 2 de 5
+C 0xd52d cifra 1 de 5
+C 0xd530 cifra 1
+C 0xd533 el signo
+C 0xd53f el signo
+C 0xd54b ZS: las cifras 1 y 2
+C 0xd54e La cifra de arriba de un byte
+C 0xd553 cifra 1
+C 0xd556 ZS: las cifras 1 y 2
+C 0xd55d cifra 1 de 5
+C 0xd560 ZS: las cifras 3 y 4
+C 0xd563 La cifra de arriba de un byte
+C 0xd568 cifra 2 de 5
+C 0xd56b ZS: las cifras 3 y 4
+C 0xd572 cifra 3 de 5
+C 0xd575 ZS: las cifras 5 y 6
+C 0xd578 La cifra de arriba de un byte
+C 0xd57d cifra 4 de 5
+C 0xd580 ZS: las cifras 5 y 6
+C 0xd587 cifra 5 de 5
+C 0xd58f el signo
+C 0xd592 cifra 1
+C 0xd595 ZS: las cifras 1 y 2
+C 0xd598 La cifra de arriba de un byte
+C 0xd59d cifra 1 de 5
+C 0xd5a0 ZS: las cifras 1 y 2
+C 0xd5a7 cifra 2 de 5
+C 0xd5aa ZS: las cifras 3 y 4
+C 0xd5ad La cifra de arriba de un byte
+C 0xd5b2 cifra 3 de 5
+C 0xd5b5 ZS: las cifras 3 y 4
+C 0xd5bc cifra 4 de 5
+C 0xd5bf ZS: las cifras 5 y 6
+C 0xd5c2 La cifra de arriba de un byte
+C 0xd5c7 cifra 5 de 5
+C 0xd5cf el signo
+C 0xd5d2 cifra 1 de 5
+C 0xd5d5 ZS: las cifras 1 y 2
+C 0xd5d8 La cifra de arriba de un byte
+C 0xd5dd cifra 2 de 5
+C 0xd5e0 ZS: las cifras 1 y 2
+C 0xd5e7 cifra 3 de 5
+C 0xd5ea ZS: las cifras 3 y 4
+C 0xd5ed La cifra de arriba de un byte
+C 0xd5f2 cifra 4 de 5
+C 0xd5f5 ZS: las cifras 3 y 4
+C 0xd5fc cifra 5 de 5
+C 0xd604 el signo
+C 0xd607 cifra 2 de 5
+C 0xd60a ZS: las cifras 1 y 2
+C 0xd60d La cifra de arriba de un byte
+C 0xd612 cifra 3 de 5
+C 0xd615 ZS: las cifras 1 y 2
+C 0xd61c cifra 4 de 5
+C 0xd61f ZS: las cifras 3 y 4
+C 0xd622 La cifra de arriba de un byte
+C 0xd627 cifra 5 de 5
+C 0xd62f el signo
+C 0xd632 cifra 3 de 5
+C 0xd635 ZS: las cifras 1 y 2
+C 0xd638 La cifra de arriba de un byte
+C 0xd63d cifra 4 de 5
+C 0xd640 ZS: las cifras 1 y 2
+C 0xd647 cifra 5 de 5
+C 0xd64e el signo
+C 0xd651 cifra 4 de 5
+C 0xd654 ZS: las cifras 1 y 2
+C 0xd657 La cifra de arriba de un byte
+C 0xd65c cifra 5 de 5
+C 0xd66e Columna D y fila E, en letras de 8 x 8
+C 0xd674 primer puntero
+C 0xd678 El texto de C87B, acabado en 0
+C 0xd683 El recuadro de las preguntas del principio
+C 0xd68a Columna D y fila E, en letras de 8 x 8
+C 0xd690 primer puntero
+C 0xd694 El texto de C87B, sin tapar el fondo
+C 0xd6a8 Espera a que acabe la orden del VDP
+C 0xd6b1 R#1 = 32
+C 0xd6b9 R#2 = 95
+C 0xd6bd pagina de la VRAM
+C 0xd6c0 Rellena de negro la pagina C8A4
+C 0xd6c5 X
+C 0xd6ca Y
+C 0xd6cf pagina de la VRAM
+C 0xd6d4 ancho
+C 0xd6d9 alto
+C 0xd6de color
+C 0xd6e3 direccion
+C 0xd6e6 HMMV con lo que hay en C8A2 a C8A8
+C 0xd6eb izquierda del recuadro
+C 0xd6f0 arriba
+C 0xd6f5 derecha
+C 0xd6fa abajo
+C 0xd6fd Las cuatro rayas blancas de un recuadro
+C 0xd700 Espera a que acabe la orden del VDP
+C 0xd709 R#1 = 96
+C 0xd70e X
+C 0xd713 Y
+C 0xd718 ancho
+C 0xd71d alto
+C 0xd722 color
+C 0xd727 direccion
+C 0xd72a HMMV con lo que hay en C8A2 a C8A8
+C 0xd72f izquierda del recuadro
+C 0xd734 arriba
+C 0xd739 derecha
+C 0xd73e abajo
+C 0xd741 Las cuatro rayas blancas de un recuadro
+C 0xd745 Espera a que acabe la orden del VDP
+C 0xd74e R#1 = 32
+C 0xd756 R#2 = 95
+C 0xd75a pagina de la VRAM
+C 0xd75d Rellena de negro la pagina C8A4
+C 0xd762 X
+C 0xd767 Y
+C 0xd76c pagina de la VRAM
+C 0xd771 ancho
+C 0xd776 alto
+C 0xd77b color
+C 0xd780 direccion
+C 0xd783 HMMV con lo que hay en C8A2 a C8A8
+C 0xd788 izquierda del recuadro
+C 0xd78d arriba
+C 0xd792 derecha
+C 0xd797 abajo
+C 0xd79a Las cuatro rayas blancas de un recuadro
+C 0xd79d Espera a que acabe la orden del VDP
+C 0xd7a6 R#1 = 96
+C 0xd7ab X
+C 0xd7b0 Y
+C 0xd7b5 ancho
+C 0xd7ba alto
+C 0xd7bf color
+C 0xd7c4 direccion
+C 0xd7c7 HMMV con lo que hay en C8A2 a C8A8
+C 0xd7cc izquierda del recuadro
+C 0xd7d1 arriba
+C 0xd7d6 derecha
+C 0xd7db abajo
+C 0xd7de Las cuatro rayas blancas de un recuadro
+C 0xd7e2 izquierda del recuadro
+C 0xd7e5 X
+C 0xd7e9 derecha
+C 0xd7ed ancho
+C 0xd7f0 arriba
+C 0xd7f3 Y
+C 0xd7f7 alto
+C 0xd7fa direccion
+C 0xd7fe color
+C 0xd801 LINE con lo que hay en C8A2 a C8A8
+C 0xd804 abajo
+C 0xd807 Y
+C 0xd80a LINE con lo que hay en C8A2 a C8A8
+C 0xd80d arriba
+C 0xd811 abajo
+C 0xd815 ancho
+C 0xd818 arriba
+C 0xd81b Y
+C 0xd820 direccion
+C 0xd823 LINE con lo que hay en C8A2 a C8A8
+C 0xd826 derecha
+C 0xd829 X
+C 0xd82c LINE con lo que hay en C8A2 a C8A8
+C 0xd832 Un recuadro en el centro, sobre negro
+C 0xd839 Columna D y fila E, en letras de 8 x 8
+C 0xd83f primer puntero
+C 0xd843 El texto de C87B, sin tapar el fondo
+C 0xd858 El recuadro de grabar, sobre negro
+C 0xd85f Columna D y fila E, en letras de 8 x 8
+C 0xd865 primer puntero
+C 0xd869 El texto de C87B, sin tapar el fondo
+C 0xd870 Columna D y fila E, en letras de 8 x 8
+C 0xd876 primer puntero
+C 0xd87a El texto de C87B, acabado en 0
+C 0xd8a5 El recuadro de los finales
+C 0xd8ac Columna D y fila E, en letras de 8 x 8
+C 0xd8b2 primer puntero
+C 0xd8b6 El texto de C87B, sin tapar el fondo
+C 0xd8bd Columna D y fila E, en letras de 8 x 8
+C 0xd8c3 primer puntero
+C 0xd8c7 El texto de C87B, sin tapar el fondo
+C 0xd8f4 Pone a la vista el cartucho, con la RAM con pila en 0x8000
+C 0xd8f9 el registro del banco de 0x8000
+C 0xd8ff Pone a la vista el cartucho, con la RAM con pila en 0x8000
+C 0xd904 el registro del banco de 0x8000
+C 0xd90b Columna D y fila E, en letras de 8 x 8
+C 0xd911 primer puntero
+C 0xd915 El texto de C87B, sin tapar el fondo
+C 0xd91c Columna D y fila E, en letras de 8 x 8
+C 0xd922 primer puntero
+C 0xd926 El texto de C87B, acabado en 0
+C 0xd92d Columna D y fila E, en letras de 8 x 8
+C 0xd933 primer puntero
+C 0xd937 El texto de C87B, acabado en 0
+C 0xd93a DY: dia
+C 0xd940 DE en tres cifras, con espacios delante
+C 0xd947 Columna D y fila E, en letras de 8 x 8
+C 0xd94d primer puntero
+C 0xd951 El texto de C87B, acabado en 0
+C 0xd954 TI: hora
+C 0xd95a DE en tres cifras, con espacios delante
+C 0xd960 primer puntero
+C 0xd964 El texto de C87B, acabado en 0
+C 0xd96b Columna D y fila E, en letras de 8 x 8
+C 0xd971 primer puntero
+C 0xd975 El texto de C87B, acabado en 0
+C 0xd978 El dinero, ZS, en seis cifras y el signo
+C 0xd97e primer puntero
+C 0xd982 El texto de C87B, acabado en 0
+C 0xd989 Columna D y fila E, en letras de 8 x 8
+C 0xd98f primer puntero
+C 0xd993 El texto de C87B, acabado en 0
+C 0xd996 RN: railes puestos
+C 0xd99c DE en tres cifras, con espacios delante
+C 0xd9a3 Columna D y fila E, en letras de 8 x 8
+C 0xd9a9 primer puntero
+C 0xd9ad El texto de C87B, acabado en 0
+C 0xd9b0 NS: estaciones
+C 0xd9b6 DE en tres cifras, con espacios delante
+C 0xd9bd Columna D y fila E, en letras de 8 x 8
+C 0xd9c3 primer puntero
+C 0xd9c7 El texto de C87B, acabado en 0
+C 0xd9ca NP: puntos
+C 0xd9d0 DE en tres cifras, con espacios delante
+C 0xd9d3 Las ranuras del BASIC
+C 0xda4c El recuadro de las preguntas del principio
+C 0xda53 Columna D y fila E, en letras de 8 x 8
+C 0xda59 primer puntero
+C 0xda5d El texto de C87B, sin tapar el fondo
+C 0xda72 Columna D y fila E, en letras de 8 x 8
+C 0xda78 primer puntero
+C 0xda7c El texto de C87B, acabado en 0
+C 0xda90 El recuadro de los finales
+C 0xda97 Columna D y fila E, en letras de 8 x 8
+C 0xda9d primer puntero
+C 0xdaa1 El texto de C87B, sin tapar el fondo
+C 0xdaa8 Columna D y fila E, en letras de 8 x 8
+C 0xdaae primer puntero
+C 0xdab2 El texto de C87B, sin tapar el fondo
+C 0xdacd El recuadro de los finales
+C 0xdad4 Columna D y fila E, en letras de 8 x 8
+C 0xdada primer puntero
+C 0xdade El texto de C87B, sin tapar el fondo
+C 0xdae5 Columna D y fila E, en letras de 8 x 8
+C 0xdaeb primer puntero
+C 0xdaef El texto de C87B, sin tapar el fondo
+C 0xdb0c El recuadro de los finales
+C 0xdb13 Columna D y fila E, en letras de 8 x 8
+C 0xdb19 primer puntero
+C 0xdb1d El texto de C87B, sin tapar el fondo
+C 0xdb24 Columna D y fila E, en letras de 8 x 8
+C 0xdb2a primer puntero
+C 0xdb2e El texto de C87B, sin tapar el fondo
+C 0xdb43 Columna D y fila E, en letras de 8 x 8
+C 0xdb49 primer puntero
+C 0xdb4d El texto de C87B, acabado en 0
+C 0xdb60 El recuadro de las preguntas del principio
+C 0xdb67 Columna D y fila E, en letras de 8 x 8
+C 0xdb6d primer puntero
+C 0xdb71 El texto de C87B, sin tapar el fondo
+C 0xdb89 Pone a la vista el cartucho, con la RAM con pila en 0x8000
+C 0xdb8e el registro del banco de 0x8000
+C 0xdb94 Pone a la vista el cartucho, con la RAM con pila en 0x8000
+C 0xdb99 el registro del banco de 0x8000
+C 0xdb9f Pone a la vista el cartucho, con la RAM con pila en 0x8000
+C 0xdba4 el registro del banco de 0x8000
+C 0xdba7 Las ranuras del BASIC
+C 0xdbab Rellena de negro la pagina C8A4
+C 0xdbae Pone a la vista el cartucho, con la RAM con pila en 0x8000
+C 0xdbb3 el registro del banco de 0x8000
+C 0xdbbc Pone a la vista el cartucho, con la RAM con pila en 0x8000
+C 0xdbc1 el registro del banco de 0x8000
+C 0xdbc4 Las ranuras del BASIC
+C 0xdbc8 el registro de estado
+C 0xdbd0 R#1 = 32

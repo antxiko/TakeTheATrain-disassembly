@@ -1,0 +1,2 @@
+0x4010  # INIT de la cabecera
+0x401f  # se copia a 0xC000 y se ejecuta alli
